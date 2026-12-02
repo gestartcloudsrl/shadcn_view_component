@@ -236,7 +236,7 @@ module Shadcn
         STRIP_CHIP_TOKENS =
           "rows:[&_[data-slot=event-calendar-day-assignee]]:w-auto " \
           "rows:[&_[data-slot=event-calendar-day-assignee]]:shrink-0 " \
-          "rows:[&_[data-slot=event-calendar-day-item]]:w-auto " \
+          "rows:[&_[data-slot=event-calendar-day-item]]:w-[7.625rem] " \
           "rows:[&_[data-slot=event-calendar-day-item]]:shrink-0 " \
           "rows:[&_[data-slot=event-calendar-day-rest]]:w-auto " \
           "rows:[&_[data-slot=event-calendar-day-rest]]:shrink-0"
@@ -458,7 +458,8 @@ module Shadcn
           tag.span(
             safe_join([
               tag.span(tag.span("\u00A0", class: TIME_CLASS), class: CHIP_HEAD_CLASS),
-              tag.span("\u00A0", class: CHIP_TEXT_CLASS)
+              tag.span("\u00A0", class: CHIP_TEXT_CLASS),
+              tag.span(class: CHIP_PEOPLE_CLASS)
             ]),
             "data-slot": "event-calendar-day-held", class: [ ITEM_CLASS, "invisible" ],
             "aria-hidden": "true"
@@ -467,12 +468,11 @@ module Shadcn
 
         def item_chip(item, day)
           tag.span(
-            safe_join([ chip_head(item, day), chip_text(item) ]),
+            chip_body(item, day),
             "data-slot": "event-calendar-day-item", class: ITEM_CLASS,
             "data-color": item.color,
             style: color_style(item).presence,
-            **crossing_attributes(item, day),
-            title: "#{item.title} — #{item.assignees.map(&:name).join(', ')}"
+            **crossing_attributes(item, day)
           )
         end
 

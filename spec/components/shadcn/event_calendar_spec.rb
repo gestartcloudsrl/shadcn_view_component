@@ -1276,9 +1276,10 @@ RSpec.describe Shadcn::EventCalendar::Component do
       end
     end
 
+    # The whole day is the default and goes unsaid: the middle day has no clock.
     it "reads the clock that belongs to each day" do
-      expect(chips.map { |chip| chip.first("[data-slot=event-calendar-day-time]").text })
-        .to eq([ "9:00 AM", "All day", "→ 5:00 PM" ])
+      expect(chips.map { |chip| chip.all("[data-slot=event-calendar-day-time]").first&.text })
+        .to eq([ "9:00 AM", nil, "→ 5:00 PM" ])
     end
 
     # The same two attributes the events reading's bars have always used, so
@@ -2345,29 +2346,34 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(parts("event-calendar-day-attachment").first.text).to include("Has an attachment")
     end
 
-    it "puts the subtitle on the title's line" do
-      expect(parts("event-calendar-day-subtitle").first.text).to eq("Rossi")
+    it "reads the subtitle, the client, as the chip's line" do
+      expect(parts("event-calendar-day-text").first.text).to eq("Rossi")
     end
 
     it "keeps the description off the chip" do
       expect(painted.css("[data-slot=event-calendar-day-item]").text).not_to include("spare filter")
     end
 
-    it "badges only the assignees with a status", :aggregate_failures do
-      badges = painted.css("[data-slot=event-calendar-day-item] [data-slot=avatar-badge]")
-      expect(badges.map { |badge| badge["data-status"] }).to eq(%w[done pending])
+    # The faces carry their own Tooltip; a native one on the whole chip would
+    # open over them, saying the client the chip already shows.
+    it "puts no tooltip on the client" do
+      expect(painted.css("[data-slot=event-calendar-day-item][title]")).to be_empty
     end
 
-    it "names each badge and tells pending from done by colour", :aggregate_failures do
-      done, pending = painted.css("[data-slot=event-calendar-day-item] [data-slot=avatar-badge]").to_a
-      expect(done.text).to include("Done")
-      expect(done["class"]).not_to include("bg-muted-foreground")
-      expect(pending.text).to include("Pending")
-      expect(pending["class"].split).to include("bg-muted-foreground")
+    it "puts the people on a line of their own, with the status on each face", :aggregate_failures do
+      faces = painted.css("[data-slot=event-calendar-day-item] [data-slot=event-calendar-day-people] [data-slot=avatar]")
+      expect(faces.map { |face| face["data-status"] }).to include("done", "pending")
+      expect(painted.css("[data-slot=event-calendar-day-item] [data-slot=avatar-badge]")).to be_empty
     end
 
-    it "separates the title from the subtitle" do
-      expect(parts("event-calendar-day-text").first.text).to include("Service Rossi")
+    it "draws each face as an Assignee: green when done, red when pending, named", :aggregate_failures do
+      people = painted.css("[data-slot=event-calendar-day-item] [data-slot=event-calendar-day-people]").first
+      done = people.at_css("[data-assignee][data-status=done]")
+      pending = people.at_css("[data-assignee][data-status=pending]")
+      expect(done["data-variant"]).to eq("default")
+      expect(done["aria-label"]).to include("Done")
+      expect(pending["data-variant"]).to eq("alert")
+      expect(pending["aria-label"]).to include("Pending")
     end
 
     context "when the host labels the flags and a status" do
@@ -2387,9 +2393,9 @@ RSpec.describe Shadcn::EventCalendar::Component do
       end
 
       it "reads the host's word on a labelled badge and the gem's on the other", :aggregate_failures do
-        labelled, plain = painted.css("[data-slot=event-calendar-day-item] [data-slot=avatar-badge]").to_a
-        expect(labelled.text.strip).to eq("Grace signed")
-        expect(plain.text.strip).to eq("Pending")
+        labelled, plain = painted.css("[data-slot=event-calendar-day-item] [data-assignee][data-status]").to_a
+        expect(labelled["aria-label"]).to eq("Grace signed")
+        expect(plain["aria-label"]).to eq("Alan Turing, Pending")
       end
     end
 

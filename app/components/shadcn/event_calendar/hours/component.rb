@@ -84,9 +84,9 @@ module Shadcn
         # whichever Tailwind emitted last, which was `w-auto`: an all-day chip
         # said `--for:100%`, wore `w-(--for)`, and rendered 124px wide inside a
         # 1270px axis.
-        CHIP_CLASS = "absolute top-(--lane) left-(--at) flex flex-col gap-1 " \
-                     "overflow-hidden rounded-md border border-border/40 " \
-                     "bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink)"
+        CHIP_CLASS = "absolute top-(--lane) left-(--at) flex flex-col gap-[3px] " \
+                     "overflow-hidden border-t-[3px] border-t-[var(--event-color)] " \
+                     "bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink)"
         # As wide as its own text, capped so a late-evening chip does not run
         # off the end of the axis.
         CHIP_TIMED_CLASS = "w-auto max-w-[13rem]"
@@ -121,10 +121,10 @@ module Shadcn
         # Measured: a chip runs 93–160px on a ~1370px axis, so the widest is
         # under 12% of it.
         CHIP_SHARE = 0.12
-        # Measured too: a chip renders 51px — a clock line, a gap and a title —
-        # so a 2.9rem lane overlapped the next by five pixels and clipped the
-        # bottom row of every busy day.
-        LANE_HEIGHTS = { chips: 3.4, bars: 0.9 }.freeze
+        # Measured too: a chip renders 69px — a 3px edge, the head, the client
+        # and the people, two 3px gaps and its padding — so the old 3.4rem lane
+        # overlapped the next and clipped the bottom row of every busy day.
+        LANE_HEIGHTS = { chips: 4.5, bars: 0.9 }.freeze
         # The shapes are the base's (`EventCalendar::Component::SHAPES`); this
         # table has to name every one of them, and a spec holds the two equal.
 
@@ -302,14 +302,13 @@ module Shadcn
         # looks like.
         def chip(day, event, lane, from, to)
           tag.span(
-            safe_join([ chip_head(event, day), chip_text(event) ]),
+            chip_body(event, day),
             "data-slot": "event-calendar-day-item",
             class: [ CHIP_CLASS, CROSSING_CLASS,
                      (to - from >= floor_minutes ? CHIP_SPANNING_CLASS : CHIP_TIMED_CLASS) ],
             "data-color": event.color,
             **crossing_attributes(event, day),
-            style: "#{color_style(event)}--at:#{at(from)};--for:#{span(to - from)};--lane:#{lane_offset(lane)}",
-            title: [ chip_time(event), event.title ].compact.join(" — ")
+            style: "#{color_style(event)}--at:#{at(from)};--for:#{span(to - from)};--lane:#{lane_offset(lane)}"
           )
         end
 

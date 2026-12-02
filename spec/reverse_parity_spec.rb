@@ -380,7 +380,7 @@ RSpec.describe "reverse parity" do
       rows:[&_[data-slot=event-calendar-day-head]]:shrink-0
       rows:[&_[data-slot=event-calendar-day-head]]:w-14
       rows:[&_[data-slot=event-calendar-day-item]]:shrink-0
-      rows:[&_[data-slot=event-calendar-day-item]]:w-auto
+      rows:[&_[data-slot=event-calendar-day-item]]:w-[7.625rem]
       rows:[&_[data-slot=event-calendar-day-items]]:[&::-webkit-scrollbar]:hidden
       rows:[&_[data-slot=event-calendar-day-items]]:[scrollbar-width:none]
       rows:[&_[data-slot=event-calendar-day-items]]:flex-nowrap
@@ -552,7 +552,18 @@ RSpec.describe "reverse parity" do
     # The avatar, shrunk a step for the crew stack on a workload chip and given
     # two initials to hold at fourteen pixels: the group's overlap is a quarter
     # of upstream's `size-8`, which on a `size-3.5` is four pixels and not eight.
-    "avatar-fallback" => %w[text-[0.5rem]],
+    # The chip's faces carry the signing status on the face itself, as the
+    # design's "Calendar/Card icone": green ringed when done, red when pending.
+    # `--success` is the host's token; `--primary` stands in where it is absent.
+    # `Assignee`'s two tones: the host's `--signed` / `--unsigned` where it
+    # defines them, a tint of `--primary` / `--destructive` where it does not.
+    "avatar-fallback" => %w[
+      text-[0.5rem] font-bold w-auto! [&_svg]:size-3.5
+      bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))]
+      text-[var(--signed-foreground,var(--primary))]
+      bg-[var(--unsigned,color-mix(in_oklab,var(--destructive)_12%,transparent))]
+      text-[var(--unsigned-foreground,var(--destructive))]
+    ],
     "avatar-group" => %w[-space-x-1],
     "avatar-group-count" => %w[lg:size-4 text-[0.5rem]],
     # The width the day sheet is given at the call site, like every other panel
@@ -594,21 +605,33 @@ RSpec.describe "reverse parity" do
     # the ordinary way — it draws too few chips for the weight to matter.
     "event-calendar-day-item" => %w[
       shadcn-event-calendar-chip
-      bg-[var(--event-color)]/12 border-border/40 text-(--event-ink)
+      bg-[var(--event-color)]/12 text-(--event-ink) gap-[3px] pt-1.5 pb-[5px]
+      border-t-[3px] border-t-[var(--event-color)]
       left-(--at) top-(--lane) max-w-[13rem] w-(--for) min-w-max
       data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none
       data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)]
       data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)]
     ],
-    "event-calendar-day-time" => %w[pe-2 text-[0.65rem]],
-    "event-calendar-day-text" => %w[text-[0.65rem]],
+    # The chip after the design's "Calendar/Card icone": a clock badge at the
+    # head's far end, the client in bold, the marks as 14px squared badges, the
+    # people on a line of their own with a "+N" after the fourth.
+    "event-calendar-day-time" => %w[ms-auto py-px text-[0.625rem] font-bold],
+    "event-calendar-day-text" => %w[font-bold],
+    "event-calendar-day-attachment" => %w[rounded-[3px] [&>svg]:size-2.5],
+    "event-calendar-day-done" => %w[
+      rounded-[3px] [&>svg]:size-2.5 [&>svg]:stroke-[3] bg-[var(--success,var(--primary))]
+    ],
+    "event-calendar-day-people" => %w[min-h-4.5],
+    "event-calendar-day-people-more" => %w[ps-px text-[0.5625rem] font-bold],
     # The cap is a rule about the fourth chip onwards, scoped by slot so it
     # cannot also catch the "+N" chip sitting last in the column — and the two
     # groupings hide each other, because both are rendered and the menu picks.
     # The event calendar shrinks an avatar a step below upstream's smallest for
     # the crew stack on a workload chip, where five faces share the width of a
     # clock. `size-3.5` is in the corpus; the desktop step up is not.
-    "avatar" => %w[lg:size-4],
+    # `w-auto!` is `Assignee` with an icon: icon and initials do not fit a
+    # circle, so the face becomes a pill.
+    "avatar" => %w[lg:size-4 data-[size=sm]:size-4.5 w-auto!],
     # A pending assignee's corner badge: upstream's `bg-primary` means "has
     # finished" here, and a muted fill is what "not yet" looks like beside it.
     "avatar-badge" => %w[bg-muted-foreground],

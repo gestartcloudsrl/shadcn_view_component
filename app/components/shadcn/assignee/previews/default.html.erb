@@ -1,0 +1,11 @@
+<div class="flex items-center gap-2">
+  <%= render(Shadcn::Assignee::Component.new(name: "Grace Hopper")) %>
+  <%= render(Shadcn::Assignee::Component.new(name: "Alan Turing", variant: :alert)) %>
+  <%= render(Shadcn::Assignee::Component.new(name: "Ada Lovelace")) do |assignee| %>
+    <% assignee.with_icon { render(Shadcn::Icon::Component.new("user-cog", "aria-hidden": "true")) } %>
+  <% end %>
+  <%= render(Shadcn::Assignee::Component.new(name: "Linus Torvalds", variant: :alert,
+                                             label: "Linus Torvalds, not signed")) do |assignee| %>
+    <% assignee.with_icon { render(Shadcn::Icon::Component.new("user-cog", "aria-hidden": "true")) } %>
+  <% end %>
+</div>

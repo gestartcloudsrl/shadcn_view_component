@@ -46,7 +46,7 @@ module Shadcn
 
       attr_reader :id, :title, :starts_at, :ends_at, :color, :url, :assignees,
                   :subtitle, :description, :attributes, :color_property,
-                  :done_label, :attachment_label
+                  :done_label, :attachment_label, :icon
 
       # `default_color:` is the calendar's own colour, standing where
       # FullCalendar puts an *event source's*: between the event and the
@@ -63,7 +63,8 @@ module Shadcn
       #   at midnight is the case inference cannot see, so it takes the keyword.
       def initialize(title:, starts_at:, ends_at: nil, color: nil, url: nil, all_day: nil,
                      id: nil, assignee: nil, assignees: nil, default_color: :default,
-                     subtitle: nil, description: nil, done: false, attachment: false, attributes: {})
+                     subtitle: nil, description: nil, done: false, attachment: false, icon: nil,
+                     attributes: {})
         @id = id
         @title = title.to_s
         @starts_at = starts_at
@@ -83,6 +84,9 @@ module Shadcn
         @done, @done_label = flag(done)
         @attachment, @attachment_label = flag(attachment)
         @attributes = attributes || {}
+        # What kind of thing it is, as an icon name (`Icon::Component`'s), drawn
+        # first in a chip's head. Nil draws nothing: the kind is the host's word.
+        @icon = icon.presence&.to_s
       end
 
       def all_day? = @all_day

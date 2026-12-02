@@ -966,19 +966,19 @@ RSpec.describe "Event calendar", :js do
       expect(counts["overlaps"]).to eq(0)
     end
 
-    it "keeps the crew beside the label, not at the far end" do
-      gap = page.evaluate_script(<<~JS)
+    it "puts the crew on its own line, under the client" do
+      below = page.evaluate_script(<<~JS)
         (() => {
           const chip = [...document.querySelectorAll("[data-slot=event-calendar-day-item]")]
             .find((c) => c.style.cssText.includes("--for") && c.offsetParent &&
-                         c.querySelector("[data-slot=avatar-group]"))
-          const label = chip.querySelector("[data-slot=event-calendar-day-time]")
-          const crew = chip.querySelector("[data-slot=avatar-group]")
-          return Math.round(crew.getBoundingClientRect().left - label.getBoundingClientRect().right)
+                         c.querySelector("[data-slot=event-calendar-day-people] [data-slot=avatar]"))
+          const label = chip.querySelector("[data-slot=event-calendar-day-text]")
+          const crew = chip.querySelector("[data-slot=event-calendar-day-people]")
+          return Math.round(crew.getBoundingClientRect().top - label.getBoundingClientRect().bottom)
         })()
       JS
 
-      expect(gap).to be < 16
+      expect(below).to be >= 0
     end
   end
 

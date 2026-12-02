@@ -900,8 +900,8 @@
    the postprocessor. */
 @layer components {
   .shadcn-event-calendar-chip {
-    @apply flex w-full flex-col gap-1.5 overflow-hidden rounded-md;
-    @apply border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1;
+    @apply flex w-full flex-col gap-[3px] overflow-hidden;
+    @apply border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px];
     @apply text-(--event-ink);
     @apply data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none;
     @apply data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)];

@@ -175,65 +175,147 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 10.2%, transparent),color-mix(in oklab, var(--primary) 10.2%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">3
 </span>
 </span>
-<span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:2;--lane-h:3.4rem;--gridline:16.6667%">
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-1 overflow-hidden rounded-md border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:7.222%;--for:33.333%;--lane:calc(0 * var(--lane-h))" title="07:52 — Delta Clinic">
-<span class="flex min-h-6 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums">07:52
-</span>
-<span data-slot="avatar-group" class="group/avatar-group *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background ml-auto flex shrink-0 -space-x-1">
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">AT
+<span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:2;--lane-h:4.5rem;--gridline:16.6667%">
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:7.222%;--for:33.333%;--lane:calc(0 * var(--lane-h))">
+<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">07:52
 </span>
 </span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">GH
+<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Delta Clinic
 </span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">LP
+<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">AT
 </span>
 </span>
 </span>
-</span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-[0.65rem] leading-tight">Delta Clinic
-</span>
-</span>
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-1 overflow-hidden rounded-md border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(1 * var(--lane-h))" title="11:25 — Northwind">
-<span class="flex min-h-6 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums">11:25
-</span>
-<span data-slot="avatar-group" class="group/avatar-group *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background ml-auto flex shrink-0 -space-x-1">
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">LP
-</span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">MC
-</span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">GH
-</span>
-</span>
-<span data-slot="avatar-group-count" class="relative flex shrink-0 items-center justify-center rounded-full text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&amp;&gt;svg]:size-4 group-has-data-[size=lg]/avatar-group:[&amp;&gt;svg]:size-5 group-has-data-[size=sm]/avatar-group:[&amp;&gt;svg]:size-3 size-3.5 bg-background text-[0.5rem] lg:size-4">+1
-</span>
-</span>
-</span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-[0.65rem] leading-tight">Northwind
-</span>
-</span>
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-1 overflow-hidden rounded-md border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:72.083%;--for:27.917%;--lane:calc(0 * var(--lane-h))" title="15:39 — Delta Clinic">
-<span class="flex min-h-6 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums">15:39
-</span>
-<span data-slot="avatar-group" class="group/avatar-group *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background ml-auto flex shrink-0 -space-x-1">
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">LP
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Alan Turing
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
 </span>
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-[0.65rem] leading-tight">Delta Clinic
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">GH
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Grace Hopper
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">LP
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(1 * var(--lane-h))">
+<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">11:25
+</span>
+</span>
+<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Northwind
+</span>
+<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">LP
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">MC
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Marie Curie
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">GH
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Grace Hopper
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">KJ
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Katherine Johnson
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:72.083%;--for:27.917%;--lane:calc(0 * var(--lane-h))">
+<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">15:39
+</span>
+</span>
+<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Delta Clinic
+</span>
+<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">LP
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
 </span>
 </span>
 </span>
@@ -245,45 +327,95 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 6.8%, transparent),color-mix(in oklab, var(--primary) 6.8%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">2
 </span>
 </span>
-<span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:1;--lane-h:3.4rem;--gridline:16.6667%">
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-1 overflow-hidden rounded-md border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:7.222%;--for:33.333%;--lane:calc(0 * var(--lane-h))" title="07:52 — Delta Clinic">
-<span class="flex min-h-6 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums">07:52
-</span>
-<span data-slot="avatar-group" class="group/avatar-group *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background ml-auto flex shrink-0 -space-x-1">
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">AT
+<span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:1;--lane-h:4.5rem;--gridline:16.6667%">
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:7.222%;--for:33.333%;--lane:calc(0 * var(--lane-h))">
+<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">07:52
 </span>
 </span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">GH
+<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Delta Clinic
 </span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">LP
+<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">AT
 </span>
 </span>
 </span>
-</span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-[0.65rem] leading-tight">Delta Clinic
-</span>
-</span>
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-1 overflow-hidden rounded-md border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:68.75%;--for:20.833%;--lane:calc(0 * var(--lane-h))" title="15:15 — Vega Logistics">
-<span class="flex min-h-6 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums">15:15
-</span>
-<span data-slot="avatar-group" class="group/avatar-group *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background ml-auto flex shrink-0 -space-x-1">
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">MC
-</span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">AT
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Alan Turing
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
 </span>
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-[0.65rem] leading-tight">Vega Logistics
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">GH
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Grace Hopper
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">LP
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:68.75%;--for:20.833%;--lane:calc(0 * var(--lane-h))">
+<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">15:15
+</span>
+</span>
+<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Vega Logistics
+</span>
+<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">MC
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Marie Curie
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">AT
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Alan Turing
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
 </span>
 </span>
 </span>
@@ -295,51 +427,123 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 6.8%, transparent),color-mix(in oklab, var(--primary) 6.8%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">2
 </span>
 </span>
-<span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:2;--lane-h:3.4rem;--gridline:16.6667%">
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-1 overflow-hidden rounded-md border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:7.222%;--for:33.333%;--lane:calc(0 * var(--lane-h))" title="07:52 — Delta Clinic">
-<span class="flex min-h-6 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums">07:52
-</span>
-<span data-slot="avatar-group" class="group/avatar-group *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background ml-auto flex shrink-0 -space-x-1">
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">AT
+<span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:2;--lane-h:4.5rem;--gridline:16.6667%">
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:7.222%;--for:33.333%;--lane:calc(0 * var(--lane-h))">
+<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">07:52
 </span>
 </span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">GH
+<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Delta Clinic
 </span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">LP
+<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">AT
 </span>
 </span>
 </span>
-</span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-[0.65rem] leading-tight">Delta Clinic
-</span>
-</span>
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-1 overflow-hidden rounded-md border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(1 * var(--lane-h))" title="11:25 — Northwind">
-<span class="flex min-h-6 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums">11:25
-</span>
-<span data-slot="avatar-group" class="group/avatar-group *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background ml-auto flex shrink-0 -space-x-1">
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">LP
-</span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">MC
-</span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">GH
-</span>
-</span>
-<span data-slot="avatar-group-count" class="relative flex shrink-0 items-center justify-center rounded-full text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&amp;&gt;svg]:size-4 group-has-data-[size=lg]/avatar-group:[&amp;&gt;svg]:size-5 group-has-data-[size=sm]/avatar-group:[&amp;&gt;svg]:size-3 size-3.5 bg-background text-[0.5rem] lg:size-4">+1
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Alan Turing
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-[0.65rem] leading-tight">Northwind
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">GH
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Grace Hopper
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">LP
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(1 * var(--lane-h))">
+<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">11:25
+</span>
+</span>
+<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Northwind
+</span>
+<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">LP
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">MC
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Marie Curie
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">GH
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Grace Hopper
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">KJ
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Katherine Johnson
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
 </span>
 </span>
 </span>
@@ -351,47 +555,109 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 6.8%, transparent),color-mix(in oklab, var(--primary) 6.8%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">2
 </span>
 </span>
-<span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:1;--lane-h:3.4rem;--gridline:16.6667%">
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-1 overflow-hidden rounded-md border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(0 * var(--lane-h))" title="11:25 — Northwind">
-<span class="flex min-h-6 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums">11:25
-</span>
-<span data-slot="avatar-group" class="group/avatar-group *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background ml-auto flex shrink-0 -space-x-1">
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">LP
+<span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:1;--lane-h:4.5rem;--gridline:16.6667%">
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(0 * var(--lane-h))">
+<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">11:25
 </span>
 </span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">MC
+<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Northwind
 </span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">GH
-</span>
-</span>
-<span data-slot="avatar-group-count" class="relative flex shrink-0 items-center justify-center rounded-full text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&amp;&gt;svg]:size-4 group-has-data-[size=lg]/avatar-group:[&amp;&gt;svg]:size-5 group-has-data-[size=sm]/avatar-group:[&amp;&gt;svg]:size-3 size-3.5 bg-background text-[0.5rem] lg:size-4">+1
+<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">LP
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-[0.65rem] leading-tight">Northwind
-</span>
-</span>
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-1 overflow-hidden rounded-md border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:68.75%;--for:20.833%;--lane:calc(0 * var(--lane-h))" title="15:15 — Vega Logistics">
-<span class="flex min-h-6 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums">15:15
-</span>
-<span data-slot="avatar-group" class="group/avatar-group *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background ml-auto flex shrink-0 -space-x-1">
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">MC
-</span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">AT
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
 </span>
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-[0.65rem] leading-tight">Vega Logistics
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">MC
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Marie Curie
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">GH
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Grace Hopper
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">KJ
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Katherine Johnson
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:68.75%;--for:20.833%;--lane:calc(0 * var(--lane-h))">
+<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">15:15
+</span>
+</span>
+<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Vega Logistics
+</span>
+<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">MC
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Marie Curie
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">AT
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Alan Turing
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
 </span>
 </span>
 </span>
@@ -403,29 +669,71 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 3.4%, transparent),color-mix(in oklab, var(--primary) 3.4%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">1
 </span>
 </span>
-<span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:1;--lane-h:3.4rem;--gridline:16.6667%">
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-1 overflow-hidden rounded-md border border-border/40 bg-[var(--event-color)]/12 px-1.5 py-1 text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(0 * var(--lane-h))" title="11:25 — Northwind">
-<span class="flex min-h-6 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums">11:25
-</span>
-<span data-slot="avatar-group" class="group/avatar-group *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background ml-auto flex shrink-0 -space-x-1">
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">LP
+<span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:1;--lane-h:4.5rem;--gridline:16.6667%">
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(0 * var(--lane-h))">
+<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">11:25
 </span>
 </span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">MC
+<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Northwind
 </span>
-</span>
-<span data-slot="avatar" data-size="sm" class="group/avatar relative flex shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6 size-3.5 lg:size-4">
-<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" class="flex size-full items-center justify-center rounded-full text-muted-foreground group-data-[size=sm]/avatar:text-xs bg-background text-[0.5rem] font-medium">GH
-</span>
-</span>
-<span data-slot="avatar-group-count" class="relative flex shrink-0 items-center justify-center rounded-full text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&amp;&gt;svg]:size-4 group-has-data-[size=lg]/avatar-group:[&amp;&gt;svg]:size-5 group-has-data-[size=sm]/avatar-group:[&amp;&gt;svg]:size-3 size-3.5 bg-background text-[0.5rem] lg:size-4">+1
+<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">LP
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-[0.65rem] leading-tight">Northwind
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">MC
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Marie Curie
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">GH
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Grace Hopper
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-4.5">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center rounded-full group-data-[size=sm]/avatar:text-xs font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] text-[0.5rem]">KJ
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Katherine Johnson
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
 </span>
 </span>
 </span>

@@ -132,7 +132,10 @@ module Shadcn
       # expensive — the same bargain `show_all:` stopped making, and the last
       # one left in this reading.
 
-      TIME_CLASS = "min-w-0 truncate pe-2 text-[0.65rem] font-medium tabular-nums"
+      # A badge on the chip's tint, pushed to the head's far end (`ms-auto`):
+      # the kind and the marks read first, the clock closes the line.
+      TIME_CLASS = "ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px " \
+                   "text-[0.625rem] leading-tight font-bold tabular-nums"
       # `bg-muted`, not a translucent `bg-background`. The translucent version
       # worked only while the cell underneath was tinted — the moment the ramp
       # moved to the count chip and the cell went plain, every chip was white on
@@ -151,9 +154,25 @@ module Shadcn
       # chip: without it a reserved row came out 45px against a real 53, and
       # the band it was holding open sat at 81 pixels in some cells and 89 in
       # others.
-      CHIP_HEAD_CLASS = "flex min-h-6 items-center gap-1"
+      # The chip reads in three lines, as the design's "Calendar/Card icone":
+      # the head (kind, marks, clock), the client, the people.
+      CHIP_HEAD_CLASS = "flex min-h-4 items-center gap-1"
+      CHIP_KIND_CLASS = "size-3.5 shrink-0 text-foreground"
+      # The two marks are `Badge`s squared down to 14px: the attachment on
+      # `secondary`, the done check on the signed green — `--success` where the
+      # host defines it, `--primary` where it does not.
+      CHIP_MARK_CLASS = "size-3.5 rounded-[3px] p-0 [&>svg]:size-2.5"
+      CHIP_ATTACHMENT_CLASS = "text-muted-foreground"
+      CHIP_DONE_CLASS = "bg-[var(--success,var(--primary))] text-white [&>svg]:stroke-[3]"
+      CHIP_PEOPLE_CLASS = "flex min-h-4.5 items-center gap-0.5"
+      # `data-[size=sm]:` and not a bare `size-4.5`: the Avatar's own `sm` size is
+      # written that way and outranks a plain utility, which drew 24px faces.
+      CHIP_AVATAR_CLASS = "data-[size=sm]:size-4.5"
+      CHIP_INITIALS_CLASS = "text-[0.5rem]"
+      CHIP_PEOPLE_CAP = 4
+      CHIP_PEOPLE_MORE_CLASS = "ps-px text-[0.5625rem] font-bold text-foreground"
 
-      CHIP_TEXT_CLASS = "truncate text-left text-[0.65rem] leading-tight"
+      CHIP_TEXT_CLASS = "truncate text-left text-xs leading-tight font-bold"
       # Text tokens, never the ramp's colour: the tint says how much, the
       # numerals stay ink.
 
@@ -201,47 +220,91 @@ module Shadcn
       # every day a job covers, and it read "9:00 AM" on all of them — on the
       # third day of a three-day fit-out that is a time nothing happened at.
       # What a day wants to know is when the work is on it: the hour it starts
-      # if it starts here, the hour it stops if it stops here, and the whole day
-      # if it does neither.
+      # if it starts here, the hour it stops if it stops here, and nothing at all
+      # if it does neither: the whole day is the default, so it goes unsaid and
+      # the head carries a clock only when there is an hour to read.
       def chip_clock(item, day)
-        return shadcn_t("event_calendar.all_day") if item.all_day_on?(day)
+        return if item.all_day_on?(day)
         return chip_time(item) if item.start_date == day
-        return shadcn_t("event_calendar.all_day") unless item.ends_at.respond_to?(:hour)
+        return unless item.ends_at.respond_to?(:hour)
 
         shadcn_t("event_calendar.until", time: I18n.l(item.ends_at, format: time_format))
+      end
+
+      # The chip's three lines, for every reading that draws one.
+      def chip_body(item, day)
+        safe_join([ chip_head(item, day), chip_text(item), chip_people(item) ].compact)
       end
 
       def chip_head(item, day)
         tag.span(
         safe_join([
-          tag.span(chip_clock(item, day),
-                   "data-slot": "event-calendar-day-time",
-                   class: [ TIME_CLASS, (TIME_FIXED_CLASS if item.multi_day?) ]),
+          chip_kind(item),
+          (if item.attachment?
+             chip_mark("paperclip", "attachment", CHIP_ATTACHMENT_CLASS, item.attachment_label, variant: :secondary)
+           end),
+          (chip_mark("check", "done", CHIP_DONE_CLASS, item.done_label) if item.done?),
           (if item.multi_day?
              tag.span(date_span(item), "data-slot": "event-calendar-day-span", class: SPAN_CLASS)
            end),
-          flag_icons(item, "event-calendar-day"),
-          chip_avatars(item)
-        ].flatten.compact),
+          (if (clock = chip_clock(item, day))
+             tag.span(clock, "data-slot": "event-calendar-day-time",
+                             class: [ TIME_CLASS, (TIME_FIXED_CLASS if item.multi_day?) ])
+           end)
+        ].compact),
         class: CHIP_HEAD_CLASS
         )
       end
 
-      # The title and the subtitle share one truncated line, so a long subtitle
-      # gives way before the title does. The description is not on the chip at
-      # all: it is a sentence, and a chip is a few words.
-      # Joined with a real space: the chip is read from inside the day's target,
-      # and "ServiceRossi" is what a screen reader makes of two adjacent nodes.
+      def chip_kind(item)
+        return unless item.icon
+
+        render(Icon::Component.new(item.icon, class: CHIP_KIND_CLASS, "aria-hidden": "true",
+                                              "data-slot": "event-calendar-day-kind"))
+      end
+
+      def chip_mark(icon, name, tone, label, variant: :default)
+        render(Badge::Component.new(variant:, class: "#{CHIP_MARK_CLASS} #{tone}",
+                                    "data-slot": "event-calendar-day-#{name}")) do
+          safe_join([ render(Icon::Component.new(icon, "aria-hidden": "true")),
+                      tag.span(label || shadcn_t("event_calendar.#{name}"), class: "sr-only") ])
+        end
+      end
+
+      # The client, where the host gave one, else the title: the line a
+      # dispatcher looks for. The whole of it is in the chip's `title`.
       def chip_text(item)
-        tag.span(safe_join([ item.title, chip_subtitle(item) ].compact, " "),
+        tag.span(item.subtitle || item.title,
                  "data-slot": "event-calendar-day-text",
                  class: CHIP_TEXT_CLASS)
       end
 
-      def chip_subtitle(item)
-        return if item.subtitle.blank?
+      # Drawn even empty: every chip is the same height, or a job that crosses
+      # days lands a row lower beside a chip with nobody on it.
+      def chip_people(item)
+        shown = item.assignees.first(CHIP_PEOPLE_CAP)
+        rest = item.assignees.size - shown.size
+        more = (tag.span("+#{rest}", "data-slot": "event-calendar-day-people-more", class: CHIP_PEOPLE_MORE_CLASS) if rest.positive?)
 
-        tag.span(item.subtitle, "data-slot": "event-calendar-day-subtitle", class: SUBTITLE_CLASS)
+        tag.span(safe_join(shown.map { |assignee| chip_face(assignee) } + [ more ].compact),
+                 "data-slot": "event-calendar-day-people", class: CHIP_PEOPLE_CLASS)
+      end
+
+      # The same face a host draws in its own lists: `Assignee`, green unless
+      # the person is still pending, the name in a Tooltip and in the label.
+      def chip_face(assignee)
+        render(Assignee::Component.new(
+          name: assignee.name, initials: assignee.initials, image: assignee.image,
+          variant: (assignee.status == :pending ? :alert : :default),
+          label: assignee_label(assignee), class: CHIP_AVATAR_CLASS,
+          fallback_class: CHIP_INITIALS_CLASS, "data-status": assignee.status
+        ))
+      end
+
+      def assignee_label(assignee)
+        return assignee.name unless assignee.status
+
+        assignee.label || "#{assignee.name}, #{shadcn_t("event_calendar.assignee_status.#{assignee.status}")}"
       end
     end
   end
