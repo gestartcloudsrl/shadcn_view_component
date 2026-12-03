@@ -101,7 +101,7 @@ module Shadcn
         # the winner is whichever Tailwind emitted last. The rule a reading has
         # to undo is the one that should not have been rendered — which is the
         # third time this file has learned it.
-        def cell_body(day, on_day:, assignees:, hidden:) = [ day_axis(day) ]
+        def cell_body(day, on_day:, assignees:, hidden:, heads: []) = [ head_faces(heads), day_axis(day) ].compact
 
         private
 
@@ -160,7 +160,8 @@ module Shadcn
 
         def day_row
           rows = by_assignee? ? assignee_rows : [ day_cell(selected, on_day: schedule.on(selected),
-                                                           assignees: [], hidden: 0) ]
+                                                           assignees: [], hidden: 0,
+                                                           heads: schedule.heads_on(selected)) ]
 
           tag.div(safe_join(rows),
                   "data-slot": "event-calendar-weeks", class: WEEKS_CLASS,

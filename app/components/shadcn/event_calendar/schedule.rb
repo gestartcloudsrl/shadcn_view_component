@@ -50,7 +50,7 @@ module Shadcn
         end
       end
 
-      attr_reader :month, :events, :max_lanes
+      attr_reader :month, :events, :heads, :max_lanes
 
       def initialize(month:, events: nil, max_lanes: 3, default_color: :default)
         @month = month
@@ -60,7 +60,11 @@ module Shadcn
         # one event, or `record.events.first`, got a `TypeError` out of a
         # private collaborator.
         list = events.is_a?(Array) ? events : [ events ]
-        @events = list.compact.map { |event| Event.wrap(event, default_color:) }.sort_by(&:sort_key)
+        wrapped = list.compact.map { |event| Event.wrap(event, default_color:) }
+        # The day heads' events stand apart from the start: nothing that packs
+        # lanes, counts a day or draws its chips ever sees them.
+        @heads, events = wrapped.partition(&:head?)
+        @events = events.sort_by(&:sort_key)
         @max_lanes = max_lanes
       end
 
@@ -86,6 +90,10 @@ module Shadcn
       # sorts, all of them repeated when the agenda asks again for the day it
       # is showing.
       def on(day) = by_day[day]
+
+      # The events drawn in a day's head (`placement: :head`), in the order
+      # the host gave them.
+      def heads_on(day) = heads.select { |event| event.covers?(day) }
 
       # Who worked that day and how much, busiest first. Grouped by name
       # because two events carry two `Assignee` objects for the same person —

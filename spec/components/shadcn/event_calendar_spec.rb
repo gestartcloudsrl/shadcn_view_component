@@ -382,6 +382,38 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  describe "placement: :head" do
+    let(:options) do
+      { reading: :workload, counts: true,
+        events: [ { title: "Ferie - Carla Bianchi", assignees: [ "Carla Bianchi" ], placement: :head,
+                    color: "violet", starts_at: Date.new(2026, 8, 20), ends_at: Date.new(2026, 8, 21) },
+                  { title: "Job", starts_at: Time.zone.local(2026, 8, 20, 9) } ] }
+    end
+
+    before { render_inline(calendar) }
+
+    def day(date) = painted.at_css(%([data-day="#{date}"]))
+
+    it "draws a face in the head of every day it covers, named by its title", :aggregate_failures do
+      %w[2026-08-20 2026-08-21].each do |date|
+        face = day(date).at_css("[data-slot=event-calendar-day-head] [data-slot=event-calendar-day-face]")
+
+        expect(face.text).to include("CB")
+        expect(face["data-color"]).to eq("violet")
+        expect(face.to_html).to include("Ferie - Carla Bianchi")
+      end
+      expect(day("2026-08-22").at_css("[data-slot=event-calendar-day-face]")).to be_nil
+    end
+
+    it "draws no chip for it and leaves it out of the day's count", :aggregate_failures do
+      chips = day("2026-08-20").css("[data-slot=event-calendar-day-item]")
+
+      expect(chips.map(&:text).join).not_to include("Ferie")
+      expect(day("2026-08-20").at_css("[data-slot=event-calendar-day-count]").text).to eq("1")
+      expect(day("2026-08-21").at_css("[data-slot=event-calendar-day-count]")).to be_nil
+    end
+  end
+
   describe "#day_url" do
     subject(:calendar) do
       described_class.new(month: Date.new(2026, 8, 1),

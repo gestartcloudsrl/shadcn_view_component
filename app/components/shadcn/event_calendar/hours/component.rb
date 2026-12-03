@@ -192,9 +192,9 @@ module Shadcn
           )
         end
 
-        def cell_body(day, on_day:, assignees:, hidden:)
+        def cell_body(day, on_day:, assignees:, hidden:, heads: [])
           [
-            tag.span(safe_join([ day_marker(day), count_chip(on_day.size) ].compact),
+            tag.span(safe_join([ day_marker(day), head_faces(heads), count_chip(on_day.size) ].compact),
                      "data-slot": "event-calendar-day-head", class: HEAD_CLASS),
             day_axis(day)
           ].compact

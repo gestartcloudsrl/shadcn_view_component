@@ -66,7 +66,8 @@ module Shadcn
       # seven-column geometry a grid role would report does not exist here.
       def week_rows
         cells = week.days.map do |day|
-          day_cell(day, on_day: schedule.on(day), assignees: schedule.assignees_on(day), hidden: 0)
+          day_cell(day, on_day: schedule.on(day), assignees: schedule.assignees_on(day), hidden: 0,
+                   heads: schedule.heads_on(day))
         end
 
         tag.div(safe_join(cells),

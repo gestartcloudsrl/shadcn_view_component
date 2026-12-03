@@ -46,7 +46,7 @@ module Shadcn
 
       attr_reader :id, :title, :starts_at, :ends_at, :color, :url, :assignees,
                   :subtitle, :description, :attributes, :color_property,
-                  :done_label, :attachment_label, :icon
+                  :done_label, :attachment_label, :icon, :placement
 
       # `default_color:` is the calendar's own colour, standing where
       # FullCalendar puts an *event source's*: between the event and the
@@ -64,7 +64,7 @@ module Shadcn
       def initialize(title:, starts_at:, ends_at: nil, color: nil, url: nil, all_day: nil,
                      id: nil, assignee: nil, assignees: nil, default_color: :default,
                      subtitle: nil, description: nil, done: false, attachment: false, icon: nil,
-                     attributes: {})
+                     placement: nil, attributes: {})
         @id = id
         @title = title.to_s
         @starts_at = starts_at
@@ -87,7 +87,14 @@ module Shadcn
         # What kind of thing it is, as an icon name (`Icon::Component`'s), drawn
         # first in a chip's head. Nil draws nothing: the kind is the host's word.
         @icon = icon.presence&.to_s
+        # Where the event is drawn: nil for a chip in the day, `:head` for a
+        # face in the head of every day it covers, beside the day's number.
+        # For what marks a day rather than filling it, as who is away: it
+        # holds no lane, no chip, no count and no "+N".
+        @placement = placement.presence&.to_sym
       end
+
+      def head? = placement == :head
 
       def all_day? = @all_day
 

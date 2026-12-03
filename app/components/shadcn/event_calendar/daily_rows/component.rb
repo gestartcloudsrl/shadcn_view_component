@@ -41,7 +41,8 @@ module Shadcn
         # The one row, a list of one as the week is a list of seven — no
         # weekday strip, which is a grid's heading.
         def grid
-          cell = day_cell(selected, on_day: schedule.on(selected), assignees: schedule.assignees_on(selected), hidden: 0)
+          cell = day_cell(selected, on_day: schedule.on(selected), assignees: schedule.assignees_on(selected), hidden: 0,
+                          heads: schedule.heads_on(selected))
 
           tag.div(
             tag.div(cell, "data-slot": "event-calendar-weeks", class: WEEKS_CLASS,

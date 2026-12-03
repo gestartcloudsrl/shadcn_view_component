@@ -1180,7 +1180,8 @@ module Shadcn
           day_cell(day,
                    on_day: blank ? [] : schedule.on(day),
                    assignees: blank ? [] : schedule.assignees_on(day),
-                   hidden: blank ? 0 : week.hidden_on(day))
+                   hidden: blank ? 0 : week.hidden_on(day),
+                   heads: blank ? [] : schedule.heads_on(day))
         end
 
         tag.div(
@@ -1205,11 +1206,11 @@ module Shadcn
       # controller's `select` is left off, so the server decides what the day
       # shows. `aria-selected` follows it, except with a drawer and a frame:
       # the grid sits outside the frame, so `openDay` marks the clicked cell.
-      def day_cell(day, on_day:, assignees:, hidden:)
+      def day_cell(day, on_day:, assignees:, hidden:, heads: [])
         href = day_url&.call(day)
 
         tag.public_send(href ? :a : :button,
-          safe_join(cell_body(day, on_day:, assignees:, hidden:)),
+          safe_join(cell_body(day, on_day:, assignees:, hidden:, heads:)),
           **(href ? { href: } : { type: "button", "data-action": "click->shadcn--event-calendar#select" }),
           **(day == selected && agenda_drawer? ? drawer_opener : {}),
           **(href && agenda_drawer? ? merge_attributes({ "data-action": OPEN_DAY_ACTION }, day_attributes).symbolize_keys : day_attributes),
@@ -1253,8 +1254,8 @@ module Shadcn
       # dates. A parameter nobody has to remember to use is the fix.
       # What a day is made of, which is the one thing the three readings do not
       # agree on — a list of events, a measure of work, or a timeline.
-      def cell_body(day, on_day:, assignees:, hidden:)
-        [ day_marker(day), ticks(on_day), more(hidden) ].compact
+      def cell_body(day, on_day:, assignees:, hidden:, heads: [])
+        [ day_marker(day), head_faces(heads), ticks(on_day), more(hidden) ].compact
       end
 
       def day_marker(day)
