@@ -3236,4 +3236,97 @@ RSpec.describe "Event calendar", :js do
       expect(page).to have_css("[data-slot=event-calendar-day-item]", text: "Stock take", style: { opacity: "1" })
     end
   end
+
+  describe "a day's action" do
+    def forget_weekend = page.execute_script("localStorage.removeItem('shadcn-event-calendar-weekend')")
+
+    def open_preview(arrangement = nil)
+      page.driver.browser.manage.window.resize_to(1400, 1000)
+      visit_preview("event_calendar", :day_action)
+      forget_weekend
+      visit "/lookbook/preview/shadcn/event_calendar/day_action#{"?arrangement=#{arrangement}" if arrangement}"
+      expect(page).to have_css("[data-slot=event-calendar-day-action]", visible: :all)
+    end
+
+    def day(number)
+      find("[data-slot=event-calendar-day]:not([data-outside]) [data-slot=event-calendar-day-number]", text: /\A#{number}\z/, visible: :all)
+        .ancestor("[data-slot=event-calendar-day]", visible: :all)
+    end
+
+    def hover(node) = page.driver.browser.action.move_to(node.native).perform
+
+    def measure(number, slot)
+      page.evaluate_script(<<~JS)
+        (() => {
+          const cell = [...document.querySelectorAll("[data-slot=event-calendar-day]:not([data-outside])")]
+            .find((el) => el.querySelector("[data-slot=event-calendar-day-number]")?.textContent.trim() === "#{number}")
+          const el = cell.querySelector("[data-slot=#{slot}]")
+          if (!el) return null
+          const box = el.getBoundingClientRect()
+          const cellBox = cell.getBoundingClientRect()
+          const style = getComputedStyle(el)
+          return { opacity: style.opacity, position: style.position, display: style.display,
+                   left: box.left, right: box.right, top: box.top, bottom: box.bottom,
+                   cellRight: cellBox.right, cellHeight: Math.round(cellBox.height) }
+        })()
+      JS
+    end
+
+    def overlap?(a, b)
+      a["left"] < b["right"] && b["left"] < a["right"] && a["top"] < b["bottom"] && b["top"] < a["bottom"]
+    end
+
+    # The fade is a transition: wait for it to settle.
+    def settled(number, slot)
+      Timeout.timeout(3) { sleep 0.1 until yield(measure(number, slot)) }
+    rescue Timeout::Error
+      nil
+    end
+
+    after { forget_weekend }
+
+    it "shows over the day under the pointer in the grid, and not on a closed Saturday", :aggregate_failures do
+      open_preview
+      hover(find("[data-slot=event-calendar-title]", match: :first))
+      expect(measure(20, "event-calendar-day-action")["opacity"]).to eq("0")
+
+      hover(day(20))
+      expect(page).to have_css("[data-slot=event-calendar-day-action]", style: { opacity: "1" }, visible: :all, count: 1)
+      action = measure(20, "event-calendar-day-action")
+      number = measure(20, "event-calendar-day-number")
+      expect(action["position"]).to eq("absolute")
+      expect(overlap?(action, number)).to be(true), "action #{action.slice("left", "right", "top", "bottom")}, number #{number.slice("left", "right", "top", "bottom")}"
+      settled(20, "event-calendar-day-number") { |box| box["opacity"] == "0" }
+      expect(measure(20, "event-calendar-day-number")["opacity"]).to eq("0")
+
+      hover(day(15))
+      expect(page).to have_no_css("[data-slot=event-calendar-day][data-weekend] [data-slot=event-calendar-day-action]", visible: :visible)
+      expect(measure(15, "event-calendar-day-number")["opacity"]).to eq("1")
+    end
+
+    it "sits at the end of the row in rows, without growing the day", :aggregate_failures do
+      open_preview(:rows)
+      hover(find("[data-slot=event-calendar-title]", match: :first))
+      before_height = measure(20, "event-calendar-day-action")["cellHeight"]
+
+      hover(day(20))
+      expect(page).to have_css("[data-slot=event-calendar-day-action]", style: { opacity: "1" }, visible: :all, count: 1)
+      action = measure(20, "event-calendar-day-action")
+      expect(action["cellHeight"]).to eq(80)
+      expect(action["cellHeight"]).to eq(before_height)
+      expect(action["cellRight"] - action["right"]).to be_between(0, 12)
+
+      hover(day(15))
+      expect(page).to have_no_css("[data-slot=event-calendar-day][data-weekend] [data-slot=event-calendar-day-action]", visible: :visible)
+    end
+
+    it "keeps the arrow keys of the month off the control", :aggregate_failures do
+      open_preview
+      page.execute_script("document.querySelector('[data-slot=event-calendar-day-action] a, [data-slot=event-calendar-day-action] button').focus()")
+      send_keys :arrow_right
+
+      expect(page.evaluate_script("document.activeElement.closest('[data-slot=event-calendar-day-action]') !== null")).to be(true)
+      expect(page).to have_no_css("[data-slot=event-calendar-day][tabindex='0']", visible: :all)
+    end
+  end
 end

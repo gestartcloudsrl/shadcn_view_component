@@ -30,8 +30,7 @@ module Shadcn
 
         private
 
-        # The day draws one day and the host keeps its own way in; the "+" is
-        # for the readings that lay several days side by side.
+        # The '+' is for readings that show several days; a day reading shows one.
         def day_action_reading? = false
 
         def reading_label

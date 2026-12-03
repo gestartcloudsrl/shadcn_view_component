@@ -909,6 +909,9 @@ export default class extends Controller {
   // `Calendar`'s own map, minus the year jump it has and the bounds it clamps
   // to. Without this the month was forty-two tab stops and no way across it.
   keydown(event) {
+    // The month keeps one tab stop: the host's content in a day must not move it.
+    if (event.target.closest("[data-slot='event-calendar-day-action']")) return
+
     const from = event.target.closest("[data-slot='event-calendar-day']")?.dataset?.day
     if (!from) return
 

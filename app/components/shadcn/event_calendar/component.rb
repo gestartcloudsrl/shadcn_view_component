@@ -452,8 +452,10 @@ module Shadcn
       # `data-rows` on the root, not on the cell. The open Saturday already has
       # the weekend button on `ms-auto`, and two automatic margins would share
       # the space: the last token gives the control a small margin instead.
-      # A closed weekend needs no rule here: `WEEKEND_TOKENS` hides every child
-      # of the cell it does not name.
+      # The control needs no closed-weekend rule: `WEEKEND_TOKENS` hides every
+      # child of the cell it does not name. The number's fade is split in two
+      # tokens for the same reason: a closed weekend day still holds the hidden
+      # container, and one rule for every day would take its number away on hover.
       DAY_ACTION_CLASS = "absolute top-1.5 left-1.5 flex size-6 items-center justify-center " \
                          "pointer-events-none opacity-0 transition-opacity " \
                          "group-hover/day:pointer-events-auto group-hover/day:opacity-100 pointer-coarse:hidden"
@@ -745,9 +747,9 @@ module Shadcn
       #   press does nothing to is the only one that can hold a link, and a
       #   reading the browser draws has no place for it, so there it is off.
       #   Give whatever takes focus `tabindex: -1`: the month keeps one tab stop
-      #   on purpose, and forty-two more would undo it, and the arrow keys
-      #   ignore a key that starts in the control. Anything that does not respond
-      #   to `call` is the same as `nil`.
+      #   on purpose, and forty-two more would undo it. The arrow keys ignore a
+      #   key that starts in the control. Anything that does not respond to
+      #   `call` is the same as `nil`.
       # @param legend [Array<Hash>, nil] what the colours mean (and see
       #   `with_legend_content`, for the host's own words in the same dialog):
       #   `[{ color: "--calendar-programmed", label: "Scheduled" }, ...]`, where
