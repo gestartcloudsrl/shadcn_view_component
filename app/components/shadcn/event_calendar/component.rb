@@ -340,6 +340,7 @@ module Shadcn
                   "sm:items-start sm:px-1.5 " \
                   "group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) " \
                   "sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)"
+      DAY_STILL_CLASS = DAY_CLASS.sub("hover:bg-accent/50 ", "")
       DAY_NUMBER_CLASS = "flex size-6 shrink-0 items-center justify-center rounded-full text-xs " \
                          "font-medium tabular-nums select-none " \
                          "group-data-[outside]/day:text-muted-foreground " \
@@ -491,7 +492,7 @@ module Shadcn
       end
 
       attr_reader :movable, :month, :selected, :max_events, :schedule, :reading, :month_url,
-                  :day_url, :day_attributes, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
+                  :day_url, :day_attributes, :selectable, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
                   :agenda_detail, :agenda_footer, :legend, :view_url, :shapes, :counts, :views
 
       # The readings that are not this class. `.new` hands over to them, so a
@@ -547,6 +548,12 @@ module Shadcn
       #   a button and the controller redraws the agenda in place.
       # @param day_attributes [Hash] merged onto every day cell — where a
       #   `data: { turbo_frame: … }` goes
+      # @param selectable [Boolean] `false` when a press on a day should do
+      #   nothing: the cell is a plain `div`, with no link, no action, no
+      #   selection outline and no tab stop, and `day_url:` is not used for it.
+      #   For a host that shows a day somewhere of its own (a fixed panel on
+      #   today) and has no use for picking one. Pair it with `agenda: false`:
+      #   the drawer opens from a selected day and there would be none.
       # @param agenda [Boolean, Symbol] whether to render the built-in day view. `false`
       #   when the host has somewhere better to put it — a Sheet, a panel — and
       #   the day link is what fills it. It is not a leftover: it is what the
@@ -633,7 +640,7 @@ module Shadcn
       def initialize(month: nil, selected: nil, events: nil, max_events: 3,
                      week_starts_on: nil, reading: :auto,
                      default_color: :default, month_url: nil, day_url: nil,
-                     day_attributes: {}, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
+                     day_attributes: {}, selectable: true, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
                      drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, legend: nil,
                      view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
@@ -645,6 +652,7 @@ module Shadcn
         @month_url = month_url
         @day_url = day_url
         @day_attributes = day_attributes
+        @selectable = selectable
         # `:drawer` also arrives as the string a params hash carries.
         @agenda = agenda.to_s == "drawer" ? :drawer : agenda
         @agenda_as = agenda_as
@@ -1207,6 +1215,8 @@ module Shadcn
       # shows. `aria-selected` follows it, except with a drawer and a frame:
       # the grid sits outside the frame, so `openDay` marks the clicked cell.
       def day_cell(day, on_day:, assignees:, hidden:, heads: [])
+        return still_day_cell(day, on_day:, assignees:, hidden:, heads:) unless selectable
+
         href = day_url&.call(day)
 
         tag.public_send(href ? :a : :button,
@@ -1245,6 +1255,23 @@ module Shadcn
         )
       end
 
+
+      # A day that a press does nothing to (`selectable: false`): what it
+      # shows, and what a screen reader needs to place it, without the link or
+      # the button, the selection and the hover that would promise a click.
+      def still_day_cell(day, on_day:, assignees:, hidden:, heads: [])
+        tag.div(
+          safe_join(cell_body(day, on_day:, assignees:, hidden:, heads:)),
+          "data-slot": "event-calendar-day",
+          class: DAY_STILL_CLASS,
+          "data-day": day.iso8601,
+          "data-today": ("true" if day == Date.current),
+          "data-outside": ("true" if month.outside?(day)),
+          role: cell_role,
+          "aria-current": ("date" if day == Date.current),
+          "aria-label": day_label(day, on_day.size)
+        )
+      end
 
       # Every part of the cell reads the collections it was *handed*. Two of the
       # three used to go back to `schedule` for themselves, which meant

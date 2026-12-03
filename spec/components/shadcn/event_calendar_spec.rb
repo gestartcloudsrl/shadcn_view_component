@@ -414,6 +414,35 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  describe "selectable: false" do
+    subject(:calendar) do
+      described_class.new(month: Date.new(2026, 8, 1), selected: Date.new(2026, 8, 20), selectable: false,
+                          agenda: false, day_url: ->(date) { "/day/#{date.iso8601}" },
+                          events: [ { title: "Boiler", starts_at: Time.zone.local(2026, 8, 20, 9) } ])
+    end
+
+    before { render_inline(calendar) }
+
+    it "draws every day as a plain cell, with nothing a press would set off", :aggregate_failures do
+      cells = parts("event-calendar-day")
+
+      expect(cells.map(&:name).uniq).to eq([ "div" ])
+      expect(cells.filter_map { |cell| cell["href"] || cell["data-action"] || cell["tabindex"] }).to be_empty
+    end
+
+    it "marks no day selected, not even the one it was given", :aggregate_failures do
+      expect(painted.css("[data-selected], [aria-selected]")).to be_empty
+      expect(day("2026-08-20")["class"]).not_to include("hover:bg-accent/50")
+    end
+
+    it "still names each day, says which is today, and draws its events", :aggregate_failures do
+      expect(day("2026-08-12")["aria-current"]).to eq("date")
+      expect(day("2026-08-20")["aria-label"]).to be_present
+      expect(day("2026-08-20")["role"]).to eq("gridcell")
+      expect(painted.text).to include("Boiler")
+    end
+  end
+
   describe "#day_url" do
     subject(:calendar) do
       described_class.new(month: Date.new(2026, 8, 1),
