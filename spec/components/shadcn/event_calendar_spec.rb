@@ -382,6 +382,19 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  describe "title_class:" do
+    let(:options) { { title_class: "text-2xl font-black" } }
+
+    before { render_inline(calendar) }
+
+    it "replaces the title's size and weight with the host's", :aggregate_failures do
+      classes = parts("event-calendar-title").first["class"].split
+
+      expect(classes).to include("text-2xl", "font-black", "min-w-0")
+      expect(classes).not_to include("text-base", "sm:text-lg", "font-semibold")
+    end
+  end
+
   describe "density:" do
     let(:options) { { reading: :workload, density: :compact, events: [ { title: "Job", starts_at: Time.zone.local(2026, 8, 20, 9) } ] } }
 

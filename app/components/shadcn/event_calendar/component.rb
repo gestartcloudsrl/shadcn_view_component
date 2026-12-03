@@ -285,6 +285,11 @@ module Shadcn
       # line: it wraps instead of truncating, because `leading-none` with
       # `overflow-hidden` would clip the descenders of "agosto".
       TITLE_CLASS = "min-w-0 text-base leading-none font-semibold sm:text-lg"
+      # What the title keeps under a host's `title_class:`: its place in the
+      # toolbar, not its type. Merging the host's classes over `TITLE_CLASS`
+      # left `sm:text-lg` behind — tailwind_merge replaces `text-base` but not a
+      # variant of it — and the host's size lasted only to the first breakpoint.
+      TITLE_LAYOUT_CLASS = "min-w-0 leading-none"
       NAV_CLASS = "flex min-w-0 flex-wrap items-center gap-1"
       # `legend:`. The dialog is the Dialog's own width, `sm:max-w-sm` rather
       # than its `sm:max-w-lg`: a list of colours and short labels. The items
@@ -574,7 +579,7 @@ module Shadcn
       end
 
       attr_reader :movable, :month, :selected, :max_events, :schedule, :reading, :month_url,
-                  :day_url, :day_attributes, :selectable, :weekend, :default_icon, :event_popover, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
+                  :day_url, :day_attributes, :selectable, :weekend, :default_icon, :title_class, :event_popover, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
                   :agenda_detail, :agenda_footer, :legend, :view_url, :shapes, :counts, :views
 
       # The readings that are not this class. `.new` hands over to them, so a
@@ -646,6 +651,9 @@ module Shadcn
       #   much of each event a chip shows, with a switch for it in the
       #   toolbar. The person's choice is kept in the browser and wins over
       #   this one, which is where a calendar starts. Nil, no switch.
+      # @param title_class [String, nil] the month's title's type, in place of
+      #   the gem's (size, weight, font, case): where a host makes it read as
+      #   the title of its other pages. The title keeps only its layout.
       # @param default_icon [String, nil] the icon a chip shows first when its
       #   event names none of its own — a host's "generic job". `nil` leaves
       #   such a chip without one.
@@ -740,7 +748,7 @@ module Shadcn
       def initialize(month: nil, selected: nil, events: nil, max_events: 3,
                      week_starts_on: nil, reading: :auto,
                      default_color: :default, month_url: nil, day_url: nil,
-                     day_attributes: {}, selectable: true, weekend: nil, default_icon: nil, event_popover: false, density: nil, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
+                     day_attributes: {}, selectable: true, weekend: nil, default_icon: nil, title_class: nil, event_popover: false, density: nil, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
                      drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, legend: nil,
                      view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
@@ -755,6 +763,7 @@ module Shadcn
         @selectable = selectable
         @weekend = weekend&.to_sym if %w[open closed].include?(weekend.to_s)
         @default_icon = default_icon.presence&.to_s
+        @title_class = title_class.presence
         @event_popover = event_popover.presence
         @density = (density.to_sym if density && DENSITIES.include?(density.to_sym))
         # `:drawer` also arrives as the string a params hash carries.
@@ -964,7 +973,8 @@ module Shadcn
       # reader has to hear it without being moved.
       def title
         tag.div(I18n.l(month.date, format: MONTH_FORMAT),
-                "data-slot": "event-calendar-title", class: TITLE_CLASS,
+                "data-slot": "event-calendar-title",
+                class: (title_class ? ShadcnViewComponent.cn(TITLE_LAYOUT_CLASS, title_class) : TITLE_CLASS),
                 role: "status", "aria-live": "polite",
                 "data-shadcn--event-calendar-target": "title")
       end
