@@ -70,6 +70,7 @@ not `:local` or `:host` or comes without its mode's URL (see
 | `drawer_direction:` | `:bottom` | `agenda: :drawer` only: the side the drawer comes from, `:bottom`, `:right`, `:left` or `:top`; anything else is `:bottom` |
 | `agenda_detail:` | `nil` | `agenda: :drawer` only: a Hash `{ frame:, attributes: }` that opens a row's link in a Turbo Frame inside the drawer, in place of the list; anything that is not a Hash is off ([below](#an-events-detail-in-the-drawer)) |
 | `agenda_footer:` | `nil` | `agenda: :drawer` only: given a `Date`, a component or a string (escaped unless `html_safe`) for the foot of that day's list, or `nil` for none; drawn in the Drawer's footer, outside the scroll, hidden while a detail is shown; anything that does not respond to `call` is off ([below](#a-footer-under-the-days-list)) |
+| `day_action:` | `nil` | `selectable: false` only, and only where a day stacks chips (the workload month, the week's rows): given a `Date`, a control for the foot of that day's cell, a component or a string (escaped unless `html_safe`), or `nil` for none on that day; shown while the day is under the pointer, never on a coarse pointer; anything that does not respond to `call` is off ([below](#an-action-on-each-day)) |
 | `legend:` | `nil` | what the colours mean: a list of `{ color:, label: }`, `color:` taking what an event's does; a button in the nav opens a dialog listing them, and none (or none with a label) draws nothing; `with_legend_content` adds the host's own content to the same dialog, or stands alone ([below](#the-legend)) |
 | `view_url:` | `nil` | given `:monthly`, `:weekly`, `:daily`, `:grid`, `:rows` or `:hours`, that view's URL. Present, the options panel is links |
 | `movable:` | `false` | events can be moved; needs an `id:` on each |
@@ -1369,6 +1370,10 @@ One tab stop for the month; the arrows move within it, `Home`/`End` reach the
 ends of a week, and `PageUp`/`PageDown` cross a month — a step off the grid's own
 edge navigates, and the tab stop travels with the selection.
 
+A key that starts in a `day_action:` control (the host's content in the day) is
+ignored by all of this: the arrows move nothing there, and the tab stop stays
+where it was.
+
 `aria-selected` is the fact; the **outline** is whether anyone can see it. The
 tint alone separated a selected cell from a plain one by 0.030 of perceptual
 lightness in the light palette — `oklch(0.97)` against `oklch(1)` — where the
@@ -1768,6 +1773,88 @@ long list is scrolled to its end, from the right and from the bottom. On the wee
 opening in the detail. `accessibility_spec` audits the week with the drawer open,
 footer included. Not covered: a touch device, and a Turbo morph with the drawer
 open.
+
+### An action on each day
+
+Asked for by Gestart (2026-12-03), for a "+" that opens the creation form on the
+day under the pointer.
+
+**The option.** `day_action: ->(day) { … }`, a lambda as `agenda_footer:` is,
+because what it draws depends on the day. It answers a component, a string
+(escaped unless `html_safe`) or `nil` for no control on that day; a day it
+answers `nil` or empty for gets no container at all. `day_action: nil`, or
+anything that does not respond to `call`, is off, and the root then carries none
+of its classes. The content is the host's own markup, drawn as it is, inside
+`div[data-slot="event-calendar-day-action"]` (`DAY_ACTION_CLASS`), the cell's
+**last direct child**.
+
+**Where it is drawn, and where it is not.** `selectable: false` is required: a
+link cannot sit inside a day that is itself a link or a button, and a day a
+press does nothing to is the only one that can hold one. Beyond that:
+
+- Only the readings that **stack chips in the day** draw it: the workload month
+  and the week's rows (`day_action_reading?` is `true` in `Workload`, so in the
+  week's `rows` too, and `false` in the base). The timelines (`Hours`, `Weekly`,
+  `Daily`) lay the hours out under the head, so the rows rule would put the
+  control after the timeline, where nobody decided it should be. The day's rows
+  (`reading: :daily, showing: :rows`, `DailyRows`) draw one day and do not draw
+  it either.
+- Only where the server draws the days. A reading the browser draws
+  (`client_drawn?`) has no place for it, and the blank row that becomes the
+  `<template>` is only rendered there, so the lambda is never called for it:
+  every month the browser drew would otherwise link to the first week's dates.
+
+**In the grid** the container takes the day number's own box (`absolute top-1.5
+left-1.5 size-6`; the grid is only drawn from `lg`, so the number's `sm` padding
+is the one that applies). It sits *over* the number, not beside it: beside it
+would cover the absence faces at the end of the head, which a weekday cell a
+hundred and twenty pixels wide already fills with three. The cell does not grow.
+
+**In rows** it is a flex child at the row's end (`static ms-auto shrink-0`), and
+the row keeps its `h-20`. These are rules on the root (`DAY_ACTION_TOKENS`),
+because `rows:` reads `data-rows` on the root, not on the cell, so they are
+there only with the option. The open Saturday already holds the weekend button
+on `ms-auto`, and two automatic margins would share the space: a last rule gives
+the control `ms-1` after it.
+
+**Hover, and opacity.** The container is `opacity-0 pointer-events-none` and
+becomes `opacity-100 pointer-events-auto` on `group-hover/day:`, so a hidden
+control is never pressable. In the grid the day's number fades to `opacity-0`
+meanwhile, so the two never read as one glyph on top of the other. That is a
+rule on the root, under `not-rows:`, only for a cell that has an action
+(`:has([data-slot=event-calendar-day-action])`), only on `pointer-fine`, and
+not on a closed weekend day, whose number must stay.
+
+**`pointer-coarse:hidden`.** A touch device has no hover, and a hover control
+there would only be one a finger cannot see coming, or, with opacity alone,
+could tap unseen. On a coarse pointer it is `display: none`; the host keeps
+other ways in.
+
+**A closed weekend** needs no rule of its own: `WEEKEND_TOKENS` hides every
+child of the cell it does not name, so the container goes with the rest. That is
+also why the number's fade is two tokens: a closed weekend day still holds the
+hidden container, and a single rule for every day would take its number away on
+hover.
+
+**Not a tab stop.** The gem keeps the month to one tab stop on purpose, and a
+`selectable: false` day has none; forty-two more would undo it. The gem does not
+rewrite the host's markup, so the host passes `tabindex: -1` to whatever takes
+focus (the `@param` says so, and so does the preview). The gem's part is the
+`keydown` of the weeks, which returns at once for a key whose target is inside
+the container, so an arrow on the control moves nothing and the tab stop does
+not travel. From the keyboard the ways in are the host's other ones.
+
+**What the specs cover.** The component specs (`describe "day_action:"`): the
+container as the last child of each cell with its day's link, `nil` for one
+day, the root's classes, nothing with `selectable` on, nothing on a reading the
+browser draws (not even in a `template`, and the lambda never called), the
+escaping, a value without `call`, the week's rows, and none in the timelines.
+`reverse_parity_spec` holds the classes. `spec/system/event_calendar_spec.rb`
+(`a day's action`): opacity and position on hover in the grid, the row's height
+and the control at its end, the closed Saturday showing none, and an arrow key
+on the control leaving the focus on it. `accessibility_spec` audits the preview
+`event_calendar/day_action` (`?arrangement=rows` for the rows). Not covered: a
+touch device.
 
 ## Lazy loading, when a host needs it
 
