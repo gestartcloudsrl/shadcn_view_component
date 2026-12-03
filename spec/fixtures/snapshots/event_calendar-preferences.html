@@ -397,9 +397,9 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" data-heavy="true" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 81.6%, transparent),color-mix(in oklab, var(--primary) 81.6%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">24
 </span>
 </span>
-<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-0.5">
+<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">7:00 AM
 </span>
 </span>
@@ -451,7 +451,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">7:33 AM
 </span>
 </span>
@@ -503,7 +503,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">7:55 AM
 </span>
 </span>
@@ -569,9 +569,9 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 40.8%, transparent),color-mix(in oklab, var(--primary) 40.8%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">12
 </span>
 </span>
-<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-0.5">
+<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">8:46 AM
 </span>
 </span>
@@ -609,7 +609,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">9:05 AM
 </span>
 </span>
@@ -633,7 +633,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">9:11 AM
 </span>
 </span>
@@ -685,9 +685,9 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" data-heavy="true" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 68.0%, transparent),color-mix(in oklab, var(--primary) 68.0%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">20
 </span>
 </span>
-<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-0.5">
+<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">7:08 AM
 </span>
 </span>
@@ -711,7 +711,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">7:52 AM
 </span>
 </span>
@@ -749,7 +749,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">7:58 AM
 </span>
 </span>
@@ -815,9 +815,9 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 44.2%, transparent),color-mix(in oklab, var(--primary) 44.2%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">13
 </span>
 </span>
-<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-0.5">
+<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">9:31 AM
 </span>
 </span>
@@ -841,7 +841,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">10:33 AM
 </span>
 </span>
@@ -865,7 +865,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">11:29 AM
 </span>
 </span>
@@ -913,9 +913,9 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 34.0%, transparent),color-mix(in oklab, var(--primary) 34.0%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">10
 </span>
 </span>
-<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-0.5">
+<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">7:52 AM
 </span>
 </span>
@@ -967,7 +967,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">10:27 AM
 </span>
 </span>
@@ -1019,7 +1019,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">12:17 PM
 </span>
 </span>
@@ -1085,9 +1085,9 @@
 <span data-slot="event-calendar-day-count" data-variant="outline" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 10.2%, transparent),color-mix(in oklab, var(--primary) 10.2%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">3
 </span>
 </span>
-<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-0.5">
+<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">12:44 PM
 </span>
 </span>
@@ -1155,7 +1155,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">2:30 PM
 </span>
 </span>
@@ -1223,7 +1223,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
-<span class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">2:41 PM
 </span>
 </span>

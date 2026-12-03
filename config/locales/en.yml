@@ -43,6 +43,11 @@ en:
       assignee_status:
         done: Done
         pending: Pending
+      density:
+        label: View
+        mini: Mini
+        compact: Compact
+        extended: Extended
       weekend:
         open: Show Saturday and Sunday
         close: Hide Saturday and Sunday

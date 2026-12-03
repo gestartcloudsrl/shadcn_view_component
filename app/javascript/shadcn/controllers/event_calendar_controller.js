@@ -29,10 +29,12 @@ const WHEEL_LINE = 16
 // "lowest free lane" rather than "next free lane".
 // Where the open or closed weekend is remembered: one answer per browser,
 // whatever the month or the page.
+const DENSITY_KEY = "shadcn-event-calendar-density"
+const DENSITIES = ["mini", "compact", "extended"]
 const WEEKEND_KEY = "shadcn-event-calendar-weekend"
 
 export default class extends Controller {
-  static targets = [ "title", "weeks", "agendaDate", "agendaCount", "agendaList", "agendaEmpty",
+  static targets = [ "density", "title", "weeks", "agendaDate", "agendaCount", "agendaList", "agendaEmpty",
                      "prototypes", "groupLabel", "announcer", "preferencesDialog", "preferencesForm",
                      "preferencesLimit", "agendaDrawer", "selectionAnnouncer", "agendaDetail", "agendaFrame",
                      "agendaBack", "agendaFooter" ]
@@ -130,6 +132,7 @@ export default class extends Controller {
   connect() {
     this.restorePreferences()
     this.restoreWeekend()
+    this.restoreDensity()
 
     // Only a reading that redraws ships shapes to redraw from. Workload, hours
     // and daily are drawn whole by the server and carry no `prototypes`
@@ -597,6 +600,45 @@ export default class extends Controller {
       toggle.setAttribute("aria-expanded", state === "open" ? "true" : "false")
     })
   }
+
+  // How much of an event a chip shows, under `density:`: the switch's
+  // choice on the calendar's `data-density`, kept in the browser like the
+  // weekend. A press on the segment already pressed would empty a single
+  // ToggleGroup; one density is always on, so it is put back.
+  density(event) {
+    const state = event.detail?.value
+
+    if (!DENSITIES.includes(state)) {
+      this.applyDensity(this.element.dataset.density)
+      return
+    }
+    this.applyDensity(state)
+    try {
+      localStorage.setItem(DENSITY_KEY, state)
+    } catch {
+      // Storage refused: the choice holds for this page only.
+    }
+  }
+
+  restoreDensity() {
+    if (!this.element.dataset.density) return
+
+    let saved = null
+    try {
+      saved = localStorage.getItem(DENSITY_KEY)
+    } catch {
+      return
+    }
+    if (DENSITIES.includes(saved)) this.applyDensity(saved)
+  }
+
+  applyDensity(state) {
+    this.element.dataset.density = state
+    if (this.hasDensityTarget) {
+      this.densityTarget.setAttribute("data-shadcn--toggle-group-value-value", state)
+    }
+  }
+
   select(event) {
     const day = event.currentTarget.dataset.day
     if (!day) return

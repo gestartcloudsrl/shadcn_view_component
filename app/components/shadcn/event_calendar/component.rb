@@ -238,6 +238,40 @@ module Shadcn
       # bars start below.
       NUMBER_HEIGHT = 2.0
 
+      # How much of an event a chip shows, under `density:`, one attribute on
+      # the calendar the toolbar's switch moves (`data-density`):
+      #
+      # - `mini`: one line, the kind, the marks, the client and the clock;
+      #   the people and the date span step out.
+      # - `compact`: the whole chip, two to a row in the grid. A job across
+      #   days takes the row, so its band does not break between columns.
+      # - `extended`: the whole chip, one to a row, as without the option.
+      #
+      # Every event stays on the day in all three: the density changes how a
+      # chip is drawn, never how many there are. In rows it is always the
+      # whole chip: the switch is not drawn and the tokens act outside rows.
+      DENSITIES = %i[mini compact extended].freeze
+      DENSITY_ICONS = { mini: "list", compact: "layout-grid", extended: "rows-3" }.freeze
+      DENSITY_TOKENS =
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:flex-row " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:items-center " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:py-1 " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-chip-head]]:contents " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-people]]:hidden " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-span]]:hidden " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-text]]:order-1 " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-text]]:min-w-0 " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-text]]:flex-1 " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-time]]:order-2 " \
+        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-time]]:shrink-0 " \
+        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-items]]:grid " \
+        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-items]]:grid-cols-2 " \
+        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-continues-before]]:col-span-2 " \
+        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-continues-after]]:col-span-2 " \
+        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-slot=event-calendar-day-held]]:col-span-2"
+      DENSITY_LABEL_CLASS = "text-sm text-muted-foreground"
+      DENSITY_CLASS = "hidden items-center gap-2 lg:flex"
+
       HEADER_CLASS = "flex flex-wrap items-center justify-between gap-2 pb-3"
       # The header wraps the nav under the title, and that is not enough on a
       # phone: the nav was one unbreakable row, 406px of it for the day against
@@ -540,7 +574,7 @@ module Shadcn
       end
 
       attr_reader :movable, :month, :selected, :max_events, :schedule, :reading, :month_url,
-                  :day_url, :day_attributes, :selectable, :weekend, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
+                  :day_url, :day_attributes, :selectable, :weekend, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
                   :agenda_detail, :agenda_footer, :legend, :view_url, :shapes, :counts, :views
 
       # The readings that are not this class. `.new` hands over to them, so a
@@ -602,6 +636,10 @@ module Shadcn
       #   For a host that shows a day somewhere of its own (a fixed panel on
       #   today) and has no use for picking one. Pair it with `agenda: false`:
       #   the drawer opens from a selected day and there would be none.
+      # @param density [Symbol, nil] `:mini`, `:compact` or `:extended`: how
+      #   much of each event a chip shows, with a switch for it in the
+      #   toolbar. The person's choice is kept in the browser and wins over
+      #   this one, which is where a calendar starts. Nil, no switch.
       # @param weekend [Symbol, nil] `:closed` draws Saturday and Sunday as a
       #   narrow strip with a button that opens them, `:open` draws them in full
       #   with the button that closes them; the choice the person makes is
@@ -693,7 +731,7 @@ module Shadcn
       def initialize(month: nil, selected: nil, events: nil, max_events: 3,
                      week_starts_on: nil, reading: :auto,
                      default_color: :default, month_url: nil, day_url: nil,
-                     day_attributes: {}, selectable: true, weekend: nil, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
+                     day_attributes: {}, selectable: true, weekend: nil, density: nil, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
                      drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, legend: nil,
                      view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
@@ -707,6 +745,7 @@ module Shadcn
         @day_attributes = day_attributes
         @selectable = selectable
         @weekend = weekend&.to_sym if %w[open closed].include?(weekend.to_s)
+        @density = (density.to_sym if density && DENSITIES.include?(density.to_sym))
         # `:drawer` also arrives as the string a params hash carries.
         @agenda = agenda.to_s == "drawer" ? :drawer : agenda
         @agenda_as = agenda_as
@@ -768,8 +807,9 @@ module Shadcn
                                   "--event-calendar-tick:#{tick_size}",
                                   *weekend_style,
                                   *reading_style),
-          "class" => (WEEKEND_TOKENS if weekend),
+          "class" => [ (WEEKEND_TOKENS if weekend), (DENSITY_TOKENS if density_switch?) ].compact.join(" ").presence,
           "data-weekend" => weekend,
+          "data-density" => (density if density_switch?),
           # Read by the `sm:group-data-[overflow]` rule on the cells, and reset
           # by the controller when it draws a month with a different answer.
           "data-overflow" => ("true" if labelled? && schedule.overflow?),
@@ -921,6 +961,7 @@ module Shadcn
       def nav
         tag.div(
           safe_join([
+            (density_switch if density_switch?),
             *reading_controls,
             (preferences_dialog if preferences?),
             (legend_dialog if legend.any? || legend_content?),
@@ -1207,6 +1248,37 @@ module Shadcn
       # and is not here; these are the ones only one of them can act on — which
       # is what stopped two of them being drawn where they did nothing.
       def reading_controls = []
+
+      # Only where a day stacks chips: the workload month and week.
+      def density_reading? = false
+
+      def density_switch? = density.present? && density_reading?
+
+      # The Pen's "Vista": a label and three segments, an icon and a word each.
+      # A ToggleGroup, so the arrows move between them and the pressed one is
+      # announced; its `change` reaches the controller, which keeps the choice.
+      def density_switch
+        group = ToggleGroup::Component.new(
+          type: :single, variant: :outline, size: :sm, value: density,
+          "aria-label": shadcn_t("event_calendar.density.label"),
+          "data-shadcn--event-calendar-target": "density",
+          "data-action": "shadcn--toggle-group:change->shadcn--event-calendar#density"
+        )
+        tag.div(
+          safe_join([
+            tag.span(shadcn_t("event_calendar.density.label"), class: DENSITY_LABEL_CLASS, "aria-hidden": "true"),
+            render(group) do |toggle|
+              DENSITIES.each do |name|
+                toggle.with_item(value: name, pressed: name == density, class: "gap-1.5") do
+                  safe_join([ render(Icon::Component.new(DENSITY_ICONS.fetch(name), "aria-hidden": "true")),
+                              shadcn_t("event_calendar.density.#{name}") ])
+                end
+              end
+            end
+          ]),
+          "data-slot": "event-calendar-density", class: DENSITY_CLASS
+        )
+      end
 
       # `aria-hidden`: each day button already carries its whole date, so the
       # column headings are decoration by the time anything reads them.

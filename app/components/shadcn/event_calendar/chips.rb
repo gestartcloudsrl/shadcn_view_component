@@ -252,7 +252,7 @@ module Shadcn
                              class: [ TIME_CLASS, (TIME_FIXED_CLASS if item.multi_day?) ])
            end)
         ].compact),
-        class: CHIP_HEAD_CLASS
+        "data-slot": "event-calendar-day-chip-head", class: CHIP_HEAD_CLASS
         )
       end
 

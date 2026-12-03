@@ -148,6 +148,11 @@ module Shadcn
 
         def reading_controls = [ view_panel ]
 
+        # Not in rows: a row of chips scrolls sideways, and only the whole
+        # chip reads there. The rows the grid falls back to below `lg` are
+        # covered by the tokens, which act only outside rows.
+        def density_reading? = @arrangement != :rows
+
         def reading_label = grouping_label
 
         def reading_options = [ grouping_items, show_all_item ]
@@ -254,7 +259,7 @@ module Shadcn
         # and hiding one made switching free and everything else twice as
         # expensive — the same bargain `show_all:` stopped making, and the last
         # one left in this reading.
-        CHIPS_CLASS = "flex w-full flex-col gap-0.5"
+        CHIPS_CLASS = "flex w-full flex-col gap-1"
 
         # `bg-muted`, not a translucent `bg-background`. The translucent version
         # worked only while the cell underneath was tinted — the moment the ramp

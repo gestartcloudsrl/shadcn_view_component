@@ -382,6 +382,37 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  describe "density:" do
+    let(:options) { { reading: :workload, density: :compact, events: [ { title: "Job", starts_at: Time.zone.local(2026, 8, 20, 9) } ] } }
+
+    before { render_inline(calendar) }
+
+    it "puts the density on the calendar and a three-way switch in the toolbar", :aggregate_failures do
+      root = painted.at_css("[data-slot=event-calendar]")
+      switch = painted.at_css("[data-slot=event-calendar-nav] [data-slot=event-calendar-density]")
+      items = switch.css("[data-slot=toggle-group-item]")
+
+      expect(root["data-density"]).to eq("compact")
+      expect(items.map { |item| item["data-value"] }).to eq(%w[mini compact extended])
+      expect(items.map { |item| item["aria-pressed"] }).to eq(%w[false true false])
+      expect(switch.at_css("[data-slot=toggle-group]")["data-action"])
+        .to include("shadcn--toggle-group:change->shadcn--event-calendar#density")
+    end
+
+    it "draws no switch without it, in rows, nor in a reading whose days do not stack chips", :aggregate_failures do
+      plain = Nokogiri::HTML5.fragment(render_inline(described_class.new(**options, density: nil)).to_html)
+      hours = Nokogiri::HTML5.fragment(render_inline(described_class.new(**options, reading: :hours)).to_html)
+
+      expect(plain.at_css("[data-slot=event-calendar-density]")).to be_nil
+      expect(plain.at_css("[data-slot=event-calendar]")["data-density"]).to be_nil
+      expect(hours.at_css("[data-slot=event-calendar-density]")).to be_nil
+
+      rows = Nokogiri::HTML5.fragment(render_inline(described_class.new(**options, arrangement: :rows)).to_html)
+      expect(rows.at_css("[data-slot=event-calendar-density]")).to be_nil
+      expect(rows.at_css("[data-slot=event-calendar]")["data-density"]).to be_nil
+    end
+  end
+
   describe "placement: :head" do
     let(:options) do
       { reading: :workload, counts: true,
