@@ -13,6 +13,8 @@ module ShadcnViewComponent
       "chevron-left" => %(<path d="m15 18-6-6 6-6"/>),
       "chevron-right" => %(<path d="m9 18 6-6-6-6"/>),
       "chevron-up" => %(<path d="m18 15-6-6-6 6"/>),
+      "chevrons-left-right" => %(<path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/>),
+      "chevrons-right-left" => %(<path d="m20 17-5-5 5-5"/><path d="m4 17 5-5-5-5"/>),
       "circle-check" => %(<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>),
       "circle" => %(<circle cx="12" cy="12" r="10"/>),
       "ellipsis" => %(<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>),

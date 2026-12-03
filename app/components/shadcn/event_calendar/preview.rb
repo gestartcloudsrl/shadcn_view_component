@@ -135,6 +135,16 @@ module Shadcn
         render_with_template
       end
 
+      # Saturday and Sunday closed to a strip, with the button that opens them.
+      def weekend
+        render_with_template
+      end
+
+      # The same in rows: short grey rows, the button at the end of Saturday's.
+      def weekend_rows
+        render_with_template
+      end
+
       # @hidden
       def workload_by_assignee
         render_with_template

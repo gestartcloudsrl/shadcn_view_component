@@ -43,6 +43,9 @@ en:
       assignee_status:
         done: Done
         pending: Pending
+      weekend:
+        open: Show Saturday and Sunday
+        close: Hide Saturday and Sunday
       agenda_label: Events on the selected day
       drawer_hint: Press again to see the events.
       # The detail pane's way back to the list, under `agenda_detail:`.

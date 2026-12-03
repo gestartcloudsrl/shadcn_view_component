@@ -426,7 +426,7 @@ RSpec.describe "reverse parity" do
       rows:[&_[data-slot=event-calendar-weekdays]]:hidden
 
 
-    ],
+    ] + Shadcn::EventCalendar::Component::WEEKEND_TOKENS.split,
     "event-calendar-day-label" => %w[contents],
     "event-calendar-day-weekday" => %w[text-[0.7rem]],
     "event-calendar-title" => %w[sm:text-lg],
@@ -439,17 +439,30 @@ RSpec.describe "reverse parity" do
     # as `calendar.tsx` keys off `card-content`), or the host's
     # `--event-calendar-sticky-bg`.
     "event-calendar-weekdays" => %w[
-      grid-cols-7 sticky top-[var(--event-calendar-sticky-top,0px)]
+      grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] sticky top-[var(--event-calendar-sticky-top,0px)]
       bg-[color:var(--event-calendar-sticky-bg,var(--background))]
       [[data-slot=card]_&]:bg-[color:var(--event-calendar-sticky-bg,var(--card))]
     ],
     "event-calendar-grid" => %w[overflow-clip],
+    # The Pen's "Apri weekend": 22px, the icon at 14, on the line between
+    # Saturday and Sunday.
+    "event-calendar-weekend-toggle" => %w[
+      size-5.5 my-auto translate-x-1/2 [&_svg:not([class*='size-'])]:size-3.5
+    ],
+    # The same button at the end of Saturday's row, where rows have no header.
+    "event-calendar-weekend-row-toggle" => %w[
+      size-5.5 ms-auto self-center [&_svg:not([class*='size-'])]:size-3.5
+    ],
+    # A closed weekend day with something on it.
+    "event-calendar-day-dot" => %w[size-1.5 bg-muted-foreground],
     "event-calendar-weekday" => %w[sm:text-xs text-[0.7rem]],
     # The 1px rules between cells, drawn as gaps over a `bg-border` parent
     # rather than as borders on each cell — borders double up where two cells
     # meet, and a month grid cannot have lines of two widths.
     "event-calendar-weeks" => %w[gap-px],
-    "event-calendar-days" => %w[gap-px grid-cols-7],
+    # Every grid of the month reads its columns from one property, so that
+    # `weekend:` can narrow two of them and the bars and the header follow.
+    "event-calendar-days" => %w[gap-px grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))]],
     # The selection is an outline as well as a tint, and both halves are
     # measured: `bg-accent` alone separated a selected cell from a plain one by
     # 0.030 of perceptual lightness in the light palette against 0.124 in the
@@ -471,7 +484,7 @@ RSpec.describe "reverse parity" do
     # `top-8` clears the day number, and the row height is one bar plus its gap
     # — the two figures `Component#cell_height` derives a cell's height from.
     "event-calendar-segments" => %w[
-      auto-rows-[1.625rem] gap-x-px grid-cols-7 px-px top-8
+      auto-rows-[1.625rem] gap-x-px grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] px-px top-8
       group-data-[labelled]/event-calendar:sm:grid
     ],
     # The phone's whole vocabulary: one mark per event, all of them. Every rule

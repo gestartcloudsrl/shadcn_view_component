@@ -287,7 +287,7 @@ module Shadcn
       # on any other surface names it in `--event-calendar-sticky-bg`. With
       # `--background` alone, a calendar in a dark-palette Card had a row
       # darker than before, because the tint went over 0.145 instead of 0.205.
-      WEEKDAYS_CLASS = "sticky top-[var(--event-calendar-sticky-top,0px)] z-10 grid grid-cols-7 border-b " \
+      WEEKDAYS_CLASS = "sticky top-[var(--event-calendar-sticky-top,0px)] z-10 grid grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] border-b " \
                        "bg-[color:var(--event-calendar-sticky-bg,var(--background))] " \
                        "[[data-slot=card]_&]:bg-[color:var(--event-calendar-sticky-bg,var(--card))]"
       WEEKDAY_CLASS = "bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground " \
@@ -297,7 +297,7 @@ module Shadcn
       # of two widths, which is the thing a month grid cannot have.
       WEEKS_CLASS = "flex flex-col gap-px bg-border"
       WEEK_CLASS = "relative"
-      DAYS_CLASS = "grid grid-cols-7 gap-px"
+      DAYS_CLASS = "grid grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-px"
       # The selected day wears an **outline**, not a second ring, and both halves
       # of that were measured rather than chosen.
       #
@@ -341,6 +341,54 @@ module Shadcn
                   "group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) " \
                   "sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)"
       DAY_STILL_CLASS = DAY_CLASS.sub("hover:bg-accent/50 ", "")
+      # Saturday and Sunday, under `weekend:`. Closed, their two columns shrink
+      # to a strip (`--event-calendar-weekend`) that shows the day number and,
+      # where the day has events, a dot — the design library's "Calendario
+      # grid compact". Every grid of the month reads its columns from
+      # `--event-calendar-columns`, so the bars and the header stay in line
+      # with the cells without being told. The grid arrangement only: in rows
+      # a day is a row, and there is no column to close.
+      WEEKEND_DAYS = [ 6, 0 ].freeze
+      WEEKEND_TOKENS =
+        "data-[weekend=closed]:[--event-calendar-weekend:1.25rem] " \
+        "not-rows:data-[weekend=closed]:[&_[data-slot=event-calendar-weekday][data-weekend]>span]:invisible " \
+        "not-rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]]:items-center " \
+        "not-rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]]:bg-muted/50 " \
+        "not-rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]]:px-0 " \
+        "not-rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]>:not([data-slot=event-calendar-day-head],[data-slot=event-calendar-day-label],[data-slot=event-calendar-day-dot])]:hidden " \
+        "not-rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-head]>:not([data-slot=event-calendar-day-label])]:hidden " \
+        "not-rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-head]]:justify-center " \
+        "not-rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-number]]:size-auto " \
+        "not-rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-number]]:font-normal " \
+        "not-rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-number]]:text-foreground " \
+        "not-rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day-dot]]:block " \
+        "rows:[&_[data-slot=event-calendar-weekend-toggle]]:hidden " \
+        "rows:[&_[data-slot=event-calendar-weekend-row-toggle]]:inline-flex " \
+        "rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]]:h-9 " \
+        "rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]]:py-0 " \
+        "rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]]:items-center " \
+        "rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]]:bg-muted/50 " \
+        "rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]>:not([data-slot=event-calendar-day-head],[data-slot=event-calendar-day-label],[data-slot=event-calendar-weekend-row-toggle])]:hidden " \
+        "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-head]>:not([data-slot=event-calendar-day-label])]:hidden " \
+        "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-label]]:flex-row " \
+        "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-label]]:justify-center " \
+        "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-label]]:gap-1 " \
+        "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-number]]:font-normal " \
+        "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-weekday]]:text-foreground"
+      WEEKEND_DOT_CLASS = "hidden size-1.5 shrink-0 rounded-full bg-muted-foreground"
+      # The Pen's "Apri weekend": 22px, on the background with a rule, the
+      # icon in muted. It sits on the line between Saturday and Sunday when
+      # one follows the other, so it is the middle of the strip when closed.
+      WEEKEND_TOGGLE_CLASS = "absolute inset-y-0 z-10 my-auto size-5.5 rounded-sm bg-background text-muted-foreground " \
+                             "[&_svg:not([class*='size-'])]:size-3.5"
+      WEEKEND_OPEN_LABEL_CLASS = "hidden group-data-[weekend=closed]/event-calendar:contents"
+      WEEKEND_CLOSE_LABEL_CLASS = "hidden group-data-[weekend=open]/event-calendar:contents"
+      # In rows there is no header: the button sits at the end of Saturday's
+      # row, and only there — the root's `rows:` rule shows it.
+      WEEKEND_ROW_TOGGLE_CLASS = "ms-auto hidden size-5.5 shrink-0 self-center rounded-sm bg-background " \
+                                 "text-muted-foreground [&_svg:not([class*='size-'])]:size-3.5"
+      WEEKEND_TOGGLE_EDGE_CLASS = "right-0 translate-x-1/2"
+      WEEKEND_TOGGLE_MIDDLE_CLASS = "inset-x-0 mx-auto"
       DAY_NUMBER_CLASS = "flex size-6 shrink-0 items-center justify-center rounded-full text-xs " \
                          "font-medium tabular-nums select-none " \
                          "group-data-[outside]/day:text-muted-foreground " \
@@ -376,7 +424,7 @@ module Shadcn
       # decoration. They are also `pointer-events-none` — one tap target per
       # day is the whole mobile-first bargain, and it holds on desktop too.
       SEGMENTS_CLASS = "pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] " \
-                       "grid-cols-7 gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid"
+                       "grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid"
       EVENT_CLASS = "mx-px flex h-5.5 min-w-0 items-center gap-1 self-start rounded-sm " \
                     "bg-[var(--event-color)]/12 px-1.5 text-[0.7rem] leading-none font-medium " \
                     "text-(--event-ink) data-[continues-before]:rounded-l-none " \
@@ -492,7 +540,7 @@ module Shadcn
       end
 
       attr_reader :movable, :month, :selected, :max_events, :schedule, :reading, :month_url,
-                  :day_url, :day_attributes, :selectable, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
+                  :day_url, :day_attributes, :selectable, :weekend, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
                   :agenda_detail, :agenda_footer, :legend, :view_url, :shapes, :counts, :views
 
       # The readings that are not this class. `.new` hands over to them, so a
@@ -554,6 +602,11 @@ module Shadcn
       #   For a host that shows a day somewhere of its own (a fixed panel on
       #   today) and has no use for picking one. Pair it with `agenda: false`:
       #   the drawer opens from a selected day and there would be none.
+      # @param weekend [Symbol, nil] `:closed` draws Saturday and Sunday as a
+      #   narrow strip with a button that opens them, `:open` draws them in full
+      #   with the button that closes them; the choice the person makes is
+      #   remembered in the browser and wins over this one. `nil`, the default,
+      #   draws the week as it always was, with no button.
       # @param agenda [Boolean, Symbol] whether to render the built-in day view. `false`
       #   when the host has somewhere better to put it — a Sheet, a panel — and
       #   the day link is what fills it. It is not a leftover: it is what the
@@ -640,7 +693,7 @@ module Shadcn
       def initialize(month: nil, selected: nil, events: nil, max_events: 3,
                      week_starts_on: nil, reading: :auto,
                      default_color: :default, month_url: nil, day_url: nil,
-                     day_attributes: {}, selectable: true, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
+                     day_attributes: {}, selectable: true, weekend: nil, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
                      drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, legend: nil,
                      view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
@@ -653,6 +706,7 @@ module Shadcn
         @day_url = day_url
         @day_attributes = day_attributes
         @selectable = selectable
+        @weekend = weekend&.to_sym if %w[open closed].include?(weekend.to_s)
         # `:drawer` also arrives as the string a params hash carries.
         @agenda = agenda.to_s == "drawer" ? :drawer : agenda
         @agenda_as = agenda_as
@@ -712,7 +766,10 @@ module Shadcn
           "style" => merged_style("--event-calendar-cell:#{cell_height}rem",
                                   "--event-calendar-cell-more:#{cell_height(more: true)}rem",
                                   "--event-calendar-tick:#{tick_size}",
+                                  *weekend_style,
                                   *reading_style),
+          "class" => (WEEKEND_TOKENS if weekend),
+          "data-weekend" => weekend,
           # Read by the `sm:group-data-[overflow]` rule on the cells, and reset
           # by the controller when it draws a month with a different answer.
           "data-overflow" => ("true" if labelled? && schedule.overflow?),
@@ -1153,15 +1210,78 @@ module Shadcn
 
       # `aria-hidden`: each day button already carries its whole date, so the
       # column headings are decoration by the time anything reads them.
+      #
+      # On each name rather than on the row, since under `weekend:` the row
+      # also holds the button that opens and closes Saturday and Sunday, which
+      # a screen reader must reach.
       def weekdays
         names = I18n.t("date.abbr_day_names")
 
         tag.div(
           safe_join(month.weekday_numbers.map do |number|
-            tag.div(names[number], "data-slot": "event-calendar-weekday", class: WEEKDAY_CLASS)
+            weekend_day = weekend && WEEKEND_DAYS.include?(number)
+            tag.div(
+              safe_join([ tag.span(names[number], "aria-hidden": "true"),
+                          (weekend_toggle if weekend && number == WEEKEND_DAYS.first) ].compact),
+              "data-slot": "event-calendar-weekday", "data-weekend": ("true" if weekend_day),
+              class: [ WEEKDAY_CLASS, ("relative" if weekend_day) ]
+            )
           end),
-          "data-slot": "event-calendar-weekdays", class: WEEKDAYS_CLASS, "aria-hidden": "true"
+          "data-slot": "event-calendar-weekdays", class: WEEKDAYS_CLASS
         )
+      end
+
+      # Both icons and both names are drawn, and the calendar's own
+      # `data-weekend` shows the one that fits: the controller flips one
+      # attribute and the button follows.
+      def weekend_toggle(row: false)
+        render(Button::Component.new(
+          variant: :outline, size: :"icon-xs", type: "button",
+          "data-slot": (row ? "event-calendar-weekend-row-toggle" : "event-calendar-weekend-toggle"),
+          "aria-expanded": (weekend == :open).to_s,
+          "data-action": "click->shadcn--event-calendar#toggleWeekend",
+          class: (if row then WEEKEND_ROW_TOGGLE_CLASS
+                  else [ WEEKEND_TOGGLE_CLASS, (weekend_pair? ? WEEKEND_TOGGLE_EDGE_CLASS : WEEKEND_TOGGLE_MIDDLE_CLASS) ].join(" ")
+                  end)
+        )) do
+          safe_join(%i[open close].map do |side|
+            tag.span(
+              safe_join([ render(Icon::Component.new(side == :open ? "chevrons-left-right" : "chevrons-right-left",
+                                                     "aria-hidden": "true")),
+                          tag.span(shadcn_t("event_calendar.weekend.#{side}"), class: "sr-only") ]),
+              # Written out, not interpolated: Tailwind finds a class by reading
+              # the source, and `#{…}` is not one.
+              class: (side == :open ? WEEKEND_OPEN_LABEL_CLASS : WEEKEND_CLOSE_LABEL_CLASS)
+            )
+          end)
+        end
+      end
+
+      # Whether Sunday is the column right after Saturday — not so in a week
+      # that starts on Sunday, where the two are the first and the last.
+      def weekend_pair?
+        order = month.weekday_numbers
+        order.index(WEEKEND_DAYS.last) == order.index(WEEKEND_DAYS.first) + 1
+      end
+
+      def weekend_day?(day) = weekend && WEEKEND_DAYS.include?(day.wday)
+
+      def weekend_style
+        return [] unless weekend
+
+        columns = month.weekday_numbers.map do |number|
+          WEEKEND_DAYS.include?(number) ? "var(--event-calendar-weekend,minmax(0,1fr))" : "minmax(0,1fr)"
+        end
+        [ "--event-calendar-columns:#{columns.join(' ')}" ]
+      end
+
+      # A closed weekend day shows its number only; the dot says it is not
+      # empty. Drawn only for a weekend day with events, and hidden but in
+      # the open week.
+      def weekend_dot(day, on_day)
+        return unless weekend_day?(day) && on_day.any?
+
+        tag.span("", "data-slot": "event-calendar-day-dot", class: WEEKEND_DOT_CLASS, "aria-hidden": "true")
       end
 
       # `role="grid"` and a keyboard, which is the pattern the gem's own
@@ -1220,13 +1340,14 @@ module Shadcn
         href = day_url&.call(day)
 
         tag.public_send(href ? :a : :button,
-          safe_join(cell_body(day, on_day:, assignees:, hidden:, heads:)),
+          safe_join([ *cell_body(day, on_day:, assignees:, hidden:, heads:), weekend_dot(day, on_day) ].compact),
           **(href ? { href: } : { type: "button", "data-action": "click->shadcn--event-calendar#select" }),
           **(day == selected && agenda_drawer? ? drawer_opener : {}),
           **(href && agenda_drawer? ? merge_attributes({ "data-action": OPEN_DAY_ACTION }, day_attributes).symbolize_keys : day_attributes),
           "data-slot": "event-calendar-day",
           class: DAY_CLASS,
           "data-day": day.iso8601,
+          "data-weekend": ("true" if weekend_day?(day)),
           "data-today": ("true" if day == Date.current),
           "data-selected": ("true" if day == selected),
           "data-outside": ("true" if month.outside?(day)),
@@ -1261,10 +1382,12 @@ module Shadcn
       # the button, the selection and the hover that would promise a click.
       def still_day_cell(day, on_day:, assignees:, hidden:, heads: [])
         tag.div(
-          safe_join(cell_body(day, on_day:, assignees:, hidden:, heads:)),
+          safe_join([ *cell_body(day, on_day:, assignees:, hidden:, heads:), weekend_dot(day, on_day),
+                      (weekend_toggle(row: true) if weekend && day.wday == WEEKEND_DAYS.first) ].compact),
           "data-slot": "event-calendar-day",
           class: DAY_STILL_CLASS,
           "data-day": day.iso8601,
+          "data-weekend": ("true" if weekend_day?(day)),
           "data-today": ("true" if day == Date.current),
           "data-outside": ("true" if month.outside?(day)),
           role: cell_role,

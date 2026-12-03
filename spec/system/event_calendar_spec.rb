@@ -3107,4 +3107,63 @@ RSpec.describe "Event calendar", :js do
       expect(wheel_over("grid")[:page]).to be_positive
     end
   end
+
+  describe "a closed weekend" do
+    def widths
+      page.evaluate_script(<<~JS)
+        [...document.querySelectorAll("[data-slot=event-calendar-days]")[1].children].map((cell) => Math.round(cell.getBoundingClientRect().width))
+      JS
+    end
+
+    before do
+      page.driver.browser.manage.window.resize_to(1400, 1000)
+      visit_preview("event_calendar", :weekend)
+      page.execute_script("localStorage.removeItem('shadcn-event-calendar-weekend')")
+      visit_preview("event_calendar", :weekend)
+    end
+
+    after { page.execute_script("localStorage.removeItem('shadcn-event-calendar-weekend')") }
+
+    it "shrinks Saturday and Sunday to a strip, and the button opens them", :aggregate_failures do
+      closed = widths
+      expect(closed.last(2)).to all(be <= 21)
+      expect(closed.first(5)).to all(be > 100)
+
+      find("[data-slot=event-calendar-weekend-toggle]").click
+
+      expect(page).to have_css("#{calendar}[data-weekend=open]")
+      expect(widths.uniq.size).to be <= 2
+      expect(find("[data-slot=event-calendar-weekend-toggle]")["aria-expanded"]).to eq("true")
+    end
+
+    it "remembers the choice for the next calendar" do
+      find("[data-slot=event-calendar-weekend-toggle]").click
+      visit_preview("event_calendar", :weekend)
+
+      expect(page).to have_css("#{calendar}[data-weekend=open]")
+    end
+  end
+
+  describe "a closed weekend in rows" do
+    def height(day) = page.evaluate_script(%(Math.round(document.querySelector('[data-day="#{day}"]').getBoundingClientRect().height)))
+
+    before do
+      page.driver.browser.manage.window.resize_to(1400, 1000)
+      visit_preview("event_calendar", :weekend_rows)
+      page.execute_script("localStorage.removeItem('shadcn-event-calendar-weekend')")
+      visit_preview("event_calendar", :weekend_rows)
+    end
+
+    after { page.execute_script("localStorage.removeItem('shadcn-event-calendar-weekend')") }
+
+    it "draws Saturday and Sunday as short rows, and Saturday's button opens them", :aggregate_failures do
+      expect([ height("2026-08-15"), height("2026-08-16") ]).to all(be <= 37)
+      expect(height("2026-08-14")).to be > 37
+
+      first("[data-slot=event-calendar-weekend-row-toggle]").click
+
+      expect(page).to have_css("#{calendar}[data-weekend=open]")
+      expect(height("2026-08-15")).to be > 37
+    end
+  end
 end

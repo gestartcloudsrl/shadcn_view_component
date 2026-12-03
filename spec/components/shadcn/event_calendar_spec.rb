@@ -414,6 +414,52 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  describe "weekend:" do
+    let(:options) do
+      { weekend: :closed, events: [ { title: "Saturday job", starts_at: Time.zone.local(2026, 8, 15, 9) } ] }
+    end
+
+    before { render_inline(calendar) }
+
+    it "reads every grid's columns from one property, the weekend's two from its own", :aggregate_failures do
+      root = painted.at_css("[data-slot=event-calendar]")
+
+      expect(root["data-weekend"]).to eq("closed")
+      expect(root["style"]).to include(
+        "--event-calendar-columns:#{([ 'minmax(0,1fr)' ] * 5 + [ 'var(--event-calendar-weekend,minmax(0,1fr))' ] * 2).join(' ')}"
+      )
+      expect(parts("event-calendar-days").first["class"]).to include("grid-cols-[var(--event-calendar-columns")
+    end
+
+    it "marks Saturday and Sunday, in the header and in the month", :aggregate_failures do
+      expect(parts("event-calendar-weekday").map { |cell| cell["data-weekend"] }).to eq([ nil ] * 5 + [ "true" ] * 2)
+      expect(day("2026-08-15")["data-weekend"]).to eq("true")
+      expect(day("2026-08-14")["data-weekend"]).to be_nil
+    end
+
+    it "puts a dot on a weekend day with events, and on no other" do
+      expect(painted.css("[data-slot=event-calendar-day-dot]").map { |dot| dot.parent["data-day"] }).to eq([ "2026-08-15" ])
+    end
+
+    it "offers one button that opens them, named for a screen reader", :aggregate_failures do
+      toggle = parts("event-calendar-weekend-toggle")
+
+      expect(toggle.size).to eq(1)
+      expect(toggle.first["aria-expanded"]).to eq("false")
+      expect(toggle.first["data-action"]).to eq("click->shadcn--event-calendar#toggleWeekend")
+      expect(toggle.first.text).to include("Show Saturday and Sunday", "Hide Saturday and Sunday")
+      expect(toggle.first.ancestors("[aria-hidden]")).to be_empty
+    end
+
+    context "when it is not asked for" do
+      let(:options) { {} }
+
+      it "draws the week as it was, with no button" do
+        expect(painted.css("[data-weekend], [data-slot=event-calendar-weekend-toggle]")).to be_empty
+      end
+    end
+  end
+
   describe "selectable: false" do
     subject(:calendar) do
       described_class.new(month: Date.new(2026, 8, 1), selected: Date.new(2026, 8, 20), selectable: false,

@@ -18,25 +18,39 @@
 </div>
 </div>
 <div data-slot="event-calendar-grid" class="overflow-clip rounded-md border">
-<div data-slot="event-calendar-weekdays" class="sticky top-[var(--event-calendar-sticky-top,0px)] z-10 grid grid-cols-7 border-b bg-[color:var(--event-calendar-sticky-bg,var(--background))] [[data-slot=card]_&amp;]:bg-[color:var(--event-calendar-sticky-bg,var(--card))]" aria-hidden="true">
-<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">Mon
+<div data-slot="event-calendar-weekdays" class="sticky top-[var(--event-calendar-sticky-top,0px)] z-10 grid grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] border-b bg-[color:var(--event-calendar-sticky-bg,var(--background))] [[data-slot=card]_&amp;]:bg-[color:var(--event-calendar-sticky-bg,var(--card))]">
+<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">
+<span aria-hidden="true">Mon
+</span>
 </div>
-<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">Tue
+<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">
+<span aria-hidden="true">Tue
+</span>
 </div>
-<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">Wed
+<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">
+<span aria-hidden="true">Wed
+</span>
 </div>
-<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">Thu
+<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">
+<span aria-hidden="true">Thu
+</span>
 </div>
-<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">Fri
+<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">
+<span aria-hidden="true">Fri
+</span>
 </div>
-<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">Sat
+<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">
+<span aria-hidden="true">Sat
+</span>
 </div>
-<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">Sun
+<div data-slot="event-calendar-weekday" class="bg-muted/50 py-2 text-center text-[0.7rem] font-medium text-muted-foreground select-none sm:text-xs">
+<span aria-hidden="true">Sun
+</span>
 </div>
 </div>
 <div data-slot="event-calendar-weeks" class="flex flex-col gap-px bg-border" role="grid" aria-label="August 2026" data-shadcn--event-calendar-target="weeks" data-action="keydown-&gt;shadcn--event-calendar#keydown">
 <div data-slot="event-calendar-week" class="relative" role="presentation">
-<div data-slot="event-calendar-days" class="grid grid-cols-7 gap-px" role="row">
+<div data-slot="event-calendar-days" class="grid grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-px" role="row">
 <button type="button" data-action="click-&gt;shadcn--event-calendar#select" data-slot="event-calendar-day" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)" data-day="2026-07-27" data-outside="true" role="gridcell" tabindex="-1" aria-label="Monday, July 27, 2026">
 <span data-slot="event-calendar-day-label" class="contents shrink-0 items-center gap-1">
 <span data-slot="event-calendar-day-weekday" class="hidden text-[0.7rem] font-normal text-muted-foreground tabular-nums">Mon
@@ -98,7 +112,7 @@
 </span>
 </button>
 </div>
-<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-7 gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
+<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
 <div data-slot="event-calendar-event" class="mx-px flex h-5.5 min-w-0 items-center gap-1 self-start rounded-sm bg-[var(--event-color)]/12 px-1.5 text-[0.7rem] leading-none font-medium text-(--event-ink) data-[continues-before]:rounded-l-none data-[continues-after]:rounded-r-none" style="grid-column:6 / span 1;grid-row:1" data-color="default" title="All Day Event">
 <span data-slot="event-calendar-event-title" class="truncate">All Day Event
 </span>
@@ -106,7 +120,7 @@
 </div>
 </div>
 <div data-slot="event-calendar-week" class="relative" role="presentation">
-<div data-slot="event-calendar-days" class="grid grid-cols-7 gap-px" role="row">
+<div data-slot="event-calendar-days" class="grid grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-px" role="row">
 <button type="button" data-action="click-&gt;shadcn--event-calendar#select" data-slot="event-calendar-day" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)" data-day="2026-08-03" role="gridcell" tabindex="-1" aria-label="Monday, August 3, 2026">
 <span data-slot="event-calendar-day-label" class="contents shrink-0 items-center gap-1">
 <span data-slot="event-calendar-day-weekday" class="hidden text-[0.7rem] font-normal text-muted-foreground tabular-nums">Mon
@@ -176,7 +190,7 @@
 </span>
 </button>
 </div>
-<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-7 gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
+<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
 <div data-slot="event-calendar-event" class="mx-px flex h-5.5 min-w-0 items-center gap-1 self-start rounded-sm bg-[var(--event-color)]/12 px-1.5 text-[0.7rem] leading-none font-medium text-(--event-ink) data-[continues-before]:rounded-l-none data-[continues-after]:rounded-r-none" style="grid-column:5 / span 3;grid-row:1" data-color="blue" title="Long Event">
 <span data-slot="event-calendar-event-title" class="truncate">Long Event
 </span>
@@ -184,7 +198,7 @@
 </div>
 </div>
 <div data-slot="event-calendar-week" class="relative" role="presentation">
-<div data-slot="event-calendar-days" class="grid grid-cols-7 gap-px" role="row">
+<div data-slot="event-calendar-days" class="grid grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-px" role="row">
 <button type="button" data-action="click-&gt;shadcn--event-calendar#select" data-slot="event-calendar-day" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)" data-day="2026-08-10" role="gridcell" tabindex="-1" aria-label="Monday, August 10, 2026">
 <span data-slot="event-calendar-day-label" class="contents shrink-0 items-center gap-1">
 <span data-slot="event-calendar-day-weekday" class="hidden text-[0.7rem] font-normal text-muted-foreground tabular-nums">Mon
@@ -250,7 +264,7 @@
 </span>
 </button>
 </div>
-<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-7 gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
+<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
 <div data-slot="event-calendar-event" class="mx-px flex h-5.5 min-w-0 items-center gap-1 self-start rounded-sm bg-[var(--event-color)]/12 px-1.5 text-[0.7rem] leading-none font-medium text-(--event-ink) data-[continues-before]:rounded-l-none data-[continues-after]:rounded-r-none" style="grid-column:3 / span 1;grid-row:1" data-color="rose" title="Team Sync">
 <span data-slot="event-calendar-event-dot" class="size-1.5 shrink-0 rounded-full bg-(--event-color)">
 </span>
@@ -270,7 +284,7 @@
 </div>
 </div>
 <div data-slot="event-calendar-week" class="relative" role="presentation">
-<div data-slot="event-calendar-days" class="grid grid-cols-7 gap-px" role="row">
+<div data-slot="event-calendar-days" class="grid grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-px" role="row">
 <button type="button" data-action="click-&gt;shadcn--event-calendar#select" data-slot="event-calendar-day" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)" data-day="2026-08-17" role="gridcell" tabindex="-1" aria-label="Monday, August 17, 2026">
 <span data-slot="event-calendar-day-label" class="contents shrink-0 items-center gap-1">
 <span data-slot="event-calendar-day-weekday" class="hidden text-[0.7rem] font-normal text-muted-foreground tabular-nums">Mon
@@ -350,7 +364,7 @@
 </span>
 </button>
 </div>
-<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-7 gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
+<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
 <div data-slot="event-calendar-event" class="mx-px flex h-5.5 min-w-0 items-center gap-1 self-start rounded-sm bg-[var(--event-color)]/12 px-1.5 text-[0.7rem] leading-none font-medium text-(--event-ink) data-[continues-before]:rounded-l-none data-[continues-after]:rounded-r-none" style="grid-column:3 / span 3;grid-row:1" data-color="violet" title="Conference">
 <span data-slot="event-calendar-event-title" class="truncate">Conference
 </span>
@@ -382,7 +396,7 @@
 </div>
 </div>
 <div data-slot="event-calendar-week" class="relative" role="presentation">
-<div data-slot="event-calendar-days" class="grid grid-cols-7 gap-px" role="row">
+<div data-slot="event-calendar-days" class="grid grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-px" role="row">
 <button type="button" data-action="click-&gt;shadcn--event-calendar#select" data-slot="event-calendar-day" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)" data-day="2026-08-24" role="gridcell" tabindex="-1" aria-label="Monday, August 24, 2026">
 <span data-slot="event-calendar-day-label" class="contents shrink-0 items-center gap-1">
 <span data-slot="event-calendar-day-weekday" class="hidden text-[0.7rem] font-normal text-muted-foreground tabular-nums">Mon
@@ -444,7 +458,7 @@
 </span>
 </button>
 </div>
-<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-7 gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
+<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
 <div data-slot="event-calendar-event" class="mx-px flex h-5.5 min-w-0 items-center gap-1 self-start rounded-sm bg-[var(--event-color)]/12 px-1.5 text-[0.7rem] leading-none font-medium text-(--event-ink) data-[continues-before]:rounded-l-none data-[continues-after]:rounded-r-none" style="grid-column:5 / span 1;grid-row:1" data-color="green" title="Release">
 <span data-slot="event-calendar-event-dot" class="size-1.5 shrink-0 rounded-full bg-(--event-color)">
 </span>
@@ -456,7 +470,7 @@
 </div>
 </div>
 <div data-slot="event-calendar-week" class="relative" role="presentation">
-<div data-slot="event-calendar-days" class="grid grid-cols-7 gap-px" role="row">
+<div data-slot="event-calendar-days" class="grid grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-px" role="row">
 <button type="button" data-action="click-&gt;shadcn--event-calendar#select" data-slot="event-calendar-day" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)" data-day="2026-08-31" role="gridcell" tabindex="-1" aria-label="Monday, August 31, 2026">
 <span data-slot="event-calendar-day-label" class="contents shrink-0 items-center gap-1">
 <span data-slot="event-calendar-day-weekday" class="hidden text-[0.7rem] font-normal text-muted-foreground tabular-nums">Mon
@@ -514,7 +528,7 @@
 </span>
 </button>
 </div>
-<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-7 gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
+<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
 </div>
 </div>
 </div>
@@ -581,7 +595,7 @@
 </div>
 <template data-shadcn--event-calendar-target="prototypes">
 <div data-slot="event-calendar-week" class="relative" role="presentation">
-<div data-slot="event-calendar-days" class="grid grid-cols-7 gap-px" role="row">
+<div data-slot="event-calendar-days" class="grid grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-px" role="row">
 <button type="button" data-action="click-&gt;shadcn--event-calendar#select" data-slot="event-calendar-day" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors hover:bg-accent/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)" data-day="2026-07-27" data-outside="true" role="gridcell" tabindex="-1" aria-label="Monday, July 27, 2026">
 <span data-slot="event-calendar-day-label" class="contents shrink-0 items-center gap-1">
 <span data-slot="event-calendar-day-weekday" class="hidden text-[0.7rem] font-normal text-muted-foreground tabular-nums">Mon
@@ -639,7 +653,7 @@
 </span>
 </button>
 </div>
-<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-7 gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
+<div data-slot="event-calendar-segments" class="pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid" aria-hidden="true">
 </div>
 </div>
 <div data-slot="event-calendar-event" class="mx-px flex h-5.5 min-w-0 items-center gap-1 self-start rounded-sm bg-[var(--event-color)]/12 px-1.5 text-[0.7rem] leading-none font-medium text-(--event-ink) data-[continues-before]:rounded-l-none data-[continues-after]:rounded-r-none" style="grid-column:1 / span 1;grid-row:1" data-color="default" title="">

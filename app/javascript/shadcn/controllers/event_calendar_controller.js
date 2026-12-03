@@ -27,6 +27,10 @@ const WHEEL_LINE = 16
 // to agree or a bar lands in a different row after you press ›. The server's is
 // the one with the tests; this one is kept identical on purpose, down to
 // "lowest free lane" rather than "next free lane".
+// Where the open or closed weekend is remembered: one answer per browser,
+// whatever the month or the page.
+const WEEKEND_KEY = "shadcn-event-calendar-weekend"
+
 export default class extends Controller {
   static targets = [ "title", "weeks", "agendaDate", "agendaCount", "agendaList", "agendaEmpty",
                      "prototypes", "groupLabel", "announcer", "preferencesDialog", "preferencesForm",
@@ -125,6 +129,7 @@ export default class extends Controller {
 
   connect() {
     this.restorePreferences()
+    this.restoreWeekend()
 
     // Only a reading that redraws ships shapes to redraw from. Workload, hours
     // and daily are drawn whole by the server and carry no `prototypes`
@@ -557,6 +562,41 @@ export default class extends Controller {
     }
   }
 
+  // Saturday and Sunday, under `weekend:`: one attribute on the calendar
+  // decides the columns, the strip and which half of the button shows. The
+  // person's choice is kept in the browser, so the next month — a new frame,
+  // a new calendar — opens the way they left it.
+  toggleWeekend(event) {
+    const state = this.element.dataset.weekend === "open" ? "closed" : "open"
+
+    this.applyWeekend(state)
+    try {
+      localStorage.setItem(WEEKEND_KEY, state)
+    } catch {
+      // Storage refused (a private window, a quota): the choice holds for
+      // this page and is not remembered.
+    }
+    event.currentTarget.focus()
+  }
+
+  restoreWeekend() {
+    if (!this.element.dataset.weekend) return
+
+    let saved = null
+    try {
+      saved = localStorage.getItem(WEEKEND_KEY)
+    } catch {
+      return
+    }
+    if (saved === "open" || saved === "closed") this.applyWeekend(saved)
+  }
+
+  applyWeekend(state) {
+    this.element.dataset.weekend = state
+    this.element.querySelectorAll("[data-action*='#toggleWeekend']").forEach((toggle) => {
+      toggle.setAttribute("aria-expanded", state === "open" ? "true" : "false")
+    })
+  }
   select(event) {
     const day = event.currentTarget.dataset.day
     if (!day) return
