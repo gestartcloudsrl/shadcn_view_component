@@ -145,6 +145,15 @@ module Shadcn
         render_with_template
       end
 
+      # A control in each day, shown while the day is under the pointer: the "+"
+      # a host puts there to start a job on that day. `arrangement=rows` puts it
+      # at the end of the row instead of over the number.
+      #
+      # @param arrangement select [auto, rows]
+      def day_action(arrangement: "auto")
+        render_with_template(locals: { arrangement: arrangement.to_sym })
+      end
+
       # The toolbar's switch between one line a job, two chips to a row and one.
       def density_switch
         render_with_template

@@ -429,7 +429,17 @@ RSpec.describe "reverse parity" do
 
 
     ] + Shadcn::EventCalendar::Component::WEEKEND_TOKENS.split +
-      Shadcn::EventCalendar::Component::DENSITY_TOKENS.split,
+      Shadcn::EventCalendar::Component::DENSITY_TOKENS.split +
+      # `day_action:`'s rules on the root, because `rows:` and the hover on the
+      # number read what only the root and the cell know: the control goes to the
+      # row's end, and the number gives way to it while it shows.
+      Shadcn::EventCalendar::Component::DAY_ACTION_TOKENS.split,
+    # `day_action:`: the host's control in a day. Over the number in the grid,
+    # out of sight and of the pointer until the day is hovered, and never on a
+    # pointer that cannot hover.
+    "event-calendar-day-action" => %w[
+      group-hover/day:opacity-100 group-hover/day:pointer-events-auto pointer-coarse:hidden left-1.5
+    ],
     # `density:`'s switch: on the toolbar from `lg`, where the grid it acts on is.
     "event-calendar-density" => %w[lg:flex],
     # `placement: :head`: the faces at the end of the day's head.

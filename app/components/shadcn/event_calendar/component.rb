@@ -433,6 +433,37 @@ module Shadcn
                                  "text-muted-foreground [&_svg:not([class*='size-'])]:size-3.5"
       WEEKEND_TOGGLE_EDGE_CLASS = "right-0 translate-x-1/2"
       WEEKEND_TOGGLE_MIDDLE_CLASS = "inset-x-0 mx-auto"
+      # `day_action:`, the host's control in a day. It is a hover affordance, so
+      # it is there to be found and out of the way until then: transparent and
+      # `pointer-events-none` until the day is under the pointer (a hidden "+"
+      # must not be pressable), and never on a coarse pointer, which has no hover
+      # and would only get a control it cannot see coming.
+      #
+      # In the grid it sits *over the day's number*, in the number's own box
+      # (`pt-1.5`, `px-1.5` from `sm`, `size-6`), not beside it: beside it would
+      # cover the absence faces at the end of the head, which a weekday cell a
+      # hundred and twenty pixels wide already fills with three. The grid is
+      # only drawn from `lg`, so the `sm` padding is the one that applies. The
+      # number fades while the control is shown, so the two never read as one
+      # glyph on top of the other.
+      #
+      # In rows it is a flex child at the row's end (`h-20`, so it grows nothing).
+      # `ROWS_TOKENS`-style rules on the root, because `rows:` reads
+      # `data-rows` on the root, not on the cell. The open Saturday already has
+      # the weekend button on `ms-auto`, and two automatic margins would share
+      # the space: the last token gives the control a small margin instead.
+      # A closed weekend needs no rule here: `WEEKEND_TOKENS` hides every child
+      # of the cell it does not name.
+      DAY_ACTION_CLASS = "absolute top-1.5 left-1.5 flex size-6 items-center justify-center " \
+                         "pointer-events-none opacity-0 transition-opacity " \
+                         "group-hover/day:pointer-events-auto group-hover/day:opacity-100 pointer-coarse:hidden"
+      DAY_ACTION_TOKENS =
+        "rows:[&_[data-slot=event-calendar-day-action]]:static " \
+        "rows:[&_[data-slot=event-calendar-day-action]]:ms-auto " \
+        "rows:[&_[data-slot=event-calendar-day-action]]:shrink-0 " \
+        "rows:[&_[data-slot=event-calendar-weekend-row-toggle]+[data-slot=event-calendar-day-action]]:ms-1 " \
+        "not-rows:pointer-fine:[&_[data-slot=event-calendar-day]:not([data-weekend]):has([data-slot=event-calendar-day-action]):hover_[data-slot=event-calendar-day-number]]:opacity-0 " \
+        "not-rows:not-data-[weekend=closed]:pointer-fine:[&_[data-slot=event-calendar-day][data-weekend]:has([data-slot=event-calendar-day-action]):hover_[data-slot=event-calendar-day-number]]:opacity-0"
       DAY_NUMBER_CLASS = "flex size-6 shrink-0 items-center justify-center rounded-full text-xs " \
                          "font-medium tabular-nums select-none " \
                          "group-data-[outside]/day:text-muted-foreground " \
@@ -586,7 +617,7 @@ module Shadcn
       attr_reader :movable, :month, :selected, :max_events, :schedule, :reading, :month_url,
                   :day_url, :day_attributes, :selectable, :weekend, :default_icon, :title_class,
                   :event_popover, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
-                  :agenda_detail, :agenda_footer, :legend, :view_url, :shapes, :counts, :views
+                  :agenda_detail, :agenda_footer, :day_action, :legend, :view_url, :shapes, :counts, :views
 
       # The readings that are not this class. `.new` hands over to them, so a
       # host writes `Component.new(reading: :hours)` and never names a subclass
@@ -704,6 +735,19 @@ module Shadcn
       #   the detail as a row does. Called for every day the grid holds, since
       #   in the browser the selection moves without asking the server.
       #   Anything that does not respond to `call` is the same as `nil`.
+      # @param day_action [#call, nil] `selectable: false` only, and only in the
+      #   readings that stack chips in a day — the workload month and the
+      #   week's rows, not a timeline of hours: given a `Date`, a control to draw
+      #   in that day's cell — a component, or a string, escaped unless it is
+      #   `html_safe` — or `nil` for none on that day. It is the cell's last
+      #   child, shown while the day is under the pointer and never on a coarse
+      #   pointer; a closed weekend hides it with the rest of the cell. A day a
+      #   press does nothing to is the only one that can hold a link, and a
+      #   reading the browser draws has no place for it, so there it is off.
+      #   Give whatever takes focus `tabindex: -1`: the month keeps one tab stop
+      #   on purpose, and forty-two more would undo it, and the arrow keys
+      #   ignore a key that starts in the control. Anything that does not respond
+      #   to `call` is the same as `nil`.
       # @param legend [Array<Hash>, nil] what the colours mean (and see
       #   `with_legend_content`, for the host's own words in the same dialog):
       #   `[{ color: "--calendar-programmed", label: "Scheduled" }, ...]`, where
@@ -757,7 +801,7 @@ module Shadcn
                      day_attributes: {}, selectable: true, weekend: nil, default_icon: nil, title_class: nil,
                      event_popover: false, density: nil,
                      agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
-                     drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, legend: nil,
+                     drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, day_action: nil, legend: nil,
                      view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
                      **attributes)
@@ -784,6 +828,7 @@ module Shadcn
         # reach `frame:` too. Anything but a Hash is off rather than an error.
         @agenda_detail = agenda_detail.with_indifferent_access if agenda_detail.is_a?(Hash)
         @agenda_footer = agenda_footer if agenda_footer.respond_to?(:call)
+        @day_action = day_action if day_action.respond_to?(:call)
         @legend = legend_entries(legend, default_color)
         # Checked against its list. Unchecked, `reading: :workLoad` off a params
         # hash fell through every branch and rendered a silent fourth thing: no
@@ -835,7 +880,8 @@ module Shadcn
                                   "--event-calendar-tick:#{tick_size}",
                                   *weekend_style,
                                   *reading_style),
-          "class" => [ (WEEKEND_TOKENS if weekend), (DENSITY_TOKENS if density_switch?) ].compact.join(" ").presence,
+          "class" => [ (WEEKEND_TOKENS if weekend), (DENSITY_TOKENS if density_switch?),
+                       (DAY_ACTION_TOKENS if day_action?) ].compact.join(" ").presence,
           "data-weekend" => weekend,
           "data-density" => (density if density_switch?),
           # Read by the `sm:group-data-[overflow]` rule on the cells, and reset
@@ -1283,6 +1329,14 @@ module Shadcn
 
       def density_switch? = density.present? && density_reading?
 
+      # Where `day_action:` has a place: a day a press does nothing to, drawn by
+      # the server, in a reading that stacks chips in it. A timeline lays its
+      # hours out under the head, so the rows rule would put the control after
+      # the timeline, where nobody decided it should be.
+      def day_action_reading? = false
+
+      def day_action? = day_action.present? && !selectable && !client_drawn? && day_action_reading?
+
       # The Pen's "Vista": a label and three segments, an icon and a word each.
       # A ToggleGroup, so the arrows move between them and the pressed one is
       # announced; its `change` reaches the controller, which keeps the choice.
@@ -1489,10 +1543,30 @@ module Shadcn
       def still_day_cell(day, on_day:, assignees:, hidden:, heads: [])
         tag.div(
           safe_join([ *cell_body(day, on_day:, assignees:, hidden:, heads:), weekend_dot(day, on_day),
-                      (weekend_toggle(row: true) if weekend && day.wday == WEEKEND_DAYS.first) ].compact),
+                      (weekend_toggle(row: true) if weekend && day.wday == WEEKEND_DAYS.first),
+                      day_action_part(day) ].compact),
           **day_facts(day, on_day),
           class: DAY_STILL_CLASS
         )
+      end
+
+      # The host's control in the day, or nothing: a day it has none for is
+      # `nil` or empty, and gets no empty container to sit over the number.
+      def day_action_part(day)
+        return unless day_action?
+
+        content = host_content(day_action.call(day))
+        return if content.blank?
+
+        tag.div(content, "data-slot": "event-calendar-day-action", class: DAY_ACTION_CLASS)
+      end
+
+      # What a host's callable returned, as markup: rendered if it is a
+      # component, escaped if it is a string unless it says it is safe.
+      def host_content(value)
+        return if value.nil?
+
+        value.respond_to?(:render_in) ? render(value) : ERB::Util.html_escape(value.to_s)
       end
 
       # Every part of the cell reads the collections it was *handed*. Two of the
@@ -1744,10 +1818,7 @@ module Shadcn
       end
 
       def agenda_footer_content(day)
-        content = agenda_footer.call(day)
-        return if content.nil?
-
-        content.respond_to?(:render_in) ? render(content) : ERB::Util.html_escape(content.to_s)
+        host_content(agenda_footer.call(day))
       end
 
       def agenda_back

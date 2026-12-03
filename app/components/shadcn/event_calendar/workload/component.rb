@@ -153,6 +153,9 @@ module Shadcn
         # covered by the tokens, which act only outside rows.
         def density_reading? = @arrangement != :rows
 
+        # A day stacks its chips here, in the grid and in rows alike.
+        def day_action_reading? = true
+
         def reading_label = grouping_label
 
         def reading_options = [ grouping_items, show_all_item ]

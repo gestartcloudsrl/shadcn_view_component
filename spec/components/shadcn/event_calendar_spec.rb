@@ -1174,6 +1174,95 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  describe "day_action:" do
+    let(:link) { ->(day) { tag_for(day) } }
+    let(:tokens) { described_class::DAY_ACTION_TOKENS.split }
+
+    def tag_for(day) = "<a href=\"/jobs/new?date=#{day.iso8601}\">+</a>".html_safe
+
+    def draw(**options)
+      render_inline(described_class.new(month: Date.new(2026, 8, 1), selected: Date.new(2026, 8, 20), agenda: false,
+                                        events: [], **options))
+      Nokogiri::HTML5.fragment(rendered_content.to_s)
+    end
+
+    def actions(doc) = doc.css("[data-slot=event-calendar-day-action]")
+
+    it "draws one as the last child of every day's cell, but a day the lambda answers nil", :aggregate_failures do
+      doc = draw(reading: :workload, selectable: false,
+                 day_action: ->(day) { link.call(day) unless day == Date.new(2026, 8, 21) })
+      cells = doc.css("[data-slot=event-calendar-day]")
+      with = cells.reject { |cell| cell["data-day"] == "2026-08-21" }
+
+      expect(actions(doc).size).to eq(with.size)
+      expect(with.map { |cell| cell.element_children.last["data-slot"] }.uniq).to eq([ "event-calendar-day-action" ])
+      expect(with.map { |cell| cell.css("> [data-slot=event-calendar-day-action] > a").map { |a| a["href"] } })
+        .to eq(with.map { |cell| [ "/jobs/new?date=#{cell['data-day']}" ] })
+      expect(cells.find { |cell| cell["data-day"] == "2026-08-21" }.css("[data-slot=event-calendar-day-action]")).to be_empty
+      expect(doc.at_css("[data-slot=event-calendar]")["class"].split).to include(*tokens)
+    end
+
+    it "draws nothing while a press selects the day" do
+      expect(actions(draw(reading: :workload, day_action: link))).to be_empty
+    end
+
+    it "draws nothing where the browser draws the days, nor in the template, nor calls the lambda", :aggregate_failures do
+      calls = []
+      doc = draw(selectable: false, day_action: ->(day) { (calls << day) && link.call(day) })
+
+      expect(actions(doc)).to be_empty
+      expect(doc.css("template").map(&:inner_html).join).not_to include("event-calendar-day-action")
+      expect(calls).to be_empty
+      expect(doc.at_css("[data-slot=event-calendar]")["class"].split).not_to include(*tokens)
+    end
+
+    # The reading's own answer already keeps it off a reading the browser
+    # draws, so this one forces that answer to "yes": what is left to stop it is
+    # `client_drawn?`, and without this example nothing would notice it gone.
+    it "draws nothing where the browser draws the days, even in a reading that would take it", :aggregate_failures do
+      calls = []
+      calendar = described_class.new(month: Date.new(2026, 8, 1), selectable: false, events: [],
+                                     day_action: ->(day) { (calls << day) && link.call(day) })
+      calendar.define_singleton_method(:day_action_reading?) { true }
+      render_inline(calendar)
+
+      expect(Nokogiri::HTML5.fragment(rendered_content.to_s).css("[data-slot=event-calendar-day-action]")).to be_empty
+      expect(rendered_content.to_s).not_to include("event-calendar-day-action")
+      expect(calls).to be_empty
+    end
+
+    it "escapes a string unless it is html_safe", :aggregate_failures do
+      escaped = draw(reading: :workload, selectable: false, day_action: ->(day) { "<b>#{day.day}</b>" })
+      safe = draw(reading: :workload, selectable: false, day_action: ->(day) { "<b>#{day.day}</b>".html_safe })
+
+      expect(escaped.at_css("[data-slot=event-calendar-day-action] b")).to be_nil
+      expect(actions(escaped).first.text).to eq("<b>27</b>")
+      expect(safe.at_css("[data-slot=event-calendar-day-action] > b").text).to eq("27")
+    end
+
+    it "is off when it does not respond to call", :aggregate_failures do
+      doc = draw(reading: :workload, selectable: false, day_action: "Add job")
+
+      expect(actions(doc)).to be_empty
+      expect(doc.at_css("[data-slot=event-calendar]")["class"].to_s.split).not_to include(*tokens)
+    end
+
+    it "draws one in each of the week's seven rows" do
+      doc = draw(reading: :weekly, arrangement: :rows, selectable: false, day_action: link)
+
+      expect(actions(doc).size).to eq(7)
+    end
+
+    it "is not drawn on a timeline of hours", :aggregate_failures do
+      %i[hours daily weekly].each do |reading|
+        doc = draw(reading:, selectable: false, day_action: link)
+
+        expect(actions(doc)).to be_empty
+        expect(doc.at_css("[data-slot=event-calendar]")["class"].to_s.split).not_to include(*tokens)
+      end
+    end
+  end
+
   describe "legend:" do
     def calendar_with(legend, **options)
       render_inline(described_class.new(month: Date.new(2026, 8, 1), legend:, **options))
