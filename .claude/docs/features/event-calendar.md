@@ -70,7 +70,7 @@ not `:local` or `:host` or comes without its mode's URL (see
 | `drawer_direction:` | `:bottom` | `agenda: :drawer` only: the side the drawer comes from, `:bottom`, `:right`, `:left` or `:top`; anything else is `:bottom` |
 | `agenda_detail:` | `nil` | `agenda: :drawer` only: a Hash `{ frame:, attributes: }` that opens a row's link in a Turbo Frame inside the drawer, in place of the list; anything that is not a Hash is off ([below](#an-events-detail-in-the-drawer)) |
 | `agenda_footer:` | `nil` | `agenda: :drawer` only: given a `Date`, a component or a string (escaped unless `html_safe`) for the foot of that day's list, or `nil` for none; drawn in the Drawer's footer, outside the scroll, hidden while a detail is shown; anything that does not respond to `call` is off ([below](#a-footer-under-the-days-list)) |
-| `day_action:` | `nil` | `selectable: false` only, and only where a day stacks chips (the workload month, the week's rows): given a `Date`, a control for the foot of that day's cell, a component or a string (escaped unless `html_safe`), or `nil` for none on that day; shown while the day is under the pointer, never on a coarse pointer; anything that does not respond to `call` is off ([below](#an-action-on-each-day)) |
+| `day_action:` | `nil` | `selectable: false` only, and only where a day stacks chips (the workload month, the week's rows): given a `Date`, a control drawn in that day's cell (over the number in the grid, at the row's end in rows), a component or a string (escaped unless `html_safe`), or `nil` for none on that day; shown while the day is under the pointer, never on a coarse pointer; anything that does not respond to `call` is off ([below](#an-action-on-each-day)) |
 | `legend:` | `nil` | what the colours mean: a list of `{ color:, label: }`, `color:` taking what an event's does; a button in the nav opens a dialog listing them, and none (or none with a label) draws nothing; `with_legend_content` adds the host's own content to the same dialog, or stands alone ([below](#the-legend)) |
 | `view_url:` | `nil` | given `:monthly`, `:weekly`, `:daily`, `:grid`, `:rows` or `:hours`, that view's URL. Present, the options panel is links |
 | `movable:` | `false` | events can be moved; needs an `id:` on each |
@@ -1853,8 +1853,9 @@ escaping, a value without `call`, the week's rows, and none in the timelines.
 (`a day's action`): opacity and position on hover in the grid, the row's height
 and the control at its end, the closed Saturday showing none, and an arrow key
 on the control leaving the focus on it. `accessibility_spec` audits the preview
-`event_calendar/day_action` (`?arrangement=rows` for the rows). Not covered: a
-touch device.
+`event_calendar/day_action` once, without params, so only the grid (the default
+arrangement). Not covered: the rows' accessibility audit
+(`?arrangement=rows`), and a touch device.
 
 ## Lazy loading, when a host needs it
 
