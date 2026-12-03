@@ -43,6 +43,7 @@ en:
       assignee_status:
         done: Done
         pending: Pending
+      event_detail: Event details
       density:
         label: View
         mini: Mini

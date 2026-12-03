@@ -301,8 +301,8 @@ module Shadcn
         # what the two readings differ in is the axis, not what an intervention
         # looks like.
         def chip(day, event, lane, from, to)
-          tag.span(
-            chip_body(event, day),
+          chip_shell(
+            event, day, chip_body(event, day),
             "data-slot": "event-calendar-day-item",
             class: [ CHIP_CLASS, CROSSING_CLASS,
                      (to - from >= floor_minutes ? CHIP_SPANNING_CLASS : CHIP_TIMED_CLASS) ],

@@ -907,4 +907,15 @@
     @apply data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)];
     @apply data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)];
   }
+
+  /* While a chip's popover is open (`event_popover:`), every other chip on the
+     calendar fades to 30%, so the one being read stands out; closing the
+     popover turns `aria-expanded` back and the rest return. A rule rather than
+     a class on the root: it reads a state across the whole calendar, which no
+     single element's class can. On the slot, not the class, so the hours'
+     chips, which do not carry the class, fade too. */
+  [data-slot="event-calendar"]:has([data-slot="event-calendar-day-item"][aria-expanded="true"])
+    [data-slot="event-calendar-day-item"]:not([aria-expanded="true"]) {
+    @apply opacity-30 transition-opacity;
+  }
 }

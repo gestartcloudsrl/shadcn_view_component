@@ -574,7 +574,7 @@ module Shadcn
       end
 
       attr_reader :movable, :month, :selected, :max_events, :schedule, :reading, :month_url,
-                  :day_url, :day_attributes, :selectable, :weekend, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
+                  :day_url, :day_attributes, :selectable, :weekend, :event_popover, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
                   :agenda_detail, :agenda_footer, :legend, :view_url, :shapes, :counts, :views
 
       # The readings that are not this class. `.new` hands over to them, so a
@@ -636,6 +636,12 @@ module Shadcn
       #   For a host that shows a day somewhere of its own (a fixed panel on
       #   today) and has no use for picking one. Pair it with `agenda: false`:
       #   the drawer opens from a selected day and there would be none.
+      # @param event_popover [Boolean, Hash] a press on a chip opens the event
+      #   in a Popover, its content a lazy `<turbo-frame>` on the event's `url`
+      #   for an event whose `attributes` name a `turbo_frame`; any other event
+      #   with a `url` becomes a link. A Hash is merged onto the popover's
+      #   content. Pair it with `selectable: false`: a chip is a button, and a
+      #   button cannot sit inside a day that is a link or a button itself.
       # @param density [Symbol, nil] `:mini`, `:compact` or `:extended`: how
       #   much of each event a chip shows, with a switch for it in the
       #   toolbar. The person's choice is kept in the browser and wins over
@@ -731,7 +737,7 @@ module Shadcn
       def initialize(month: nil, selected: nil, events: nil, max_events: 3,
                      week_starts_on: nil, reading: :auto,
                      default_color: :default, month_url: nil, day_url: nil,
-                     day_attributes: {}, selectable: true, weekend: nil, density: nil, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
+                     day_attributes: {}, selectable: true, weekend: nil, event_popover: false, density: nil, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
                      drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, legend: nil,
                      view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
@@ -745,6 +751,7 @@ module Shadcn
         @day_attributes = day_attributes
         @selectable = selectable
         @weekend = weekend&.to_sym if %w[open closed].include?(weekend.to_s)
+        @event_popover = event_popover.presence
         @density = (density.to_sym if density && DENSITIES.include?(density.to_sym))
         # `:drawer` also arrives as the string a params hash carries.
         @agenda = agenda.to_s == "drawer" ? :drawer : agenda

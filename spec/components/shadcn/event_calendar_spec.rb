@@ -445,6 +445,48 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  describe "event_popover:" do
+    let(:frame) { { data: { turbo_frame: "dialog-body" } } }
+    let(:options) do
+      { reading: :workload, selectable: false, event_popover: true,
+        events: [ { id: 7, title: "Framed", url: "/jobs/7/preview", attributes: frame,
+                    starts_at: Time.zone.local(2026, 8, 20, 9) },
+                  { id: 8, title: "Linked", url: "/notes/8", starts_at: Time.zone.local(2026, 8, 21, 9) },
+                  { id: 9, title: "Bare", starts_at: Time.zone.local(2026, 8, 22, 9) } ] }
+    end
+
+    before { render_inline(calendar) }
+
+    def chip_on(date) = painted.at_css(%([data-day="#{date}"] [data-slot=event-calendar-day-item]))
+
+    it "makes a framed event's chip the trigger of a popover with a lazy frame on its url", :aggregate_failures do
+      chip = chip_on("2026-08-20")
+      popover = chip.ancestors("[data-controller='shadcn--popover']").first
+      frame = popover.at_css("turbo-frame[data-slot=event-calendar-popover-frame]")
+
+      expect(chip.name).to eq("button")
+      expect(chip.text).to include("Framed")
+      expect(chip["data-shadcn--popover-target"]).to eq("trigger")
+      expect(frame["src"]).to eq("/jobs/7/preview")
+      expect(frame["loading"]).to eq("lazy")
+      expect(frame["id"]).to eq("event-calendar-popover-7-2026-08-20")
+      expect(frame.parent["role"]).to eq("dialog")
+    end
+
+    it "links an event with a url and no frame, and leaves the rest a span", :aggregate_failures do
+      expect(chip_on("2026-08-21").name).to eq("a")
+      expect(chip_on("2026-08-21")["href"]).to eq("/notes/8")
+      expect(chip_on("2026-08-22").name).to eq("span")
+    end
+
+    it "draws every chip a span without it" do
+      chips = Nokogiri::HTML5.fragment(render_inline(described_class.new(**options, event_popover: false)).to_html)
+                             .css("[data-slot=event-calendar-day-item]")
+
+      expect(chips.map(&:name).uniq).to eq([ "span" ])
+    end
+  end
+
   describe "weekend:" do
     let(:options) do
       { weekend: :closed, events: [ { title: "Saturday job", starts_at: Time.zone.local(2026, 8, 15, 9) } ] }

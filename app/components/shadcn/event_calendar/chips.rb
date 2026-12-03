@@ -156,6 +156,12 @@ module Shadcn
       # others.
       # The chip reads in three lines, as the design's "Calendar/Card icone":
       # the head (kind, marks, clock), the client, the people.
+      # A chip that opens a popover is a `button`: the reset a button needs to
+      # look like the `span` beside it, and the left alignment it does not
+      # have by default.
+      CHIP_TRIGGER_CLASS = "cursor-pointer text-left"
+      POPOVER_CONTENT_CLASS = "w-80 overflow-hidden p-0"
+      POPOVER_LOADING_CLASS = "flex min-h-24 items-center justify-center text-muted-foreground"
       CHIP_HEAD_CLASS = "flex min-h-4 items-center gap-1"
       CHIP_KIND_CLASS = "size-3.5 shrink-0 text-foreground"
       # The two marks are `Badge`s squared down to 14px: the attachment on
@@ -256,6 +262,52 @@ module Shadcn
         )
       end
 
+      # What a chip is made of, once the host has said what a press on it does
+      # (`event_popover:`).
+      #
+      # - An event the host opens in a frame (its `attributes` name a
+      #   `turbo_frame`) is the trigger of a Popover whose content is a lazy
+      #   `<turbo-frame>` on the event's `url`: nothing is fetched until the
+      #   popover opens, and a month of jobs ships one empty frame each.
+      # - Any other event with a `url` is a plain link, with its attributes.
+      # - Everything else, and every chip without `event_popover:`, is the
+      #   `span` it always was.
+      #
+      # The frame's id is the event's and the day's, so a job across three
+      # days is three popovers, and the host's preview answers whichever asked.
+      def chip_shell(item, day, body, **chip_attributes)
+        return tag.span(body, **chip_attributes) unless event_popover && item.url.present?
+        return tag.a(body, href: item.url, **merge_attributes(chip_attributes, item.attributes).symbolize_keys) unless popover_frame?(item)
+
+        render(Popover::Component.new(as: :span, side: :right, align: :start, side_offset: 6)) do |popover|
+          popover.with_trigger(**chip_attributes, type: "button",
+                               class: [ chip_attributes[:class], CHIP_TRIGGER_CLASS ].flatten.compact.join(" ")) { body }
+          popover.with_popover_content(**popover_content_attributes) do
+            content_tag("turbo-frame", popover_loading,
+                        id: "event-calendar-popover-#{item.id || item.object_id}-#{day.iso8601}",
+                        src: item.url, loading: "lazy", target: "_top",
+                        "data-slot": "event-calendar-popover-frame")
+          end
+        end
+      end
+
+      def popover_frame?(item)
+        data = item.attributes[:data] || item.attributes["data"] || {}
+        (data[:turbo_frame] || data["turbo_frame"] || item.attributes[:"data-turbo-frame"]).present?
+      end
+
+      def popover_content_attributes
+        extra = event_popover.is_a?(Hash) ? event_popover : {}
+        merge_attributes({ class: POPOVER_CONTENT_CLASS, "aria-label": shadcn_t("event_calendar.event_detail") },
+                         extra).symbolize_keys
+      end
+
+      def popover_loading
+        tag.span(safe_join([ render(Spinner::Component.new) ]), class: POPOVER_LOADING_CLASS)
+      end
+
+      # The event's own icon, or the host's `default_icon:` for one that has
+      # none: always the first thing on the chip's head when there is either.
       def chip_kind(item)
         return unless item.icon
 

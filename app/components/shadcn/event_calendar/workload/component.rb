@@ -472,8 +472,8 @@ module Shadcn
         end
 
         def item_chip(item, day)
-          tag.span(
-            chip_body(item, day),
+          chip_shell(
+            item, day, chip_body(item, day),
             "data-slot": "event-calendar-day-item", class: ITEM_CLASS,
             "data-color": item.color,
             style: color_style(item).presence,
