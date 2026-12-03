@@ -5,6 +5,31 @@ import { tabbable } from "shadcn/focus"
 // A line of wheel, in pixels, for a browser that reports the wheel in lines.
 const WHEEL_LINE = 16
 
+// Where the weekend (open or closed) and the density are remembered: one
+// answer per browser, whatever the month or the page.
+const WEEKEND_KEY = "shadcn-event-calendar-weekend"
+const DENSITY_KEY = "shadcn-event-calendar-density"
+const DENSITIES = ["mini", "compact", "extended"]
+
+// What the browser kept under a key, or null where storage is refused (a
+// private window, a quota): a choice then holds for the page and is not
+// remembered, which is all there is to do about it.
+function recall(key) {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function remember(key, value) {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    // Not remembered: see `recall`.
+  }
+}
+
 // The month the server drew, moved.
 //
 // It is written to the two rules `calendar_controller.js` is written to, and
@@ -27,12 +52,6 @@ const WHEEL_LINE = 16
 // to agree or a bar lands in a different row after you press ›. The server's is
 // the one with the tests; this one is kept identical on purpose, down to
 // "lowest free lane" rather than "next free lane".
-// Where the open or closed weekend is remembered: one answer per browser,
-// whatever the month or the page.
-const DENSITY_KEY = "shadcn-event-calendar-density"
-const DENSITIES = ["mini", "compact", "extended"]
-const WEEKEND_KEY = "shadcn-event-calendar-weekend"
-
 export default class extends Controller {
   static targets = [ "density", "title", "weeks", "agendaDate", "agendaCount", "agendaList", "agendaEmpty",
                      "prototypes", "groupLabel", "announcer", "preferencesDialog", "preferencesForm",
@@ -337,12 +356,7 @@ export default class extends Controller {
     }
     if (!this.preferencesRestoreValue) return
 
-    let key
-    try {
-      key = localStorage.getItem(this.preferencesStorageValue)
-    } catch {
-      return
-    }
+    const key = recall(this.preferencesStorageValue)
     if (!key || key === this.preferencesCurrentValue) return
 
     const url = this.preferenceUrl(key)
@@ -531,11 +545,7 @@ export default class extends Controller {
       .map(([ name, value ]) => `${name}=${value}`)
       .join("&")
 
-    try {
-      localStorage.setItem(this.preferencesStorageValue, key)
-    } catch {
-      // Nothing to do: the view is still the one asked for.
-    }
+    remember(this.preferencesStorageValue, key)
 
     const url = this.preferenceUrl(key)
     if (url) {
@@ -573,24 +583,14 @@ export default class extends Controller {
     const state = this.element.dataset.weekend === "open" ? "closed" : "open"
 
     this.applyWeekend(state)
-    try {
-      localStorage.setItem(WEEKEND_KEY, state)
-    } catch {
-      // Storage refused (a private window, a quota): the choice holds for
-      // this page and is not remembered.
-    }
+    remember(WEEKEND_KEY, state)
     event.currentTarget.focus()
   }
 
   restoreWeekend() {
     if (!this.element.dataset.weekend) return
 
-    let saved = null
-    try {
-      saved = localStorage.getItem(WEEKEND_KEY)
-    } catch {
-      return
-    }
+    const saved = recall(WEEKEND_KEY)
     if (saved === "open" || saved === "closed") this.applyWeekend(saved)
   }
 
@@ -613,30 +613,26 @@ export default class extends Controller {
       return
     }
     this.applyDensity(state)
-    try {
-      localStorage.setItem(DENSITY_KEY, state)
-    } catch {
-      // Storage refused: the choice holds for this page only.
-    }
+    remember(DENSITY_KEY, state)
   }
 
   restoreDensity() {
     if (!this.element.dataset.density) return
 
-    let saved = null
-    try {
-      saved = localStorage.getItem(DENSITY_KEY)
-    } catch {
-      return
-    }
+    const saved = recall(DENSITY_KEY)
     if (DENSITIES.includes(saved)) this.applyDensity(saved)
   }
 
   applyDensity(state) {
     this.element.dataset.density = state
-    if (this.hasDensityTarget) {
-      this.densityTarget.setAttribute("data-shadcn--toggle-group-value-value", state)
-    }
+    if (!this.hasDensityTarget) return
+
+    // The group is told and then asked to draw: putting back the value it
+    // had a moment ago is no change to Stimulus, so nothing would redraw the
+    // segment the press just turned off. A group not connected yet draws
+    // from the attribute when it connects.
+    this.densityTarget.setAttribute("data-shadcn--toggle-group-value-value", state)
+    this.application.getControllerForElementAndIdentifier(this.densityTarget, "shadcn--toggle-group")?.render()
   }
 
   select(event) {

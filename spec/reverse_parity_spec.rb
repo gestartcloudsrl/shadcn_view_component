@@ -93,7 +93,9 @@ RSpec.describe "reverse parity" do
     # The two floating panels the previews size at the call site, for the same
     # reason the dropdown's content is sized above: a panel does not know how
     # wide its contents want to be.
-    "popover-content" => %w[w-56],
+    # `w-80` is the event calendar's popover (`event_popover:`), the width of
+    # an event's detail.
+    "popover-content" => %w[w-56 w-80],
     "hover-card-content" => %w[w-56],
     # A vertical slider is as long as the caller makes it — the component sets
     # no length on either axis, which is what lets the same one lie down.
@@ -426,7 +428,14 @@ RSpec.describe "reverse parity" do
       rows:[&_[data-slot=event-calendar-weekdays]]:hidden
 
 
-    ] + Shadcn::EventCalendar::Component::WEEKEND_TOKENS.split,
+    ] + Shadcn::EventCalendar::Component::WEEKEND_TOKENS.split +
+      Shadcn::EventCalendar::Component::DENSITY_TOKENS.split,
+    # `density:`'s switch: on the toolbar from `lg`, where the grid it acts on is.
+    "event-calendar-density" => %w[lg:flex],
+    # `placement: :head`: the faces at the end of the day's head.
+    "event-calendar-day-faces" => %w[justify-end ms-auto],
+    # A host's `default_icon:`, here the preview's.
+    "event-calendar-day-kind" => %w[lucide lucide-check],
     "event-calendar-day-label" => %w[contents],
     "event-calendar-day-weekday" => %w[text-[0.7rem]],
     "event-calendar-title" => %w[sm:text-lg],
@@ -617,8 +626,9 @@ RSpec.describe "reverse parity" do
     #
     # The tokens beside it are the hours reading, which renders this same slot
     # the ordinary way — it draws too few chips for the weight to matter.
+    # `cursor-pointer` is the chip as a popover's trigger (`event_popover:`).
     "event-calendar-day-item" => %w[
-      shadcn-event-calendar-chip
+      shadcn-event-calendar-chip cursor-pointer
       bg-[var(--event-color)]/12 text-(--event-ink) gap-[3px] pt-1.5 pb-[5px]
       border-t-[3px] border-t-[var(--event-color)]
       left-(--at) top-(--lane) max-w-[13rem] w-(--for) min-w-max
@@ -648,7 +658,11 @@ RSpec.describe "reverse parity" do
     # `Assignee` is a tag, not a coin: on upstream's `sm` it is 20px high and
     # as wide as the initials, never narrower than square; the event calendar
     # draws it a step smaller, 16px high.
-    "avatar" => %w[lg:size-4 data-[size=sm]:size-4.5 w-auto!
+    # The `--signed` pair is a face in a day's head (`placement: :head`),
+    # tinted in its event's colour through the tag's own properties.
+    "avatar" => %w[lg:size-4 w-auto!
+                   [--signed:color-mix(in_oklab,var(--event-color)_16%,transparent)]
+                   [--signed-foreground:var(--event-ink)]
                    data-[size=sm]:size-auto data-[size=sm]:h-5 data-[size=sm]:min-w-5
                    data-[size=sm]:h-4 data-[size=sm]:min-w-4],
     # A pending assignee's corner badge: upstream's `bg-primary` means "has

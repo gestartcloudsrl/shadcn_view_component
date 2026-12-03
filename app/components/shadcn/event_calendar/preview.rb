@@ -145,6 +145,16 @@ module Shadcn
         render_with_template
       end
 
+      # The toolbar's switch between one line a job, two chips to a row and one.
+      def density_switch
+        render_with_template
+      end
+
+      # A chip that opens its event in a Popover, loaded when it opens.
+      def event_popover
+        render_with_template
+      end
+
       # @hidden
       def workload_by_assignee
         render_with_template

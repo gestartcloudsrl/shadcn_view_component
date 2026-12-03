@@ -154,14 +154,14 @@ module Shadcn
       # chip: without it a reserved row came out 45px against a real 53, and
       # the band it was holding open sat at 81 pixels in some cells and 89 in
       # others.
-      # The chip reads in three lines, as the design's "Calendar/Card icone":
-      # the head (kind, marks, clock), the client, the people.
       # A chip that opens a popover is a `button`: the reset a button needs to
       # look like the `span` beside it, and the left alignment it does not
       # have by default.
       CHIP_TRIGGER_CLASS = "cursor-pointer text-left"
       POPOVER_CONTENT_CLASS = "w-80 overflow-hidden p-0"
       POPOVER_LOADING_CLASS = "flex min-h-24 items-center justify-center text-muted-foreground"
+      # The chip reads in three lines, as the design's "Calendar/Card icone":
+      # the head (kind, marks, clock), the client, the people.
       CHIP_HEAD_CLASS = "flex min-h-4 items-center gap-1"
       CHIP_KIND_CLASS = "size-3.5 shrink-0 text-foreground"
       # The two marks are `Badge`s squared down to 14px: the attachment on
@@ -171,10 +171,6 @@ module Shadcn
       CHIP_ATTACHMENT_CLASS = "text-muted-foreground"
       CHIP_DONE_CLASS = "bg-[var(--success,var(--primary))] text-white [&>svg]:stroke-[3]"
       CHIP_PEOPLE_CLASS = "flex min-h-4.5 items-center gap-0.5"
-      # `data-[size=sm]:` and not a bare `size-4.5`: the Avatar's own `sm` size is
-      # written that way and outranks a plain utility, which drew 24px faces.
-      CHIP_AVATAR_CLASS = FACE_TAG_CLASS
-      CHIP_INITIALS_CLASS = FACE_TAG_INITIALS_CLASS
       CHIP_PEOPLE_CAP = 4
       CHIP_PEOPLE_MORE_CLASS = "ps-px text-[0.5625rem] font-bold text-foreground"
 
@@ -292,8 +288,8 @@ module Shadcn
       end
 
       def popover_frame?(item)
-        data = item.attributes[:data] || item.attributes["data"] || {}
-        (data[:turbo_frame] || data["turbo_frame"] || item.attributes[:"data-turbo-frame"]).present?
+        attributes = normalize_attributes(item.attributes)
+        (attributes.dig("data", "turbo_frame") || attributes["data-turbo-frame"]).present?
       end
 
       def popover_content_attributes
@@ -303,7 +299,7 @@ module Shadcn
       end
 
       def popover_loading
-        tag.span(safe_join([ render(Spinner::Component.new) ]), class: POPOVER_LOADING_CLASS)
+        tag.span(render(Spinner::Component.new), class: POPOVER_LOADING_CLASS)
       end
 
       # The event's own icon, or the host's `default_icon:` for one that has
@@ -349,8 +345,8 @@ module Shadcn
         render(Assignee::Component.new(
           name: assignee.name, initials: assignee.initials, image: assignee.image,
           variant: (assignee.status == :pending ? :alert : :default),
-          label: assignee_label(assignee), class: CHIP_AVATAR_CLASS,
-          fallback_class: CHIP_INITIALS_CLASS, "data-status": assignee.status
+          label: assignee_label(assignee), class: FACE_TAG_CLASS,
+          fallback_class: FACE_TAG_INITIALS_CLASS, "data-status": assignee.status
         ))
       end
 

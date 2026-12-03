@@ -34,6 +34,12 @@ RSpec.describe Shadcn::EventCalendar::Component do
 
   def day(date) = painted.at_css(%(*[data-day="#{date}"]))
 
+  # The same calendar with some options changed, parsed: for an example that
+  # compares the one under test with what it is without an option.
+  def repainted(**changes)
+    Nokogiri::HTML5.fragment(render_inline(described_class.new(**options, **changes)).to_html)
+  end
+
   describe "the day buttons" do
     let(:options) do
       { events: [
@@ -413,14 +419,13 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
 
     it "draws no switch without it, in rows, nor in a reading whose days do not stack chips", :aggregate_failures do
-      plain = Nokogiri::HTML5.fragment(render_inline(described_class.new(**options, density: nil)).to_html)
-      hours = Nokogiri::HTML5.fragment(render_inline(described_class.new(**options, reading: :hours)).to_html)
+      plain = repainted(density: nil)
+      hours = repainted(reading: :hours)
+      rows = repainted(arrangement: :rows)
 
       expect(plain.at_css("[data-slot=event-calendar-density]")).to be_nil
       expect(plain.at_css("[data-slot=event-calendar]")["data-density"]).to be_nil
       expect(hours.at_css("[data-slot=event-calendar-density]")).to be_nil
-
-      rows = Nokogiri::HTML5.fragment(render_inline(described_class.new(**options, arrangement: :rows)).to_html)
       expect(rows.at_css("[data-slot=event-calendar-density]")).to be_nil
       expect(rows.at_css("[data-slot=event-calendar]")["data-density"]).to be_nil
     end
@@ -435,8 +440,6 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
 
     before { render_inline(calendar) }
-
-    def day(date) = painted.at_css(%([data-day="#{date}"]))
 
     it "draws a face in the head of every day it covers, named by its title", :aggregate_failures do
       %w[2026-08-20 2026-08-21].each do |date|
@@ -493,8 +496,7 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
 
     it "draws every chip a span without it" do
-      chips = Nokogiri::HTML5.fragment(render_inline(described_class.new(**options, event_popover: false)).to_html)
-                             .css("[data-slot=event-calendar-day-item]")
+      chips = repainted(event_popover: false).css("[data-slot=event-calendar-day-item]")
 
       expect(chips.map(&:name).uniq).to eq([ "span" ])
     end

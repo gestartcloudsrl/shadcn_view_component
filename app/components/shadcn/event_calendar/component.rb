@@ -370,16 +370,21 @@ module Shadcn
       # anything. `topmost_over` in `system/event_calendar_spec.rb` holds it, by
       # hit-testing the middle of a bar rather than reading an attribute, which
       # is the only thing that can see a paint order.
-      DAY_CLASS = "group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 " \
-                  "pt-1.5 pb-1 text-left outline-none transition-colors hover:bg-accent/50 " \
-                  "focus-visible:ring-[3px] focus-visible:ring-ring/50 " \
-                  "focus-visible:ring-inset data-[selected]:bg-accent " \
-                  "data-[selected]:[outline:2px_solid_var(--ring)] " \
-                  "data-[selected]:[outline-offset:-2px] " \
-                  "sm:items-start sm:px-1.5 " \
-                  "group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) " \
-                  "sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)"
-      DAY_STILL_CLASS = DAY_CLASS.sub("hover:bg-accent/50 ", "")
+      #
+      # `DAY_STILL_CLASS` is the cell of a day a press does nothing to
+      # (`selectable: false`); `DAY_CLASS` adds the hover that promises a
+      # click. Composed that way round, not by cutting the hover out of the
+      # full string, so a change to either cannot silently miss the other.
+      DAY_STILL_CLASS = "group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 " \
+                        "pt-1.5 pb-1 text-left outline-none transition-colors " \
+                        "focus-visible:ring-[3px] focus-visible:ring-ring/50 " \
+                        "focus-visible:ring-inset data-[selected]:bg-accent " \
+                        "data-[selected]:[outline:2px_solid_var(--ring)] " \
+                        "data-[selected]:[outline-offset:-2px] " \
+                        "sm:items-start sm:px-1.5 " \
+                        "group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) " \
+                        "sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)"
+      DAY_CLASS = "#{DAY_STILL_CLASS} hover:bg-accent/50".freeze
       # Saturday and Sunday, under `weekend:`. Closed, their two columns shrink
       # to a strip (`--event-calendar-weekend`) that shows the day number and,
       # where the day has events, a dot — the design library's "Calendario
@@ -579,7 +584,8 @@ module Shadcn
       end
 
       attr_reader :movable, :month, :selected, :max_events, :schedule, :reading, :month_url,
-                  :day_url, :day_attributes, :selectable, :weekend, :default_icon, :title_class, :event_popover, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
+                  :day_url, :day_attributes, :selectable, :weekend, :default_icon, :title_class,
+                  :event_popover, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
                   :agenda_detail, :agenda_footer, :legend, :view_url, :shapes, :counts, :views
 
       # The readings that are not this class. `.new` hands over to them, so a
@@ -748,7 +754,9 @@ module Shadcn
       def initialize(month: nil, selected: nil, events: nil, max_events: 3,
                      week_starts_on: nil, reading: :auto,
                      default_color: :default, month_url: nil, day_url: nil,
-                     day_attributes: {}, selectable: true, weekend: nil, default_icon: nil, title_class: nil, event_popover: false, density: nil, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
+                     day_attributes: {}, selectable: true, weekend: nil, default_icon: nil, title_class: nil,
+                     event_popover: false, density: nil,
+                     agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
                      drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, legend: nil,
                      view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
@@ -1437,14 +1445,9 @@ module Shadcn
           **(href ? { href: } : { type: "button", "data-action": "click->shadcn--event-calendar#select" }),
           **(day == selected && agenda_drawer? ? drawer_opener : {}),
           **(href && agenda_drawer? ? merge_attributes({ "data-action": OPEN_DAY_ACTION }, day_attributes).symbolize_keys : day_attributes),
-          "data-slot": "event-calendar-day",
+          **day_facts(day, on_day),
           class: DAY_CLASS,
-          "data-day": day.iso8601,
-          "data-weekend": ("true" if weekend_day?(day)),
-          "data-today": ("true" if day == Date.current),
           "data-selected": ("true" if day == selected),
-          "data-outside": ("true" if month.outside?(day)),
-          role: cell_role,
           # `aria-selected`, present only when true — what the gem's `Calendar`
           # writes. `aria-pressed` made every one of the other forty-one days
           # announce as "toggle button, not pressed", a state a date grid has no
@@ -1462,13 +1465,23 @@ module Shadcn
           # a button carrying its whole date; what a stacked reading has no
           # standard way to say is "and this is the one you are on".
           "aria-selected": ("true" if day == selected && cell_role == "gridcell"),
-          "aria-current": ("date" if day == Date.current),
           # One tab stop for the whole month; the arrows move within it.
-          tabindex: (day == selected ? "0" : "-1"),
-          "aria-label": day_label(day, on_day.size)
+          tabindex: (day == selected ? "0" : "-1")
         )
       end
 
+      # What a day's cell says whether or not a press does anything to it:
+      # which day it is, where it falls, and its name for a screen reader.
+      def day_facts(day, on_day)
+        { "data-slot": "event-calendar-day",
+          "data-day": day.iso8601,
+          "data-weekend": ("true" if weekend_day?(day)),
+          "data-today": ("true" if day == Date.current),
+          "data-outside": ("true" if month.outside?(day)),
+          role: cell_role,
+          "aria-current": ("date" if day == Date.current),
+          "aria-label": day_label(day, on_day.size) }
+      end
 
       # A day that a press does nothing to (`selectable: false`): what it
       # shows, and what a screen reader needs to place it, without the link or
@@ -1477,15 +1490,8 @@ module Shadcn
         tag.div(
           safe_join([ *cell_body(day, on_day:, assignees:, hidden:, heads:), weekend_dot(day, on_day),
                       (weekend_toggle(row: true) if weekend && day.wday == WEEKEND_DAYS.first) ].compact),
-          "data-slot": "event-calendar-day",
-          class: DAY_STILL_CLASS,
-          "data-day": day.iso8601,
-          "data-weekend": ("true" if weekend_day?(day)),
-          "data-today": ("true" if day == Date.current),
-          "data-outside": ("true" if month.outside?(day)),
-          role: cell_role,
-          "aria-current": ("date" if day == Date.current),
-          "aria-label": day_label(day, on_day.size)
+          **day_facts(day, on_day),
+          class: DAY_STILL_CLASS
         )
       end
 
