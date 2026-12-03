@@ -1253,9 +1253,9 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(actions(doc).size).to eq(7)
     end
 
-    it "is not drawn on a timeline of hours", :aggregate_failures do
-      %i[hours daily weekly].each do |reading|
-        doc = draw(reading:, selectable: false, day_action: link)
+    it "is not drawn on a timeline of hours, nor on the day's row", :aggregate_failures do
+      [ { reading: :hours }, { reading: :daily }, { reading: :weekly }, { reading: :daily, showing: :rows } ].each do |options|
+        doc = draw(**options, selectable: false, day_action: link)
 
         expect(actions(doc)).to be_empty
         expect(doc.at_css("[data-slot=event-calendar]")["class"].to_s.split).not_to include(*tokens)

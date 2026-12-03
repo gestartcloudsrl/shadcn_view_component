@@ -30,6 +30,10 @@ module Shadcn
 
         private
 
+        # The day draws one day and the host keeps its own way in; the "+" is
+        # for the readings that lay several days side by side.
+        def day_action_reading? = false
+
         def reading_label
           safe_join([ shadcn_t("event_calendar.daily.rows"), grouping_label ], " · ")
         end
