@@ -487,6 +487,34 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  describe "default_icon:" do
+    let(:options) do
+      { reading: :workload, default_icon: "check",
+        events: [ { title: "Plain", starts_at: Time.zone.local(2026, 8, 20, 9) },
+                  { title: "Typed", icon: "paperclip", starts_at: Time.zone.local(2026, 8, 21, 9) } ] }
+    end
+
+    before { render_inline(calendar) }
+
+    def kind_on(date)
+      item = painted.at_css(%([data-day="#{date}"] [data-slot=event-calendar-day-item]))
+      item.element_children.first.element_children.first
+    end
+
+    def drawing(name) = Nokogiri::HTML5.fragment(render_inline(Shadcn::Icon::Component.new(name)).to_html).at_css("svg").inner_html
+
+    it "puts the host's icon first on a chip whose event has none", :aggregate_failures do
+      kind = kind_on("2026-08-20")
+
+      expect(kind["data-slot"]).to eq("event-calendar-day-kind")
+      expect(kind.inner_html).to eq(drawing("check"))
+    end
+
+    it "keeps the event's own icon where it has one" do
+      expect(kind_on("2026-08-21").inner_html).to eq(drawing("paperclip"))
+    end
+  end
+
   describe "weekend:" do
     let(:options) do
       { weekend: :closed, events: [ { title: "Saturday job", starts_at: Time.zone.local(2026, 8, 15, 9) } ] }

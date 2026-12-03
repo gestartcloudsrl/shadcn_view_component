@@ -309,10 +309,11 @@ module Shadcn
       # The event's own icon, or the host's `default_icon:` for one that has
       # none: always the first thing on the chip's head when there is either.
       def chip_kind(item)
-        return unless item.icon
+        icon = item.icon || default_icon
+        return unless icon
 
-        render(Icon::Component.new(item.icon, class: CHIP_KIND_CLASS, "aria-hidden": "true",
-                                              "data-slot": "event-calendar-day-kind"))
+        render(Icon::Component.new(icon, class: CHIP_KIND_CLASS, "aria-hidden": "true",
+                                         "data-slot": "event-calendar-day-kind"))
       end
 
       def chip_mark(icon, name, tone, label, variant: :default)

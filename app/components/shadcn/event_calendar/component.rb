@@ -574,7 +574,7 @@ module Shadcn
       end
 
       attr_reader :movable, :month, :selected, :max_events, :schedule, :reading, :month_url,
-                  :day_url, :day_attributes, :selectable, :weekend, :event_popover, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
+                  :day_url, :day_attributes, :selectable, :weekend, :default_icon, :event_popover, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
                   :agenda_detail, :agenda_footer, :legend, :view_url, :shapes, :counts, :views
 
       # The readings that are not this class. `.new` hands over to them, so a
@@ -646,6 +646,9 @@ module Shadcn
       #   much of each event a chip shows, with a switch for it in the
       #   toolbar. The person's choice is kept in the browser and wins over
       #   this one, which is where a calendar starts. Nil, no switch.
+      # @param default_icon [String, nil] the icon a chip shows first when its
+      #   event names none of its own — a host's "generic job". `nil` leaves
+      #   such a chip without one.
       # @param weekend [Symbol, nil] `:closed` draws Saturday and Sunday as a
       #   narrow strip with a button that opens them, `:open` draws them in full
       #   with the button that closes them; the choice the person makes is
@@ -737,7 +740,7 @@ module Shadcn
       def initialize(month: nil, selected: nil, events: nil, max_events: 3,
                      week_starts_on: nil, reading: :auto,
                      default_color: :default, month_url: nil, day_url: nil,
-                     day_attributes: {}, selectable: true, weekend: nil, event_popover: false, density: nil, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
+                     day_attributes: {}, selectable: true, weekend: nil, default_icon: nil, event_popover: false, density: nil, agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
                      drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, legend: nil,
                      view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
@@ -751,6 +754,7 @@ module Shadcn
         @day_attributes = day_attributes
         @selectable = selectable
         @weekend = weekend&.to_sym if %w[open closed].include?(weekend.to_s)
+        @default_icon = default_icon.presence&.to_s
         @event_popover = event_popover.presence
         @density = (density.to_sym if density && DENSITIES.include?(density.to_sym))
         # `:drawer` also arrives as the string a params hash carries.
