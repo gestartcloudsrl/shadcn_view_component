@@ -167,8 +167,8 @@ module Shadcn
       CHIP_PEOPLE_CLASS = "flex min-h-4.5 items-center gap-0.5"
       # `data-[size=sm]:` and not a bare `size-4.5`: the Avatar's own `sm` size is
       # written that way and outranks a plain utility, which drew 24px faces.
-      CHIP_AVATAR_CLASS = "data-[size=sm]:size-4.5"
-      CHIP_INITIALS_CLASS = "text-[0.5rem]"
+      CHIP_AVATAR_CLASS = FACE_TAG_CLASS
+      CHIP_INITIALS_CLASS = FACE_TAG_INITIALS_CLASS
       CHIP_PEOPLE_CAP = 4
       CHIP_PEOPLE_MORE_CLASS = "ps-px text-[0.5625rem] font-bold text-foreground"
 

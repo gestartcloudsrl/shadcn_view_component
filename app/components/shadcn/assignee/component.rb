@@ -27,16 +27,23 @@ module Shadcn
 
       VARIANTS = %i[default alert].freeze
 
-      FALLBACK_CLASS = "font-bold"
+      # A tag rather than a coin: 20px high, as wide as the initials and never
+      # narrower than square, its corners barely rounded, the initials at the
+      # Avatar's own `sm` size (12px) with room either side. The Avatar's `sm`
+      # is a 24px circle; each class replaces it on the variant it is set on.
+      # A host that draws people smaller (a calendar chip) passes its own size
+      # through `class:` and `fallback_class:`, and wins the merge.
+      TAG_CLASS = "rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-5 data-[size=sm]:min-w-5"
+      FALLBACK_CLASS = "rounded-xs px-1.5 font-bold"
       TONES = {
         default: "bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] " \
                  "text-[var(--signed-foreground,var(--primary))]",
         alert: "bg-[var(--unsigned,color-mix(in_oklab,var(--destructive)_12%,transparent))] " \
                "text-[var(--unsigned-foreground,var(--destructive))]"
       }.freeze
-      # Icon and initials do not fit a circle: with an icon the face is a pill.
+      # With an icon the tag holds both, icon first.
       PILL_CLASS = "w-auto!"
-      PILL_FALLBACK_CLASS = "w-auto! gap-1 px-2 [&_svg]:size-3.5"
+      PILL_FALLBACK_CLASS = "w-auto! gap-1 [&_svg]:size-3.5"
       TRIGGER_CLASS = "inline-flex"
 
       attr_reader :name, :initials, :image, :variant, :size, :label
@@ -80,7 +87,7 @@ module Shadcn
         render(Avatar::Component.new(
           size:, role: "img", "aria-label": label, "data-variant": variant,
           "data-assignee": "", **own.except(:class),
-          class: [ (PILL_CLASS if icon?), own[:class] ].compact.join(" ")
+          class: [ TAG_CLASS, (PILL_CLASS if icon?), own[:class] ].compact.join(" ")
         )) do |avatar|
           avatar.with_image(src: image, alt: "") if image
           avatar.with_fallback(class: fallback_class, "aria-hidden": true) do

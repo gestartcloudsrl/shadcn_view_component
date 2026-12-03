@@ -559,6 +559,7 @@ RSpec.describe "reverse parity" do
     # defines them, a tint of `--primary` / `--destructive` where it does not.
     "avatar-fallback" => %w[
       text-[0.5rem] font-bold w-auto! [&_svg]:size-3.5
+      group-data-[size=sm]/avatar:text-[0.625rem]
       bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))]
       text-[var(--signed-foreground,var(--primary))]
       bg-[var(--unsigned,color-mix(in_oklab,var(--destructive)_12%,transparent))]
@@ -631,7 +632,12 @@ RSpec.describe "reverse parity" do
     # clock. `size-3.5` is in the corpus; the desktop step up is not.
     # `w-auto!` is `Assignee` with an icon: icon and initials do not fit a
     # circle, so the face becomes a pill.
-    "avatar" => %w[lg:size-4 data-[size=sm]:size-4.5 w-auto!],
+    # `Assignee` is a tag, not a coin: on upstream's `sm` it is 20px high and
+    # as wide as the initials, never narrower than square; the event calendar
+    # draws it a step smaller, 16px high.
+    "avatar" => %w[lg:size-4 data-[size=sm]:size-4.5 w-auto!
+                   data-[size=sm]:size-auto data-[size=sm]:h-5 data-[size=sm]:min-w-5
+                   data-[size=sm]:h-4 data-[size=sm]:min-w-4],
     # A pending assignee's corner badge: upstream's `bg-primary` means "has
     # finished" here, and a muted fill is what "not yet" looks like beside it.
     "avatar-badge" => %w[bg-muted-foreground],

@@ -40,6 +40,11 @@ module Shadcn
       # and past three the faces stop being read individually anyway.
       AVATARS_CAP = 3
 
+      # A person on the calendar, on a chip or in a day's head: `Assignee`'s
+      # tag a step smaller, 16px high with the initials at the micro size
+      # (10px), on the same variants the tag sets them.
+      FACE_TAG_CLASS = "rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4"
+      FACE_TAG_INITIALS_CLASS = "rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]"
       # The two flags an event can carry, as icons, in the order they are
       # listed. `prefix` is the slot family they are drawn in — the chip's
       # `event-calendar-day`, the agenda row's `event-calendar-agenda` — so a
