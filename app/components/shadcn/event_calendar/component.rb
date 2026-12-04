@@ -203,15 +203,18 @@ module Shadcn
         "rows:[&_[data-slot=event-calendar-day-head]]:w-14 " \
         "rows:[&_[data-slot=event-calendar-day-head]]:shrink-0 " \
         "rows:[&_[data-slot=event-calendar-day-head]]:flex-col " \
-        "rows:[&_[data-slot=event-calendar-day-head]]:items-center " \
+        "rows:[&_[data-slot=event-calendar-day-head]]:items-start " \
         "rows:[&_[data-slot=event-calendar-day-head]]:gap-1 " \
         "rows:[&_[data-slot=event-calendar-day-label]]:flex " \
         "rows:[&_[data-slot=event-calendar-day-label]]:w-full " \
-        "rows:[&_[data-slot=event-calendar-day-label]]:flex-col " \
+        "rows:[&_[data-slot=event-calendar-day-label]]:flex-row " \
         "rows:[&_[data-slot=event-calendar-day-label]]:items-center " \
-        "rows:[&_[data-slot=event-calendar-day-label]]:gap-0 " \
+        "rows:[&_[data-slot=event-calendar-day-label]]:gap-1 " \
         "rows:[&_[data-slot=event-calendar-day-weekday]]:block " \
         "rows:[&_[data-slot=event-calendar-day-number]]:text-sm " \
+        "rows:[&_[data-slot=event-calendar-day-number]]:order-first " \
+        "rows:[&_[data-slot=event-calendar-day-faces]]:ms-0 " \
+        "rows:[&_[data-slot=event-calendar-day-faces]]:justify-start " \
         "rows:[&_[data-slot=event-calendar-segments]]:hidden "
       ROWS_LABEL_CLASS = "contents shrink-0 items-center gap-1"
       ROWS_WEEKDAY_CLASS = "hidden text-[0.7rem] font-normal text-muted-foreground tabular-nums"
@@ -414,9 +417,6 @@ module Shadcn
         "rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]]:bg-muted/50 " \
         "rows:data-[weekend=closed]:[&_[data-slot=event-calendar-day][data-weekend]>:not([data-slot=event-calendar-day-head],[data-slot=event-calendar-day-label],[data-slot=event-calendar-weekend-row-toggle])]:hidden " \
         "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-head]>:not([data-slot=event-calendar-day-label])]:hidden " \
-        "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-label]]:flex-row " \
-        "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-label]]:justify-center " \
-        "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-label]]:gap-1 " \
         "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-number]]:font-normal " \
         "rows:data-[weekend=closed]:[&_[data-weekend]_[data-slot=event-calendar-day-weekday]]:text-foreground"
       WEEKEND_DOT_CLASS = "hidden size-1.5 shrink-0 rounded-full bg-muted-foreground"

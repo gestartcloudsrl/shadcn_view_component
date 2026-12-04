@@ -53,10 +53,11 @@ module Shadcn
         # pixels for three of them, because a chip is as wide as its client's
         # name and its crew. No placeholder can align those; the one that was
         # there measured 25 pixels and bought a meaningless indent.
-        # A workload row is a fixed 80px of chips that scroll sideways with the
-        # date centred in its column, so it says so itself — these left `ROWS_TOKENS` when the hours reading needed a
-        # cell that grows with its lanes, and a rule a reading has to undo does
-        # not belong to the frame.
+        # A workload row is a fixed 80px of chips that scroll sideways, with the
+        # date at the top of its column ("24 gio" on one line, the faces
+        # wrapping under it), so it says so itself — these left `ROWS_TOKENS`
+        # when the hours reading needed a cell that grows with its lanes, and a
+        # rule a reading has to undo does not belong to the frame.
         # The operator's name in a chip. Workload's alone: the daily reading
         # sizes its own column and `Chips` is for what both draw.
         NAME_CLASS = "min-w-0 flex-1 truncate text-[0.65rem]"
@@ -72,7 +73,8 @@ module Shadcn
           "rows:[&_[data-slot=event-calendar-day]]:items-center " \
           "rows:[&_[data-slot=event-calendar-day]]:h-20 " \
           "rows:[&_[data-slot=event-calendar-day]]:min-h-0 " \
-          "rows:[&_[data-slot=event-calendar-day-head]]:justify-center " \
+          "rows:[&_[data-slot=event-calendar-day-head]]:self-stretch " \
+          "rows:[&_[data-slot=event-calendar-day-head]]:justify-start " \
           "rows:[&_[data-selected]_[data-slot=event-calendar-day-weekday]]:text-foreground"
 
         HELD_TOKENS = "rows:[&_[data-slot=event-calendar-day-held]]:hidden"
