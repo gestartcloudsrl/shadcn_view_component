@@ -461,6 +461,44 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  describe "placement: :head, past three" do
+    let(:people) { [ "Anna Rossi", "Bruno Verdi", "Carla Bianchi", "Dario Neri", "Elio Gialli" ] }
+    let(:options) do
+      { reading: :workload,
+        events: people.map do |name|
+          { title: "Ferie - #{name}", assignees: [ name ], subtitle: "Ferie", placement: :head,
+            starts_at: Date.new(2026, 8, 20), ends_at: Date.new(2026, 8, 20) }
+        end }
+    end
+
+    before { render_inline(calendar) }
+
+    def faces = day("2026-08-20").at_css("[data-slot=event-calendar-day-faces]")
+
+    it "draws three faces and a count of the rest in the fourth slot", :aggregate_failures do
+      more = faces.at_css("[data-slot=event-calendar-day-faces-more]")
+
+      expect(faces.css("[data-slot=event-calendar-day-face]").size).to eq(3)
+      expect(more.text).to eq("+2")
+      expect(more["aria-label"]).to eq("Dario Neri, Elio Gialli")
+    end
+
+    it "names everyone, with the reason, in the count's tooltip", :aggregate_failures do
+      roll = faces.at_css("[data-slot=event-calendar-day-faces-roll]")
+      rows = roll.element_children
+
+      expect(rows.map { |row| row.element_children[1].text }).to eq(people)
+      expect(rows.first.text).to include("Ferie")
+      expect(roll["aria-hidden"]).to eq("true")
+    end
+
+    it "draws no count with three or fewer" do
+      three = repainted(events: options[:events].first(3))
+
+      expect(three.at_css("[data-slot=event-calendar-day-faces-more]")).to be_nil
+    end
+  end
+
   describe "event_popover:" do
     let(:frame) { { data: { turbo_frame: "dialog-body" } } }
     let(:options) do

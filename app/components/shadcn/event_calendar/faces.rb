@@ -58,6 +58,20 @@ module Shadcn
                         "[--signed:color-mix(in_oklab,var(--event-color)_16%,transparent)] " \
                         "[--signed-foreground:var(--event-ink)]"
 
+      # Three faces in a day's head, then the fourth slot is "+n": past three
+      # the faces wrapped onto a third line in a row and ran out of the cell
+      # in the grid. The count is a face's size, neutral, and its Tooltip
+      # names everyone marking the day, the shown three too, so the list is
+      # read in one place: a red dot, the name, and the reason (the event's
+      # `subtitle`, "Ferie") when the host gives one.
+      HEAD_FACES_CAP = 3
+      HEAD_MORE_CLASS = "inline-flex h-4 min-w-4 items-center justify-center rounded-xs bg-muted px-1 " \
+                        "text-[0.625rem] leading-none font-medium text-muted-foreground tabular-nums"
+      HEAD_ROLL_CLASS = "flex w-max max-w-64 flex-col gap-1 py-0.5 text-left"
+      HEAD_ROLL_ROW_CLASS = "flex items-center gap-1.5 text-sm leading-snug"
+      HEAD_ROLL_DOT_CLASS = "size-1.5 shrink-0 rounded-full bg-destructive"
+      HEAD_ROLL_REASON_CLASS = "text-xs text-background/70"
+
       # The two flags an event can carry, as icons, in the order they are
       # listed. `prefix` is the slot family they are drawn in — the chip's
       # `event-calendar-day`, the agenda row's `event-calendar-agenda` — so a
@@ -71,9 +85,39 @@ module Shadcn
       def head_faces(heads)
         return if heads.empty?
 
-        tag.span(safe_join(heads.map { |event| head_face(event) }),
-                 "data-slot": "event-calendar-day-faces", class: HEAD_FACES_CLASS)
+        shown = heads.size > HEAD_FACES_CAP ? heads.first(HEAD_FACES_CAP) : heads
+        faces = shown.map { |event| head_face(event) }
+        faces << head_more(heads, heads.size - shown.size) if shown.size < heads.size
+        tag.span(safe_join(faces), "data-slot": "event-calendar-day-faces", class: HEAD_FACES_CLASS)
       end
+
+      # The count's own name says who it stands for, the Tooltip being for
+      # the pointer; the roll inside it is `aria-hidden` so a reader is not
+      # told the same names twice.
+      def head_more(heads, rest)
+        hidden = heads.last(rest).map { |event| head_name(event) }.join(", ")
+        render(Tooltip::Component.new(as: :span)) do |tooltip|
+          tooltip.with_trigger(as: :span, type: nil, class: "flex") do
+            tag.span(shadcn_t("event_calendar.more", count: rest), role: "img", "aria-label": hidden,
+                                                                    "data-slot": "event-calendar-day-faces-more",
+                                                                    class: HEAD_MORE_CLASS)
+          end
+          tooltip.with_tooltip_content(as: :span, class: "block") { head_roll(heads) }
+        end
+      end
+
+      def head_roll(heads)
+        rows = heads.map do |event|
+          tag.span(safe_join([ tag.span("", class: HEAD_ROLL_DOT_CLASS),
+                               tag.span(head_name(event)),
+                               (tag.span(event.subtitle, class: HEAD_ROLL_REASON_CLASS) if event.subtitle) ].compact),
+                   class: HEAD_ROLL_ROW_CLASS)
+        end
+        tag.span(safe_join(rows), "aria-hidden": "true", "data-slot": "event-calendar-day-faces-roll",
+                                  class: HEAD_ROLL_CLASS)
+      end
+
+      def head_name(event) = event.assignees.first&.name.presence || event.title
 
       def head_face(event)
         person = event.assignees.first
