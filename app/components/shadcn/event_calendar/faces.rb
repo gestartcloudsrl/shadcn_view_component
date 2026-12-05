@@ -126,16 +126,31 @@ module Shadcn
 
       def head_name(event) = event.assignees.first&.name.presence || event.title
 
+      # On hover, every face of an event of several days lights up at once
+      # and stretches across its day in its own tint, so the absence reads as
+      # one band across the week (`event-calendar-strip`); the Tooltip adds
+      # the period to the title. A one-day event has neither: there is no band
+      # to draw and no period to say.
       def head_face(event)
         person = event.assignees.first
+        strip = event.multi_day?
+        title = strip ? "#{event.title} · #{date_span(event)}" : event.title
         tag.span(
           render(Assignee::Component.new(
-            name: event.title, initials: person&.initials, label: event.title,
+            name: title, initials: person&.initials, label: title,
             class: HEAD_FACE_CLASS, fallback_class: FACE_TAG_INITIALS_CLASS
           )),
           "data-slot": "event-calendar-day-face", "data-color": event.color,
+          **(strip ? head_strip(event) : {}),
           style: color_style(event).presence, class: "flex"
         )
+      end
+
+      def head_strip(event)
+        { "data-strip": event.id.presence&.to_s || [ event.title, event.start_date.iso8601 ].join("|"),
+          "data-controller": "shadcn--event-calendar-strip",
+          "data-action": "mouseenter->shadcn--event-calendar-strip#light " \
+                         "mouseleave->shadcn--event-calendar-strip#dim" }
       end
 
       def flag_icons(item, prefix)

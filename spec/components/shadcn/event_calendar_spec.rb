@@ -459,6 +459,30 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(day("2026-08-20").at_css("[data-slot=event-calendar-day-count]").text).to eq("1")
       expect(day("2026-08-21").at_css("[data-slot=event-calendar-day-count]")).to be_nil
     end
+
+    it "joins the faces of an event of several days into one band, and says its period", :aggregate_failures do
+      faces = %w[2026-08-20 2026-08-21].map { |date| day(date).at_css("[data-slot=event-calendar-day-face]") }
+
+      expect(faces.map { |face| face["data-strip"] }.uniq.size).to eq(1)
+      expect(faces.first["data-controller"]).to eq("shadcn--event-calendar-strip")
+      expect(faces.first.at_css("[data-slot=tooltip-content]").text).to include("Ferie - Carla Bianchi · ")
+    end
+
+    context "with an event of one day" do
+      let(:options) do
+        { reading: :workload,
+          events: [ { title: "Ferie - Carla Bianchi", assignees: [ "Carla Bianchi" ], placement: :head,
+                      starts_at: Date.new(2026, 8, 20), ends_at: Date.new(2026, 8, 20) } ] }
+      end
+
+      it "draws a plain face: no band, no period", :aggregate_failures do
+        face = day("2026-08-20").at_css("[data-slot=event-calendar-day-face]")
+
+        expect(face["data-strip"]).to be_nil
+        expect(face["data-controller"]).to be_nil
+        expect(face.at_css("[data-slot=tooltip-content]").text.strip).to eq("Ferie - Carla Bianchi")
+      end
+    end
   end
 
   describe "placement: :head, past three" do

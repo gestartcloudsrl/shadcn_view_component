@@ -929,4 +929,42 @@
   [data-slot="event-calendar-day-item"][data-done]:not(:hover, :focus-visible, [aria-expanded="true"]) {
     @apply opacity-50;
   }
+
+  /* A lit face in a day's head (`event-calendar-strip`) stretches across
+     its day, out to the cell's edges and over the grid's line, at its own
+     height and in its own tint, centred on the head's line as it sat. The
+     day's number stays readable above it (its label is `display:
+     contents`, so the number itself is lifted), and the initials stay where
+     they sat, beside the count, at `--strip-end` from the head's end.
+     Its Tooltip's trigger fills the strip, so the pointer stays on it as the
+     face grows and the Tooltip, centred on the day, stays open. Every face
+     of the same event lights together, so its days join into one band. */
+  [data-slot="event-calendar-day-head"]:has(> [data-slot="event-calendar-day-faces"] [data-lit]) {
+    position: relative;
+  }
+  [data-slot="event-calendar-day-head"]:has(> [data-slot="event-calendar-day-faces"] [data-lit])
+    [data-slot="event-calendar-day-number"],
+  [data-slot="event-calendar-day-head"]:has(> [data-slot="event-calendar-day-faces"] [data-lit])
+    > :not([data-slot="event-calendar-day-faces"], [data-slot="event-calendar-day-label"]) {
+    position: relative;
+    z-index: 30;
+  }
+  [data-slot="event-calendar-day-face"][data-lit] {
+    position: absolute;
+    z-index: 20;
+    inset-inline: calc(var(--spacing) * -1.5 - 1px);
+    top: 50%;
+    translate: 0 -50%;
+    height: calc(var(--spacing) * 4);
+    background: color-mix(in oklab, var(--event-color) 16%, var(--background));
+  }
+  [data-slot="event-calendar-day-face"][data-lit] [data-slot="tooltip-trigger"] {
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline-end: calc(var(--spacing) * 1.5 + 1px + var(--strip-end, 0px));
+  }
+  [data-slot="event-calendar-day-face"][data-lit] [data-slot="avatar"] {
+    background: transparent !important;
+  }
 }
