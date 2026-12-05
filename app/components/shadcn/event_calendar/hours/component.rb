@@ -86,7 +86,7 @@ module Shadcn
         # 1270px axis.
         CHIP_CLASS = "absolute top-(--lane) left-(--at) flex flex-col gap-[3px] " \
                      "overflow-hidden border-t-[3px] border-t-[var(--event-color)] " \
-                     "bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink)"
+                     "#{Chips::CHIP_TINT_CLASS} px-1.5 pt-1.5 pb-[5px] text-(--event-ink)"
         # As wide as its own text, capped so a late-evening chip does not run
         # off the end of the axis.
         CHIP_TIMED_CLASS = "w-auto max-w-[13rem]"

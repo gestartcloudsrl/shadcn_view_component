@@ -523,7 +523,7 @@ module Shadcn
       SEGMENTS_CLASS = "pointer-events-none absolute inset-x-0 top-8 hidden auto-rows-[1.625rem] " \
                        "grid-cols-[var(--event-calendar-columns,repeat(7,minmax(0,1fr)))] gap-x-px px-px group-data-[labelled]/event-calendar:sm:grid"
       EVENT_CLASS = "mx-px flex h-5.5 min-w-0 items-center gap-1 self-start rounded-sm " \
-                    "bg-[var(--event-color)]/12 px-1.5 text-[0.7rem] leading-none font-medium " \
+                    "#{Chips::CHIP_TINT_CLASS} px-1.5 text-[0.7rem] leading-none font-medium " \
                     "text-(--event-ink) data-[continues-before]:rounded-l-none " \
                     "data-[continues-after]:rounded-r-none"
       # What a bar wears only when it can be moved, so a read-only calendar's

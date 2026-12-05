@@ -48,6 +48,12 @@ module Shadcn
       # `direction_spec` holds it: with `border-l` restored, its RTL example is
       # the one that fails. The hours axis still positions with `left`, which is
       # a separate job — see the todo.
+      # How much of its colour an event's ground takes: 12% unless the host
+      # sets `--event-calendar-chip-tint`, so an app can make the calendar
+      # more vivid without forking a class. The ink stays readable well past
+      # it (16:1 at 12%, over 10:1 at 36%); what gives first is a face's
+      # 10px initials, which sit on a 10% tint of their own over this one.
+      CHIP_TINT_CLASS = "bg-[color-mix(in_oklab,var(--event-color)_var(--event-calendar-chip-tint,12%),transparent)]"
       CROSSING_CLASS = "data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none " \
                        "data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] " \
                        "data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)]"
@@ -170,11 +176,14 @@ module Shadcn
       CHIP_KIND_CLASS = "size-3.5 shrink-0 text-foreground"
       # The two marks are `Badge`s squared down to 14px: the attachment on
       # `secondary`; the done check bare, on `ghost`, with the icon itself in
-      # the signed green — `--success` where the host defines it, `--primary`
-      # where it does not — and grown to fill the 14px the tile used to.
+      # the signed green and grown to fill the 14px the tile used to. The
+      # green is a signed face's ink (`--signed-foreground`) where the host
+      # has one: `--success` fell to 2.6:1 on a red or violet chip at 20%,
+      # under the 3:1 an icon needs. Then `--success`, then `--primary`.
       CHIP_MARK_CLASS = "size-3.5 rounded-[3px] p-0 [&>svg]:size-2.5"
       CHIP_ATTACHMENT_CLASS = "text-muted-foreground"
-      CHIP_DONE_CLASS = "rounded-none text-[var(--success,var(--primary))] [&>svg]:size-3.5 [&>svg]:stroke-[3]"
+      CHIP_DONE_CLASS = "rounded-none text-[var(--signed-foreground,var(--success,var(--primary)))] " \
+                        "[&>svg]:size-3.5 [&>svg]:stroke-[3]"
       # As many faces as the foot has room for, then "+n" with the others
       # named in a Tooltip. The server draws three, which is what a page
       # without the `event-calendar-people` controller keeps; the controller

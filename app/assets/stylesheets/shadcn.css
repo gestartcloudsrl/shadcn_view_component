@@ -901,7 +901,7 @@
 @layer components {
   .shadcn-event-calendar-chip {
     @apply flex w-full flex-col gap-[3px] overflow-hidden;
-    @apply border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px];
+    @apply border-t-[3px] border-t-[var(--event-color)] bg-[color-mix(in_oklab,var(--event-color)_var(--event-calendar-chip-tint,12%),transparent)] px-1.5 pt-1.5 pb-[5px];
     @apply text-(--event-ink);
     @apply data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none;
     @apply data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)];
@@ -919,15 +919,19 @@
     @apply opacity-30 transition-opacity;
   }
 
-  /* A done job sits at half, so the day's open work reads first, and comes
+  /* A done job steps back so the day's open work reads first, and comes
      back to full under the pointer, under keyboard focus and while its own
-     popover is open. The popover's fade above is more specific and still
-     takes a done chip down to 30% when another chip is being read. */
+     popover is open. Its ground and its rail fade, never its text: at 50%
+     opacity the title fell to 3.2:1, under the 4.5 a 12px label needs. The
+     ground takes `--event-calendar-done-tint` (6% unless the host says),
+     the rail 40% of its colour. The popover's fade above still takes a done
+     chip down to 30% when another chip is being read. */
   [data-slot="event-calendar-day-item"][data-done] {
-    @apply transition-opacity;
+    @apply transition-colors;
   }
   [data-slot="event-calendar-day-item"][data-done]:not(:hover, :focus-visible, [aria-expanded="true"]) {
-    @apply opacity-50;
+    --event-calendar-chip-tint: var(--event-calendar-done-tint, 6%);
+    border-color: color-mix(in oklab, var(--event-color) 40%, transparent) !important;
   }
 
   /* A lit face in a day's head (`event-calendar-strip`) stretches across

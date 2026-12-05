@@ -262,7 +262,7 @@ RSpec.describe "reverse parity" do
     #    and it cannot be a hex either, because a hex has no answer for the dark
     #    palette. Two properties per name, declared once on the root, is what is
     #    left. See `Component::COLOR_TOKENS`.
-    # 3. `bg-[var(--event-color)]/12` and `text-(--event-ink)`, which read them.
+    # 3. The ground's tint (`Chips::CHIP_TINT_CLASS`) and `text-(--event-ink)`, which read them.
     #
     # The `rows:` block below is the rows-are-days spike: the workload reading
     # is one row per day when it is narrow or when the toolbar says so, and the
@@ -533,7 +533,7 @@ RSpec.describe "reverse parity" do
     ],
     "event-calendar-day-more" => %w[text-[0.7rem] group-data-[labelled]/event-calendar:sm:block],
     "event-calendar-event" => %w[
-      bg-[var(--event-color)]/12 data-[continues-after]:rounded-r-none data-[continues-before]:rounded-l-none
+      bg-[color-mix(in_oklab,var(--event-color)_var(--event-calendar-chip-tint,12%),transparent)] data-[continues-after]:rounded-r-none data-[continues-before]:rounded-l-none
       h-5.5 mx-px text-(--event-ink) text-[0.7rem]
       data-[pending]:opacity-50 data-[picked]:ring-2 data-[picked]:ring-ring
     ],
@@ -653,7 +653,7 @@ RSpec.describe "reverse parity" do
     # `cursor-pointer` is the chip as a popover's trigger (`event_popover:`).
     "event-calendar-day-item" => %w[
       shadcn-event-calendar-chip cursor-pointer
-      bg-[var(--event-color)]/12 text-(--event-ink) gap-[3px] pt-1.5 pb-[5px]
+      bg-[color-mix(in_oklab,var(--event-color)_var(--event-calendar-chip-tint,12%),transparent)] text-(--event-ink) gap-[3px] pt-1.5 pb-[5px]
       border-t-[3px] border-t-[var(--event-color)]
       left-(--at) top-(--lane) max-w-[13rem] w-(--for) min-w-max
       data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none
@@ -670,7 +670,7 @@ RSpec.describe "reverse parity" do
     "event-calendar-day-text" => %w[font-bold],
     "event-calendar-day-attachment" => %w[rounded-[3px] [&>svg]:size-2.5],
     "event-calendar-day-done" => %w[
-      [&>svg]:stroke-[3] text-[var(--success,var(--primary))]
+      [&>svg]:stroke-[3] text-[var(--signed-foreground,var(--success,var(--primary)))]
     ],
     "event-calendar-day-people" => %w[ms-auto],
     "event-calendar-day-people-more" => %w[ps-px text-[0.5625rem] font-bold],
