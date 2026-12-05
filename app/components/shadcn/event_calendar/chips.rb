@@ -165,11 +165,12 @@ module Shadcn
       CHIP_HEAD_CLASS = "flex min-h-4 items-center gap-1"
       CHIP_KIND_CLASS = "size-3.5 shrink-0 text-foreground"
       # The two marks are `Badge`s squared down to 14px: the attachment on
-      # `secondary`, the done check on the signed green — `--success` where the
-      # host defines it, `--primary` where it does not.
+      # `secondary`; the done check bare, on `ghost`, with the icon itself in
+      # the signed green — `--success` where the host defines it, `--primary`
+      # where it does not — and grown to fill the 14px the tile used to.
       CHIP_MARK_CLASS = "size-3.5 rounded-[3px] p-0 [&>svg]:size-2.5"
       CHIP_ATTACHMENT_CLASS = "text-muted-foreground"
-      CHIP_DONE_CLASS = "bg-[var(--success,var(--primary))] text-white [&>svg]:stroke-[3]"
+      CHIP_DONE_CLASS = "rounded-none text-[var(--success,var(--primary))] [&>svg]:size-3.5 [&>svg]:stroke-[3]"
       CHIP_PEOPLE_CLASS = "flex min-h-4.5 items-center gap-0.5"
       CHIP_PEOPLE_CAP = 4
       CHIP_PEOPLE_MORE_CLASS = "ps-px text-[0.5625rem] font-bold text-foreground"
@@ -245,7 +246,7 @@ module Shadcn
           (if item.attachment?
              chip_mark("paperclip", "attachment", CHIP_ATTACHMENT_CLASS, item.attachment_label, variant: :secondary)
            end),
-          (chip_mark("check", "done", CHIP_DONE_CLASS, item.done_label) if item.done?),
+          (chip_mark("check", "done", CHIP_DONE_CLASS, item.done_label, variant: :ghost) if item.done?),
           (if item.multi_day?
              tag.span(date_span(item), "data-slot": "event-calendar-day-span", class: SPAN_CLASS)
            end),
