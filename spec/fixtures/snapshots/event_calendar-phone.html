@@ -178,12 +178,18 @@
 <span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:2;--lane-h:4.5rem;--gridline:16.6667%">
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:7.222%;--for:33.333%;--lane:calc(0 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">07:52
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Delta Clinic
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Delta Clinic
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">07:52
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -198,6 +204,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -212,6 +220,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -222,6 +232,30 @@
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
 <span data-slot="tooltip-arrow" style="position:absolute;display:block">
 <span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Alan Turing
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Grace Hopper
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Linus Pauling
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
 </span>
 </span>
 </span>
@@ -230,12 +264,18 @@
 </span>
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(1 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">11:25
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Northwind
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Northwind
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">11:25
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -250,6 +290,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -264,6 +306,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -278,6 +322,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -293,15 +339,47 @@
 </span>
 </span>
 </span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="Katherine Johnson" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+1
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Linus Pauling
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Marie Curie
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Grace Hopper
+</span>
+<span data-shadcn--event-calendar-people-target="rollItem">Katherine Johnson
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
 </span>
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:72.083%;--for:27.917%;--lane:calc(0 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">15:39
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Delta Clinic
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Delta Clinic
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">15:39
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -312,6 +390,26 @@
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
 <span data-slot="tooltip-arrow" style="position:absolute;display:block">
 <span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Linus Pauling
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
 </span>
 </span>
 </span>
@@ -330,12 +428,18 @@
 <span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:1;--lane-h:4.5rem;--gridline:16.6667%">
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:7.222%;--for:33.333%;--lane:calc(0 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">07:52
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Delta Clinic
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Delta Clinic
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">07:52
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -350,6 +454,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -364,6 +470,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -379,15 +487,45 @@
 </span>
 </span>
 </span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Alan Turing
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Grace Hopper
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Linus Pauling
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
 </span>
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:68.75%;--for:20.833%;--lane:calc(0 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">15:15
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Vega Logistics
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Vega Logistics
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">15:15
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -402,6 +540,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -412,6 +552,28 @@
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Alan Turing
 <span data-slot="tooltip-arrow" style="position:absolute;display:block">
 <span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Marie Curie
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Alan Turing
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
 </span>
 </span>
 </span>
@@ -430,12 +592,18 @@
 <span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:2;--lane-h:4.5rem;--gridline:16.6667%">
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:7.222%;--for:33.333%;--lane:calc(0 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">07:52
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Delta Clinic
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Delta Clinic
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">07:52
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -450,6 +618,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -464,6 +634,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -474,6 +646,30 @@
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Linus Pauling
 <span data-slot="tooltip-arrow" style="position:absolute;display:block">
 <span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Alan Turing
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Grace Hopper
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Linus Pauling
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
 </span>
 </span>
 </span>
@@ -482,12 +678,18 @@
 </span>
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(1 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">11:25
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Northwind
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Northwind
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">11:25
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -502,6 +704,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -516,6 +720,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -530,6 +736,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -540,6 +748,32 @@
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Katherine Johnson
 <span data-slot="tooltip-arrow" style="position:absolute;display:block">
 <span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="Katherine Johnson" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+1
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Linus Pauling
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Marie Curie
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Grace Hopper
+</span>
+<span data-shadcn--event-calendar-people-target="rollItem">Katherine Johnson
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
 </span>
 </span>
 </span>
@@ -558,12 +792,18 @@
 <span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:1;--lane-h:4.5rem;--gridline:16.6667%">
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(0 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">11:25
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Northwind
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Northwind
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">11:25
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -578,6 +818,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -592,6 +834,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -606,6 +850,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -621,15 +867,47 @@
 </span>
 </span>
 </span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="Katherine Johnson" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+1
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Linus Pauling
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Marie Curie
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Grace Hopper
+</span>
+<span data-shadcn--event-calendar-people-target="rollItem">Katherine Johnson
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
 </span>
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:68.75%;--for:20.833%;--lane:calc(0 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">15:15
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Vega Logistics
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Vega Logistics
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">15:15
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -644,6 +922,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -654,6 +934,28 @@
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Alan Turing
 <span data-slot="tooltip-arrow" style="position:absolute;display:block">
 <span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Marie Curie
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Alan Turing
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
 </span>
 </span>
 </span>
@@ -672,12 +974,18 @@
 <span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:1;--lane-h:4.5rem;--gridline:16.6667%">
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="default" style="--at:36.806%;--for:25.0%;--lane:calc(0 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">11:25
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Northwind
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Northwind
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">11:25
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -692,6 +1000,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -706,6 +1016,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -720,6 +1032,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -730,6 +1044,32 @@
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Katherine Johnson
 <span data-slot="tooltip-arrow" style="position:absolute;display:block">
 <span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="Katherine Johnson" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+1
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Linus Pauling
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Marie Curie
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Grace Hopper
+</span>
+<span data-shadcn--event-calendar-people-target="rollItem">Katherine Johnson
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
 </span>
 </span>
 </span>

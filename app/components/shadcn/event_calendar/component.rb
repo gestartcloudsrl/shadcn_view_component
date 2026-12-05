@@ -245,11 +245,12 @@ module Shadcn
       # the calendar the toolbar's switch moves (`data-density`):
       #
       # - `mini`: one line, the kind, the marks, the client and the clock;
-      #   the people and the date span step out. On a chip narrower than
-      #   10rem the clock steps out too: with it the client was down to one
-      #   letter. The chip is the container (`@container`), so the rule reads
-      #   the chip's width, not the window's — five columns on a wide screen
-      #   and one on a narrow one come out the same.
+      #   the people and the date span step out. Head, foot and clock all
+      #   dissolve (`contents`) into the one line, and the client takes the
+      #   room left. The clock does not hide by fit here, it would always lose
+      #   to the client: it steps out on a chip under 10rem (`@container` on
+      #   the chip, so it reads the chip and not the window), where with it
+      #   the client was down to one letter.
       # - `compact`: the whole chip, two to a row in the grid. A job across
       #   days takes the row, so its band does not break between columns.
       # - `extended`: the whole chip, one to a row, as without the option.
@@ -270,14 +271,16 @@ module Shadcn
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:items-center " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:py-1 " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-chip-head]]:contents " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-chip-foot]]:contents " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-clock]]:contents " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:@container " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-time]]:@max-[10rem]:hidden " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-people]]:hidden " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-span]]:hidden " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-text]]:order-1 " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-text]]:min-w-0 " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-text]]:flex-1 " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-time]]:order-2 " \
-        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:@container " \
-        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-time]]:@max-[10rem]:hidden " \
         "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-time]]:shrink-0 " \
         "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-items]]:grid " \
         "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-items]]:grid-cols-2 " \

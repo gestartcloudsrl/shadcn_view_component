@@ -918,4 +918,15 @@
     [data-slot="event-calendar-day-item"]:not([aria-expanded="true"]) {
     @apply opacity-30 transition-opacity;
   }
+
+  /* A done job sits at half, so the day's open work reads first, and comes
+     back to full under the pointer, under keyboard focus and while its own
+     popover is open. The popover's fade above is more specific and still
+     takes a done chip down to 30% when another chip is being read. */
+  [data-slot="event-calendar-day-item"][data-done] {
+    @apply transition-opacity;
+  }
+  [data-slot="event-calendar-day-item"][data-done]:not(:hover, :focus-visible, [aria-expanded="true"]) {
+    @apply opacity-50;
+  }
 }

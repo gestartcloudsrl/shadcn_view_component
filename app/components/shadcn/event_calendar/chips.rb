@@ -60,14 +60,6 @@ module Shadcn
       # And not the ink at `opacity-70` either, which reads as secondary and
       # measures 3.48: opacity buys the look by spending the contrast.
       SPAN_CLASS = "min-w-0 shrink truncate text-[0.65rem] tabular-nums"
-      # The clock stops shrinking when the span is there to shrink instead.
-      #
-      # `TIME_CLASS` is shrinkable on purpose: below `sm` the title is hidden and
-      # a fixed clock pushes the crew out of a 46px cell, because it is the only
-      # flexible thing left. On a chip that carries a span it is not the only
-      # one — and letting both shrink truncated the hour to "All …" and "9:00 …"
-      # to make room for a date range, which is the wrong half to lose.
-      TIME_FIXED_CLASS = "shrink-0"
 
       def crossing_attributes(item, day)
         { "data-continues-before": ("true" if item.start_date < day),
@@ -132,10 +124,20 @@ module Shadcn
       # expensive — the same bargain `show_all:` stopped making, and the last
       # one left in this reading.
 
-      # Plain text pushed to the head's far end (`ms-auto`), no badge of its
-      # own: the kind and the marks read first, the clock closes the line.
-      TIME_CLASS = "ms-auto min-w-0 truncate px-1 py-px " \
-                   "text-[0.625rem] leading-tight font-bold tabular-nums"
+      # Plain text on the foot, after the marks, no badge of its own, and the
+      # first thing the foot gives up. Not at a width: a compact chip at 105px
+      # with one face has room for it, an extended one at 180px with three
+      # faces and both marks does not. So the clock sits in `CLOCK_CLASS`, the
+      # room between the marks and the people, one line tall, wrapping and
+      # clipped, behind an empty item: when the clock does not fit beside that
+      # item it wraps onto the hidden second line, and when it fits it shows,
+      # whole, never truncated.
+      # The empty item is a strut, a line tall: at no height the first line
+      # was no height either, and the wrapped clock landed on top of it, in
+      # view, cut at the room's edge.
+      CLOCK_CLASS = "flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden"
+      CLOCK_STRUT_CLASS = "h-4 w-0"
+      TIME_CLASS = "shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums"
       # `bg-muted`, not a translucent `bg-background`. The translucent version
       # worked only while the cell underneath was tinted — the moment the ramp
       # moved to the count chip and the cell went plain, every chip was white on
@@ -160,9 +162,11 @@ module Shadcn
       CHIP_TRIGGER_CLASS = "cursor-pointer text-left"
       POPOVER_CONTENT_CLASS = "w-80 overflow-hidden p-0"
       POPOVER_LOADING_CLASS = "flex min-h-24 items-center justify-center text-muted-foreground"
-      # The chip reads in three lines, as the design's "Calendar/Card icone":
-      # the head (kind, marks, clock), the client, the people.
+      # The chip reads in two lines, variant A of the design's "Card varianti
+      # layout": the head (kind, client), then the foot (the marks, the clock,
+      # and the people pushed to the far end).
       CHIP_HEAD_CLASS = "flex min-h-4 items-center gap-1"
+      CHIP_FOOT_CLASS = "flex min-h-4.5 items-center gap-1"
       CHIP_KIND_CLASS = "size-3.5 shrink-0 text-foreground"
       # The two marks are `Badge`s squared down to 14px: the attachment on
       # `secondary`; the done check bare, on `ghost`, with the icon itself in
@@ -171,11 +175,19 @@ module Shadcn
       CHIP_MARK_CLASS = "size-3.5 rounded-[3px] p-0 [&>svg]:size-2.5"
       CHIP_ATTACHMENT_CLASS = "text-muted-foreground"
       CHIP_DONE_CLASS = "rounded-none text-[var(--success,var(--primary))] [&>svg]:size-3.5 [&>svg]:stroke-[3]"
-      CHIP_PEOPLE_CLASS = "flex min-h-4.5 items-center gap-0.5"
-      CHIP_PEOPLE_CAP = 4
+      # As many faces as the foot has room for, then "+n" with the others
+      # named in a Tooltip. The server draws three, which is what a page
+      # without the `event-calendar-people` controller keeps; the controller
+      # measures the foot and moves the split. `min-w-0` so that, until it
+      # has, a crew too wide for the chip is cut at the chip's edge rather
+      # than running past it.
+      CHIP_PEOPLE_CLASS = "ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden"
+      CHIP_PEOPLE_FACE_CLASS = "flex shrink-0"
+      CHIP_PEOPLE_CAP = 3
       CHIP_PEOPLE_MORE_CLASS = "ps-px text-[0.5625rem] font-bold text-foreground"
+      CHIP_PEOPLE_ROLL_CLASS = "flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug"
 
-      CHIP_TEXT_CLASS = "truncate text-left text-xs leading-tight font-bold"
+      CHIP_TEXT_CLASS = "min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold"
       # Text tokens, never the ramp's colour: the tint says how much, the
       # numerals stay ink.
 
@@ -234,28 +246,36 @@ module Shadcn
         shadcn_t("event_calendar.until", time: I18n.l(item.ends_at, format: time_format))
       end
 
-      # The chip's three lines, for every reading that draws one.
+      # The chip's two lines, for every reading that draws one.
       def chip_body(item, day)
-        safe_join([ chip_head(item, day), chip_text(item), chip_people(item) ].compact)
+        safe_join([ chip_head(item), chip_foot(item, day) ])
       end
 
-      def chip_head(item, day)
+      def chip_head(item)
+        tag.span(safe_join([ chip_kind(item), chip_text(item) ].compact),
+                 "data-slot": "event-calendar-day-chip-head", class: CHIP_HEAD_CLASS)
+      end
+
+      # The done check before the attachment: whether the job is closed is
+      # the first thing the foot answers.
+      def chip_foot(item, day)
         tag.span(
         safe_join([
-          chip_kind(item),
+          (chip_mark("check", "done", CHIP_DONE_CLASS, item.done_label, variant: :ghost) if item.done?),
           (if item.attachment?
              chip_mark("paperclip", "attachment", CHIP_ATTACHMENT_CLASS, item.attachment_label, variant: :secondary)
            end),
-          (chip_mark("check", "done", CHIP_DONE_CLASS, item.done_label, variant: :ghost) if item.done?),
           (if item.multi_day?
              tag.span(date_span(item), "data-slot": "event-calendar-day-span", class: SPAN_CLASS)
            end),
           (if (clock = chip_clock(item, day))
-             tag.span(clock, "data-slot": "event-calendar-day-time",
-                             class: [ TIME_CLASS, (TIME_FIXED_CLASS if item.multi_day?) ])
-           end)
+             tag.span(safe_join([ tag.span("", "aria-hidden": "true", class: CLOCK_STRUT_CLASS),
+                                  tag.span(clock, "data-slot": "event-calendar-day-time", class: TIME_CLASS) ]),
+                      "data-slot": "event-calendar-day-clock", class: CLOCK_CLASS)
+           end),
+          chip_people(item)
         ].compact),
-        "data-slot": "event-calendar-day-chip-head", class: CHIP_HEAD_CLASS
+        "data-slot": "event-calendar-day-chip-foot", class: CHIP_FOOT_CLASS
         )
       end
 
@@ -273,6 +293,9 @@ module Shadcn
       # The frame's id is the event's and the day's, so a job across three
       # days is three popovers, and the host's preview answers whichever asked.
       def chip_shell(item, day, body, **chip_attributes)
+        # A done job steps back to half (`data-done`, in `shadcn.css`): the
+        # day's open work reads first, and a hover brings the chip back.
+        chip_attributes[:"data-done"] = "true" if item.done?
         return tag.span(body, **chip_attributes) unless event_popover && item.url.present?
         return tag.a(body, href: item.url, **merge_attributes(chip_attributes, item.attributes).symbolize_keys) unless popover_frame?(item)
 
@@ -329,15 +352,44 @@ module Shadcn
                  class: CHIP_TEXT_CLASS)
       end
 
-      # Drawn even empty: every chip is the same height, or a job that crosses
-      # days lands a row lower beside a chip with nobody on it.
+      # Drawn even empty, so the foot keeps the people's place at the far end.
+      # Every face is in the markup, the ones past the cap `hidden`, so the
+      # controller can show them without asking the server.
       def chip_people(item)
-        shown = item.assignees.first(CHIP_PEOPLE_CAP)
-        rest = item.assignees.size - shown.size
-        more = (tag.span("+#{rest}", "data-slot": "event-calendar-day-people-more", class: CHIP_PEOPLE_MORE_CLASS) if rest.positive?)
+        people = item.assignees
+        return tag.span("data-slot": "event-calendar-day-people", class: CHIP_PEOPLE_CLASS) if people.empty?
 
-        tag.span(safe_join(shown.map { |assignee| chip_face(assignee) } + [ more ].compact),
-                 "data-slot": "event-calendar-day-people", class: CHIP_PEOPLE_CLASS)
+        faces = people.each_with_index.map do |assignee, index|
+          tag.span(chip_face(assignee), class: CHIP_PEOPLE_FACE_CLASS, hidden: index >= CHIP_PEOPLE_CAP,
+                                        "data-shadcn--event-calendar-people-target": "face")
+        end
+        tag.span(safe_join(faces + [ chip_people_more(people) ]),
+                 "data-slot": "event-calendar-day-people", class: CHIP_PEOPLE_CLASS,
+                 "data-controller": "shadcn--event-calendar-people")
+      end
+
+      # The count names the others to a screen reader; the Tooltip is for the
+      # pointer, and its list is `aria-hidden` so they are not read twice.
+      # Drawn for every crew, hidden while everyone shows, and with everyone
+      # in its list, the shown ones `hidden`: which of them it stands for is
+      # the controller's to say.
+      def chip_people_more(people)
+        names = people.map { |assignee| assignee_label(assignee) }
+        rest = names.drop(CHIP_PEOPLE_CAP)
+        target = "data-shadcn--event-calendar-people-target"
+        trigger = render(Tooltip::Component.new(as: :span)) do |tooltip|
+          tooltip.with_trigger(as: :span, type: nil, class: "flex") do
+            tag.span("+#{rest.size}", role: "img", "aria-label": rest.join(", "), target => "count",
+                                      "data-slot": "event-calendar-day-people-more", class: CHIP_PEOPLE_MORE_CLASS)
+          end
+          tooltip.with_tooltip_content(as: :span, class: "block") do
+            rows = names.each_with_index.map do |name, index|
+              tag.span(name, hidden: index < CHIP_PEOPLE_CAP, target => "rollItem")
+            end
+            tag.span(safe_join(rows), "aria-hidden": "true", class: CHIP_PEOPLE_ROLL_CLASS)
+          end
+        end
+        tag.span(trigger, class: CHIP_PEOPLE_FACE_CLASS, hidden: rest.empty?, target => "more")
       end
 
       # The same face a host draws in its own lists: `Assignee`, green unless

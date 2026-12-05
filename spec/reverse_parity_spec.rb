@@ -646,16 +646,19 @@ RSpec.describe "reverse parity" do
       data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)]
       data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)]
     ],
-    # The chip after the design's "Calendar/Card icone": a clock badge at the
-    # head's far end, the client in bold, the marks as 14px squared badges, the
-    # people on a line of their own with a "+N" after the fourth.
-    "event-calendar-day-time" => %w[ms-auto py-px text-[0.625rem] font-bold],
+    # The chip after variant A of the design's "Card varianti layout": the
+    # kind and the client in bold on the head; on the foot the done check as a
+    # bare green icon, the attachment as a 14px squared badge, the clock as
+    # plain text dropped when the foot has no room for it, and the people at the far end
+    # with a "+N" after the third.
+    "event-calendar-day-time" => %w[text-[0.625rem] font-bold leading-4],
+    "event-calendar-day-chip-foot" => %w[min-h-4.5],
     "event-calendar-day-text" => %w[font-bold],
     "event-calendar-day-attachment" => %w[rounded-[3px] [&>svg]:size-2.5],
     "event-calendar-day-done" => %w[
-      rounded-[3px] [&>svg]:size-2.5 [&>svg]:stroke-[3] bg-[var(--success,var(--primary))]
+      [&>svg]:stroke-[3] text-[var(--success,var(--primary))]
     ],
-    "event-calendar-day-people" => %w[min-h-4.5],
+    "event-calendar-day-people" => %w[ms-auto],
     "event-calendar-day-people-more" => %w[ps-px text-[0.5625rem] font-bold],
     # The cap is a rule about the fourth chip onwards, scoped by slot so it
     # cannot also catch the "+N" chip sitting last in the column — and the two

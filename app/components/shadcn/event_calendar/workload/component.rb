@@ -467,9 +467,8 @@ module Shadcn
         def held_lane
           tag.span(
             safe_join([
-              tag.span(tag.span("\u00A0", class: TIME_CLASS), class: CHIP_HEAD_CLASS),
-              tag.span("\u00A0", class: CHIP_TEXT_CLASS),
-              tag.span(class: CHIP_PEOPLE_CLASS)
+              tag.span(tag.span("\u00A0", class: CHIP_TEXT_CLASS), class: CHIP_HEAD_CLASS),
+              tag.span(tag.span("\u00A0", class: TIME_CLASS), class: CHIP_FOOT_CLASS)
             ]),
             "data-slot": "event-calendar-day-held", class: [ ITEM_CLASS, "invisible" ],
             "aria-hidden": "true"

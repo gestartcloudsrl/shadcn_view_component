@@ -189,15 +189,12 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-track" class="relative min-w-0 grow self-stretch bg-[repeating-linear-gradient(to_right,var(--border)_0_1px,transparent_1px_var(--gridline))] h-[calc((var(--lanes)*var(--lane-h))+0.35rem)]" style="--lanes:1;--lane-h:4.5rem;--gridline:16.6667%">
-<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="host" style="--event-color:var(--chart-2);--event-ink:var(--foreground);--at:16.667%;--for:16.667%;--lane:calc(0 * var(--lane-h))">
+<span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="host" style="--event-color:var(--chart-2);--event-ink:var(--foreground);--at:16.667%;--for:16.667%;--lane:calc(0 * var(--lane-h))" data-done="true">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-attachment" data-variant="secondary" class="inline-flex shrink-0 items-center justify-center gap-1 overflow-hidden border border-transparent text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none bg-secondary [a&amp;]:hover:bg-secondary/90 size-3.5 rounded-[3px] p-0 [&amp;&gt;svg]:size-2.5 text-muted-foreground">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-paperclip">
-<path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/>
-</svg>
-<span class="sr-only">Has an attachment
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Via Roma 12
 </span>
 </span>
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
 <span data-slot="event-calendar-day-done" data-variant="ghost" class="inline-flex shrink-0 items-center justify-center gap-1 overflow-hidden border border-transparent text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground size-3.5 p-0 rounded-none text-[var(--success,var(--primary))] [&amp;&gt;svg]:size-3.5 [&amp;&gt;svg]:stroke-[3]">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-check">
 <path d="M20 6 9 17l-5-5"/>
@@ -205,12 +202,21 @@
 <span class="sr-only">Service completed
 </span>
 </span>
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">9:00 AM
+<span data-slot="event-calendar-day-attachment" data-variant="secondary" class="inline-flex shrink-0 items-center justify-center gap-1 overflow-hidden border border-transparent text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none bg-secondary [a&amp;]:hover:bg-secondary/90 size-3.5 rounded-[3px] p-0 [&amp;&gt;svg]:size-2.5 text-muted-foreground">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-paperclip">
+<path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/>
+</svg>
+<span class="sr-only">Has an attachment
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Via Roma 12
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">9:00 AM
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marco Rossi signed the report" data-variant="default" data-assignee="" data-status="done" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -225,6 +231,8 @@
 </span>
 </span>
 </span>
+</span>
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Giulia Bianchi, Pending" data-variant="alert" data-assignee="" data-status="pending" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -240,15 +248,43 @@
 </span>
 </span>
 </span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Marco Rossi signed the report
+</span>
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Giulia Bianchi, Pending
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
 </span>
 <span data-slot="event-calendar-day-item" class="absolute top-(--lane) left-(--at) flex flex-col gap-[3px] overflow-hidden border-t-[3px] border-t-[var(--event-color)] bg-[var(--event-color)]/12 px-1.5 pt-1.5 pb-[5px] text-(--event-ink) data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)] data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)] w-(--for) min-w-max items-start" data-color="green" style="--at:50.0%;--for:11.944%;--lane:calc(0 * var(--lane-h))">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
-<span data-slot="event-calendar-day-time" class="ms-auto min-w-0 truncate px-1 py-px text-[0.625rem] leading-tight font-bold tabular-nums">1:00 PM
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Flue inspection
 </span>
 </span>
-<span data-slot="event-calendar-day-text" class="truncate text-left text-xs leading-tight font-bold">Flue inspection
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
 </span>
-<span data-slot="event-calendar-day-people" class="flex min-h-4.5 items-center gap-0.5">
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">1:00 PM
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face">
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="inline-flex">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Luca Verdi" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
@@ -259,6 +295,26 @@
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Luca Verdi
 <span data-slot="tooltip-arrow" style="position:absolute;display:block">
 <span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" class="flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug">
+<span hidden="hidden" data-shadcn--event-calendar-people-target="rollItem">Luca Verdi
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
 </span>
 </span>
 </span>
