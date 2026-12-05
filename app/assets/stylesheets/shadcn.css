@@ -960,7 +960,7 @@
     top: 50%;
     translate: 0 -50%;
     height: calc(var(--spacing) * 4);
-    background: color-mix(in oklab, var(--event-color) 16%, var(--background));
+    background: color-mix(in oklab, var(--event-color) var(--event-calendar-head-tint, 16%), var(--background));
   }
   [data-slot="event-calendar-day-face"][data-lit] [data-slot="tooltip-trigger"] {
     flex: 1;

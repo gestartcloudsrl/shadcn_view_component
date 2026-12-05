@@ -50,12 +50,14 @@ module Shadcn
 
       # The faces in a day's head (`placement: :head`): pushed to the end of
       # the head, beside the count when there is one, and tinted in the
-      # event's colour through the face's own `--signed` pair. The initials
+      # event's colour through the face's own `--signed` pair, at
+      # `--event-calendar-head-tint` (16% unless the host says): a dark
+      # palette needs more, a deep violet at 16% all but vanished on it. The initials
       # take the event's ink, as a chip's text does, and not its colour: at
       # 10px on its own tint a hue measured 3.94:1 in the dark palette.
       HEAD_FACES_CLASS = "ms-auto flex shrink-0 flex-wrap justify-end gap-0.5"
       HEAD_FACE_CLASS = "#{FACE_TAG_CLASS} " \
-                        "[--signed:color-mix(in_oklab,var(--event-color)_16%,transparent)] " \
+                        "[--signed:color-mix(in_oklab,var(--event-color)_var(--event-calendar-head-tint,16%),transparent)] " \
                         "[--signed-foreground:var(--event-ink)]"
 
       # Three faces in a day's head, then the fourth slot is "+n": past three

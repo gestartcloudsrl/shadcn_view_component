@@ -688,7 +688,7 @@ RSpec.describe "reverse parity" do
     # The `--signed` pair is a face in a day's head (`placement: :head`),
     # tinted in its event's colour through the tag's own properties.
     "avatar" => %w[lg:size-4 w-auto!
-                   [--signed:color-mix(in_oklab,var(--event-color)_16%,transparent)]
+                   [--signed:color-mix(in_oklab,var(--event-color)_var(--event-calendar-head-tint,16%),transparent)]
                    [--signed-foreground:var(--event-ink)]
                    data-[size=sm]:size-auto data-[size=sm]:h-5 data-[size=sm]:min-w-5
                    data-[size=sm]:h-4 data-[size=sm]:min-w-4],
