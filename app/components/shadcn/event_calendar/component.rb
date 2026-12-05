@@ -250,7 +250,9 @@ module Shadcn
       #   room left. The clock does not hide by fit here, it would always lose
       #   to the client: it steps out on a chip under 10rem (`@container` on
       #   the chip, so it reads the chip and not the window), where with it
-      #   the client was down to one letter.
+      #   the client was down to one letter. The colour moves from a 3px
+      #   rail on top to one on the start edge, so the line gives back the
+      #   height the top rail took.
       # - `compact`: the whole chip, two to a row in the grid. A job across
       #   days takes the row, so its band does not break between columns.
       # - `extended`: the whole chip, one to a row, as without the option.
@@ -270,6 +272,9 @@ module Shadcn
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:flex-row " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:items-center " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:py-1 " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:border-t-0 " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:border-s-3 " \
+        "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:border-s-[var(--event-color)] " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-chip-head]]:contents " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-chip-foot]]:contents " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-clock]]:contents " \
