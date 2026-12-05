@@ -40,6 +40,12 @@ RSpec.describe "the gallery boots" do
                   "theme_selector" => "shadcn--theme"
                 )
 
+  # Controllers with no gallery page of their own, and the page that draws
+  # them: the event calendar's chips and day heads. `density_switch` has both
+  # a crew on its chips and an absence of several days in its heads.
+  pages = { "event_calendar_people" => %w[event_calendar density_switch],
+            "event_calendar_strip" => %w[event_calendar density_switch] }
+
   it "derives a family list that has not gone empty" do
     expect(controllers.size).to be >= 18
   end
@@ -54,7 +60,7 @@ RSpec.describe "the gallery boots" do
       # previews was reported, for months of CI runs, as `dropdown_menu`.
       page.driver.browser.logs.get(:browser)
 
-      visit_preview(family)
+      visit_preview(*pages.fetch(family, [ family ]))
       wait_for_stimulus
 
       errors = page.driver.browser.logs.get(:browser).reject { |log| log.level == "WARNING" }

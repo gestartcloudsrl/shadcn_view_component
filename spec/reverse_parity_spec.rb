@@ -335,6 +335,9 @@ RSpec.describe "reverse parity" do
     # `w-auto` is load-bearing — the chip carries `w-full`, and a box with an
     # explicit width does not grow when given a negative margin. `not-rows:`
     # because in a row a day has no neighbour to meet.
+    # In rows, the day's head is a column at the start of the row: the number
+    # first, the weekday beside it, the faces under them and aligned to the
+    # start, the head stretched down the row.
     "event-calendar" => %w[
       [&_[data-slot=event-calendar-day]]:w-full
       [&_[data-slot=event-calendar-day]]:rounded-md
@@ -342,6 +345,14 @@ RSpec.describe "reverse parity" do
       not-rows:[&_[data-slot=event-calendar-day-item][data-continues-before]]:w-auto
       not-rows:[&_[data-slot=event-calendar-day-item][data-continues-after]]:-me-[calc(var(--spacing)*1.5_+_0.5px)]
       not-rows:[&_[data-slot=event-calendar-day-item][data-continues-after]]:w-auto
+      rows:[&_[data-slot=event-calendar-day-faces]]:justify-start
+      rows:[&_[data-slot=event-calendar-day-faces]]:ms-0
+      rows:[&_[data-slot=event-calendar-day-head]]:items-start
+      rows:[&_[data-slot=event-calendar-day-head]]:justify-start
+      rows:[&_[data-slot=event-calendar-day-head]]:self-stretch
+      rows:[&_[data-slot=event-calendar-day-label]]:flex-row
+      rows:[&_[data-slot=event-calendar-day-label]]:gap-1
+      rows:[&_[data-slot=event-calendar-day-number]]:order-first
       group/event-calendar
       [--event-calendar-hour:0px]
       max-lg:[--event-calendar-hour:22vw]
@@ -442,6 +453,9 @@ RSpec.describe "reverse parity" do
     ],
     # `density:`'s switch: on the toolbar from `lg`, where the grid it acts on is.
     "event-calendar-density" => %w[lg:flex],
+    # A chip's "+n" Tooltip: the whole crew, as the day's "+n" names the
+    # absent, a full name to a line up to 16rem.
+    "event-calendar-day-people-roll" => %w[max-w-64],
     # `placement: :head`: the faces at the end of the day's head.
     "event-calendar-day-faces" => %w[justify-end ms-auto],
     # A host's `default_icon:`, here the preview's.
