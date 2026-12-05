@@ -250,6 +250,12 @@ module Shadcn
       #   days takes the row, so its band does not break between columns.
       # - `extended`: the whole chip, one to a row, as without the option.
       #
+      # `compact` needs the room: from 1200px (`min-[75rem]`) it is two to a
+      # row, and narrower, down to where the rows take over, a compact month
+      # draws as `extended` — two chips in a column of a 1024px grid are cut
+      # to nothing. The choice is kept; the controller greys the segment and
+      # presses `extended` while the window is narrow.
+      #
       # Every event stays on the day in all three: the density changes how a
       # chip is drawn, never how many there are. In rows it is always the
       # whole chip: the switch is not drawn and the tokens act outside rows.
@@ -266,12 +272,12 @@ module Shadcn
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-text]]:min-w-0 " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-text]]:flex-1 " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-time]]:order-2 " \
-        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-time]]:shrink-0 " \
-        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-items]]:grid " \
-        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-items]]:grid-cols-2 " \
-        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-continues-before]]:col-span-2 " \
-        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-continues-after]]:col-span-2 " \
-        "not-rows:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-slot=event-calendar-day-held]]:col-span-2"
+        "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-time]]:shrink-0 " \
+        "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-items]]:grid " \
+        "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-items]]:grid-cols-2 " \
+        "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-continues-before]]:col-span-2 " \
+        "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-continues-after]]:col-span-2 " \
+        "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-slot=event-calendar-day-held]]:col-span-2"
       DENSITY_LABEL_CLASS = "text-sm text-muted-foreground"
       DENSITY_CLASS = "hidden items-center gap-2 lg:flex"
 

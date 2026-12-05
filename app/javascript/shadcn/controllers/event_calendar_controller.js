@@ -10,6 +10,9 @@ const WHEEL_LINE = 16
 const WEEKEND_KEY = "shadcn-event-calendar-weekend"
 const DENSITY_KEY = "shadcn-event-calendar-density"
 const DENSITIES = ["mini", "compact", "extended"]
+// Where `compact` has room for two chips to a column: the same 75rem the
+// component's tokens wait for. Narrower it draws as `extended`.
+const COMPACT_QUERY = "(width >= 75rem)"
 
 // What the browser kept under a key, or null where storage is refused (a
 // private window, a quota): a choice then holds for the page and is not
@@ -149,6 +152,11 @@ export default class extends Controller {
   }
 
   connect() {
+    // Before the restores: `applyDensity` reads it.
+    this.compactRoom = window.matchMedia?.(COMPACT_QUERY)
+    this.onCompactRoom = () => this.applyDensity(this.element.dataset.density)
+    this.compactRoom?.addEventListener("change", this.onCompactRoom)
+
     this.restorePreferences()
     this.restoreWeekend()
     this.restoreDensity()
@@ -184,6 +192,7 @@ export default class extends Controller {
   }
 
   disconnect() {
+    this.compactRoom?.removeEventListener("change", this.onCompactRoom)
     this.element.removeEventListener("wheel", this.onWheel, { passive: false })
   }
 
@@ -619,13 +628,24 @@ export default class extends Controller {
   restoreDensity() {
     if (!this.element.dataset.density) return
 
+    // The server's density when nothing was kept: the switch still has to
+    // learn whether `compact` has room.
     const saved = recall(DENSITY_KEY)
-    if (DENSITIES.includes(saved)) this.applyDensity(saved)
+    this.applyDensity(DENSITIES.includes(saved) ? saved : this.element.dataset.density)
   }
 
+  // The calendar keeps the choice; the switch shows what is drawn. Without
+  // the room for `compact` its segment is disabled and `extended`, which is
+  // what the tokens draw then, is the one pressed — the choice comes back
+  // with the room, and is only replaced by a press.
   applyDensity(state) {
     this.element.dataset.density = state
     if (!this.hasDensityTarget) return
+
+    const narrow = this.compactRoom ? !this.compactRoom.matches : false
+    const compact = this.densityTarget.querySelector('[data-value="compact"]')
+    if (compact) compact.disabled = narrow
+    if (narrow && state === "compact") state = "extended"
 
     // The group is told and then asked to draw: putting back the value it
     // had a moment ago is no change to Stimulus, so nothing would redraw the

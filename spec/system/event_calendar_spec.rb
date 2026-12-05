@@ -3207,6 +3207,27 @@ RSpec.describe "Event calendar", :js do
       expect(page).to have_css("#{calendar}[data-density=extended]")
       expect(page).to have_css("button[aria-pressed=true]", text: "Extended")
     end
+
+    # Below 1200px a compact month draws as extended and the switch says so;
+    # the choice comes back with the room.
+    it "draws compact as extended below 1200px, and keeps the choice", :aggregate_failures do
+      pairs = -> { page.evaluate_script(<<~JS) }
+        getComputedStyle(document.querySelector('[data-day="2026-08-20"] [data-slot=event-calendar-day-items]')).display
+      JS
+      expect(pairs.call).to eq("grid")
+
+      page.driver.browser.manage.window.resize_to(1100, 1000)
+
+      expect(page).to have_css("button[aria-pressed=true]", text: "Extended")
+      expect(page).to have_button("Compact", disabled: true)
+      expect(page).to have_css("#{calendar}[data-density=compact]")
+      expect(pairs.call).not_to eq("grid")
+
+      page.driver.browser.manage.window.resize_to(1400, 1000)
+
+      expect(page).to have_css("button[aria-pressed=true]", text: "Compact")
+      expect(pairs.call).to eq("grid")
+    end
   end
 
   describe "an event's popover" do
