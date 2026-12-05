@@ -183,9 +183,16 @@ module Shadcn
       # than running past it.
       CHIP_PEOPLE_CLASS = "ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden"
       CHIP_PEOPLE_FACE_CLASS = "flex shrink-0"
+      # The whole row of faces is the "+n" Tooltip's trigger, not the count
+      # alone: a 9px "+2" was too small a target, and the Tooltip flickered
+      # open and shut as the pointer crossed its edge.
+      CHIP_PEOPLE_TRIGGER_CLASS = "flex min-w-0 items-center gap-0.5"
       CHIP_PEOPLE_CAP = 3
       CHIP_PEOPLE_MORE_CLASS = "ps-px text-[0.5625rem] font-bold text-foreground"
-      CHIP_PEOPLE_ROLL_CLASS = "flex w-max max-w-64 flex-col gap-1 py-0.5 text-left text-sm leading-snug"
+      # The "+n" roll reads like the day's absentees (`HEAD_ROLL_*`): the
+      # status once as a heading, then a dot and a full name per person, red
+      # for who is still pending, green for the rest.
+      CHIP_ROLL_DONE_DOT_CLASS = "size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]"
 
       CHIP_TEXT_CLASS = "min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold"
       # Text tokens, never the ramp's colour: the tint says how much, the
@@ -359,46 +366,64 @@ module Shadcn
         people = item.assignees
         return tag.span("data-slot": "event-calendar-day-people", class: CHIP_PEOPLE_CLASS) if people.empty?
 
+        target = "data-shadcn--event-calendar-people-target"
         faces = people.each_with_index.map do |assignee, index|
           tag.span(chip_face(assignee), class: CHIP_PEOPLE_FACE_CLASS, hidden: index >= CHIP_PEOPLE_CAP,
-                                        "data-shadcn--event-calendar-people-target": "face")
+                                        target => "face", "data-label": assignee_label(assignee))
         end
-        tag.span(safe_join(faces + [ chip_people_more(people) ]),
+        tag.span(chip_people_tooltip(people, faces),
                  "data-slot": "event-calendar-day-people", class: CHIP_PEOPLE_CLASS,
                  "data-controller": "shadcn--event-calendar-people")
       end
 
-      # The count names the others to a screen reader; the Tooltip is for the
-      # pointer, and its list is `aria-hidden` so they are not read twice.
-      # Drawn for every crew, hidden while everyone shows, and with everyone
-      # in its list, the shown ones `hidden`: which of them it stands for is
-      # the controller's to say.
-      def chip_people_more(people)
-        names = people.map { |assignee| assignee_label(assignee) }
-        rest = names.drop(CHIP_PEOPLE_CAP)
+      # The count names the hidden ones to a screen reader; the Tooltip is for
+      # the pointer and names the whole crew, the shown faces too, so who has
+      # signed and who has not is read in one place, as the day's "+n" does
+      # for the absent. Its roll is `aria-hidden`, so no name is read twice.
+      #
+      # The count is drawn for every crew, hidden while everyone shows, and the
+      # Tooltip opens only while it shows: with no "+n" there is no one the row
+      # does not already name. That is the controller's to switch, since it is
+      # the one that moves the split; a page without it keeps the Tooltip on.
+      def chip_people_tooltip(people, faces)
+        rest = people.drop(CHIP_PEOPLE_CAP).map { |assignee| assignee_label(assignee) }
         target = "data-shadcn--event-calendar-people-target"
-        trigger = render(Tooltip::Component.new(as: :span)) do |tooltip|
-          tooltip.with_trigger(as: :span, type: nil, class: "flex") do
-            tag.span("+#{rest.size}", role: "img", "aria-label": rest.join(", "), target => "count",
-                                      "data-slot": "event-calendar-day-people-more", class: CHIP_PEOPLE_MORE_CLASS)
+        count = tag.span("+#{rest.size}", role: "img", "aria-label": rest.join(", "), target => "count",
+                                          "data-slot": "event-calendar-day-people-more", class: CHIP_PEOPLE_MORE_CLASS)
+        more = tag.span(count, class: CHIP_PEOPLE_FACE_CLASS, hidden: rest.empty?, target => "more")
+        render(Tooltip::Component.new(as: :span)) do |tooltip|
+          tooltip.with_trigger(as: :span, type: nil, class: CHIP_PEOPLE_TRIGGER_CLASS, target => "trigger") do
+            safe_join(faces + [ more ])
           end
-          tooltip.with_tooltip_content(as: :span, class: "block") do
-            rows = names.each_with_index.map do |name, index|
-              tag.span(name, hidden: index < CHIP_PEOPLE_CAP, target => "rollItem")
-            end
-            tag.span(safe_join(rows), "aria-hidden": "true", class: CHIP_PEOPLE_ROLL_CLASS)
-          end
+          tooltip.with_tooltip_content(as: :span, class: "block") { chip_people_roll(people) }
         end
-        tag.span(trigger, class: CHIP_PEOPLE_FACE_CLASS, hidden: rest.empty?, target => "more")
+      end
+
+
+      # Pending first, then done, then those with no status, under no heading.
+      def chip_people_roll(people)
+        groups = people.group_by(&:status)
+        order = [ :pending, :done, nil ].select { |status| groups.key?(status) }
+        blocks = order.map do |status|
+          dot = status == :pending ? HEAD_ROLL_DOT_CLASS : CHIP_ROLL_DONE_DOT_CLASS
+          rows = groups[status].map do |assignee|
+            tag.span(safe_join([ tag.span("", class: dot), tag.span(assignee.name) ]), class: HEAD_ROLL_ROW_CLASS)
+          end
+          heading = (tag.span(shadcn_t("event_calendar.assignee_status.#{status}"), class: HEAD_ROLL_REASON_CLASS) if status)
+          tag.span(safe_join([ heading, *rows ].compact), class: HEAD_ROLL_GROUP_CLASS)
+        end
+        tag.span(safe_join(blocks), "aria-hidden": "true", "data-slot": "event-calendar-day-people-roll",
+                                    class: HEAD_ROLL_CLASS)
       end
 
       # The same face a host draws in its own lists: `Assignee`, green unless
-      # the person is still pending, the name in a Tooltip and in the label.
+      # the person is still pending, the name in the label. No Tooltip of its
+      # own: on a chip the faces are a crew, and the "+n" names it whole.
       def chip_face(assignee)
         render(Assignee::Component.new(
           name: assignee.name, initials: assignee.initials, image: assignee.image,
           variant: (assignee.status == :pending ? :alert : :default),
-          label: assignee_label(assignee), class: FACE_TAG_CLASS,
+          label: assignee_label(assignee), tooltip: false, class: FACE_TAG_CLASS,
           fallback_class: FACE_TAG_INITIALS_CLASS, "data-status": assignee.status
         ))
       end

@@ -1,12 +1,13 @@
 import { Controller } from "@hotwired/stimulus"
 
 // The faces at the far end of an event chip's foot: as many as the foot has
-// room for, then "+n" for the rest, with the rest named in its Tooltip.
+// room for, then "+n" for the rest, with the whole crew in its Tooltip.
 //
 // The server draws three and "+n" (`CHIP_PEOPLE_CAP`), which is what a page
 // without this controller keeps. Connected, it measures the foot and moves
 // the split whenever the foot changes width: a wide extended chip shows
-// everyone, a compact one at 105px two and "+2".
+// everyone, a compact one at 105px two and "+2". The "+n" Tooltip names the
+// whole crew whatever the split, so only the count and its label move.
 //
 // The people come before the clock: the clock sits in a room that hides it
 // when it does not fit (`CLOCK_CLASS`), so the room the faces may take is the
@@ -63,7 +64,7 @@ function unwatch(foot) {
 const MORE_WIDTH = 14
 
 export default class extends Controller {
-  static targets = [ "face", "more", "count", "rollItem" ]
+  static targets = [ "face", "more", "count", "trigger" ]
 
   connect() {
     this.width = -1
@@ -71,6 +72,7 @@ export default class extends Controller {
     this.foot = this.element.parentElement
     if (!this.foot || this.faceTargets.length === 0) return
 
+    this.toggleTooltip(this.shown < this.faceTargets.length)
     watch(this.foot, this)
   }
 
@@ -101,7 +103,8 @@ export default class extends Controller {
     const more = this.hasMoreTarget && !this.moreTarget.hidden
       ? this.moreTarget.getBoundingClientRect().width
       : MORE_WIDTH
-    const gap = parseFloat(getComputedStyle(this.element).columnGap) || 0
+    const row = this.hasTriggerTarget ? this.triggerTarget : this.element
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0
 
     return { room, face, more: Math.max(more, MORE_WIDTH), gap }
   }
@@ -126,12 +129,28 @@ export default class extends Controller {
     this.shown = shown
     const rest = this.faceTargets.length - shown
     this.faceTargets.forEach((face, index) => { face.hidden = index >= shown })
-    this.rollItemTargets.forEach((item, index) => { item.hidden = index < shown })
     if (!this.hasMoreTarget) return
 
     this.moreTarget.hidden = rest === 0
+    this.toggleTooltip(rest > 0)
     this.countTarget.textContent = `+${rest}`
     this.countTarget.setAttribute("aria-label",
-                                  this.rollItemTargets.slice(shown).map(item => item.textContent).join(", "))
+                                  this.faceTargets.slice(shown).map(face => face.dataset.label).join(", "))
+  }
+
+  // The row opens the Tooltip only while someone is left out of it. Its
+  // actions are parked in `data-hover-action` while nobody is, and Stimulus
+  // follows `data-action` as it changes.
+  toggleTooltip(open) {
+    if (!this.hasTriggerTarget) return
+
+    const trigger = this.triggerTarget
+    if (open && trigger.dataset.hoverAction) {
+      trigger.dataset.action = trigger.dataset.hoverAction
+      delete trigger.dataset.hoverAction
+    } else if (!open && !trigger.dataset.hoverAction) {
+      trigger.dataset.hoverAction = trigger.dataset.action
+      trigger.dataset.action = ""
+    }
   }
 }
