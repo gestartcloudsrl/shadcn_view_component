@@ -463,10 +463,11 @@ RSpec.describe Shadcn::EventCalendar::Component do
 
   describe "placement: :head, past three" do
     let(:people) { [ "Anna Rossi", "Bruno Verdi", "Carla Bianchi", "Dario Neri", "Elio Gialli" ] }
+    let(:reasons) { [ "Ferie", "Malattia", "Ferie", nil, "Malattia" ] }
     let(:options) do
       { reading: :workload,
-        events: people.map do |name|
-          { title: "Ferie - #{name}", assignees: [ name ], subtitle: "Ferie", placement: :head,
+        events: people.each_with_index.map do |name, i|
+          { title: "Ferie - #{name}", assignees: [ name ], subtitle: reasons[i], placement: :head,
             starts_at: Date.new(2026, 8, 20), ends_at: Date.new(2026, 8, 20) }
         end }
     end
@@ -483,12 +484,13 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(more["aria-label"]).to eq("Dario Neri, Elio Gialli")
     end
 
-    it "names everyone, with the reason, in the count's tooltip", :aggregate_failures do
+    it "names everyone in the count's tooltip, grouped under each reason", :aggregate_failures do
       roll = faces.at_css("[data-slot=event-calendar-day-faces-roll]")
-      rows = roll.element_children
+      groups = roll.element_children.map { |group| group.element_children.map(&:text) }
 
-      expect(rows.map { |row| row.element_children[1].text }).to eq(people)
-      expect(rows.first.text).to include("Ferie")
+      expect(groups).to eq([ [ "Ferie", "Anna Rossi", "Carla Bianchi" ],
+                             [ "Malattia", "Bruno Verdi", "Elio Gialli" ],
+                             [ "Dario Neri" ] ])
       expect(roll["aria-hidden"]).to eq("true")
     end
 

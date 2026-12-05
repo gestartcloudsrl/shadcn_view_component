@@ -62,12 +62,15 @@ module Shadcn
       # the faces wrapped onto a third line in a row and ran out of the cell
       # in the grid. The count is a face's size, neutral, and its Tooltip
       # names everyone marking the day, the shown three too, so the list is
-      # read in one place: a red dot, the name, and the reason (the event's
-      # `subtitle`, "Ferie") when the host gives one.
+      # read in one place, grouped by reason (the event's `subtitle`,
+      # "Ferie"): the reason once as a heading, then a red dot and a name per
+      # person, groups in the order they first appear. Those without a reason
+      # close the list, under no heading.
       HEAD_FACES_CAP = 3
       HEAD_MORE_CLASS = "inline-flex h-4 min-w-4 items-center justify-center rounded-xs bg-muted px-1 " \
                         "text-[0.625rem] leading-none font-medium text-muted-foreground tabular-nums"
-      HEAD_ROLL_CLASS = "flex w-max max-w-64 flex-col gap-1 py-0.5 text-left"
+      HEAD_ROLL_CLASS = "flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left"
+      HEAD_ROLL_GROUP_CLASS = "flex flex-col gap-1"
       HEAD_ROLL_ROW_CLASS = "flex items-center gap-1.5 text-sm leading-snug"
       HEAD_ROLL_DOT_CLASS = "size-1.5 shrink-0 rounded-full bg-destructive"
       HEAD_ROLL_REASON_CLASS = "text-xs text-background/70"
@@ -107,14 +110,18 @@ module Shadcn
       end
 
       def head_roll(heads)
-        rows = heads.map do |event|
-          tag.span(safe_join([ tag.span("", class: HEAD_ROLL_DOT_CLASS),
-                               tag.span(head_name(event)),
-                               (tag.span(event.subtitle, class: HEAD_ROLL_REASON_CLASS) if event.subtitle) ].compact),
-                   class: HEAD_ROLL_ROW_CLASS)
+        groups = heads.group_by(&:subtitle)
+        groups = groups.except(nil).merge(groups.slice(nil))
+        blocks = groups.map do |reason, events|
+          rows = events.map do |event|
+            tag.span(safe_join([ tag.span("", class: HEAD_ROLL_DOT_CLASS), tag.span(head_name(event)) ]),
+                     class: HEAD_ROLL_ROW_CLASS)
+          end
+          heading = (tag.span(reason, "data-slot": "event-calendar-day-faces-reason", class: HEAD_ROLL_REASON_CLASS) if reason)
+          tag.span(safe_join([ heading, *rows ].compact), class: HEAD_ROLL_GROUP_CLASS)
         end
-        tag.span(safe_join(rows), "aria-hidden": "true", "data-slot": "event-calendar-day-faces-roll",
-                                  class: HEAD_ROLL_CLASS)
+        tag.span(safe_join(blocks), "aria-hidden": "true", "data-slot": "event-calendar-day-faces-roll",
+                                    class: HEAD_ROLL_CLASS)
       end
 
       def head_name(event) = event.assignees.first&.name.presence || event.title
