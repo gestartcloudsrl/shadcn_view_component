@@ -132,9 +132,9 @@ module Shadcn
       # expensive — the same bargain `show_all:` stopped making, and the last
       # one left in this reading.
 
-      # A badge on the chip's tint, pushed to the head's far end (`ms-auto`):
-      # the kind and the marks read first, the clock closes the line.
-      TIME_CLASS = "ms-auto min-w-0 truncate rounded-full bg-background px-1 py-px " \
+      # Plain text pushed to the head's far end (`ms-auto`), no badge of its
+      # own: the kind and the marks read first, the clock closes the line.
+      TIME_CLASS = "ms-auto min-w-0 truncate px-1 py-px " \
                    "text-[0.625rem] leading-tight font-bold tabular-nums"
       # `bg-muted`, not a translucent `bg-background`. The translucent version
       # worked only while the cell underneath was tinted — the moment the ramp
