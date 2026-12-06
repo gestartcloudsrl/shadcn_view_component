@@ -1897,13 +1897,7 @@ module Shadcn
         on_day = schedule.on(selected)
 
         title = tag.div(
-          safe_join([
-            tag.span(I18n.l(selected, format: agenda_format),
-                     "data-shadcn--event-calendar-target": ("agendaDate" unless day_url)),
-            tag.span(agenda_count(on_day.size),
-                     "data-slot": "event-calendar-agenda-count", class: AGENDA_COUNT_CLASS,
-                     "data-shadcn--event-calendar-target": ("agendaCount" unless day_url))
-          ]),
+          agenda_heading(on_day),
           "data-slot": "event-calendar-agenda-title",
           class: ShadcnViewComponent.cn(AGENDA_TITLE_CLASS, (AGENDA_DRAWER_TITLE_CLASS if agenda_drawer?)),
           id: (drawer_id("agenda-title") if agenda_drawer?)
@@ -1931,6 +1925,18 @@ module Shadcn
             "aria-label": shadcn_t("event_calendar.agenda_label")
           )
         )
+      end
+
+      # What the day's list says above itself: the date and how many. A reading
+      # the server draws may hand this to the host (`Daily`'s `agenda_header:`).
+      def agenda_heading(on_day)
+        safe_join([
+          tag.span(I18n.l(selected, format: agenda_format),
+                   "data-shadcn--event-calendar-target": ("agendaDate" unless day_url)),
+          tag.span(agenda_count(on_day.size),
+                   "data-slot": "event-calendar-agenda-count", class: AGENDA_COUNT_CLASS,
+                   "data-shadcn--event-calendar-target": ("agendaCount" unless day_url))
+        ])
       end
 
       # In a drawer the day's title shares its line with a close button, the X

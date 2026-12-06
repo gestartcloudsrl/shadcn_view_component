@@ -1823,6 +1823,46 @@ RSpec.describe Shadcn::EventCalendar::Component do
     it "steps a day at a time, not a month" do
       expect(day(:both).first("[aria-label='Go to the Previous Day']")).to be_present
     end
+
+    # `agenda_body:` lets the host draw under each row. The row then opens with
+    # the grid's chip and is no longer a link, so the body may hold links.
+    describe "with the host's body under each row" do
+      def listed(**options)
+        render_inline(described_class.new(
+          month: Date.new(2026, 8, 1), selected: Date.new(2026, 8, 4), reading: :daily, showing: :agenda,
+          events: [ { id: 7, title: "Fit-out", starts_at: Time.zone.local(2026, 8, 4, 9), url: "/jobs/7" } ],
+          **options
+        ))
+        page
+      end
+
+      let(:body) { ->(event) { "<a href='/files/#{event.id}'>Plan</a>".html_safe } }
+
+      it "draws the chip and the host's body in a plain item", :aggregate_failures do
+        item = listed(agenda_body: body).find("[data-slot=event-calendar-agenda-item]")
+
+        expect(item).to have_css("[data-slot=event-calendar-day-item]", text: "Fit-out")
+        expect(item).to have_css("[data-slot=event-calendar-agenda-body] a[href='/files/7']", text: "Plan")
+        expect(item).to have_no_css("[data-slot=event-calendar-agenda-row]")
+      end
+
+      it "keeps the row a link without it" do
+        expect(listed.find("[data-slot=event-calendar-agenda-row]")["href"]).to eq("/jobs/7")
+      end
+
+      it "escapes a body that does not say it is safe" do
+        expect(listed(agenda_body: ->(_) { "<b>x</b>" }).find("[data-slot=event-calendar-agenda-body]").text)
+          .to eq("<b>x</b>")
+      end
+
+      it "puts the host's header in place of the date and the count", :aggregate_failures do
+        title = listed(agenda_header: ->(date) { "Summary of #{date.day}" }).find("[data-slot=event-calendar-agenda-title]")
+
+        expect(title.text).to eq("Summary of 4")
+        expect(listed(agenda_header: ->(_) { }).find("[data-slot=event-calendar-agenda-title]").text)
+          .to include("Tuesday, August 4")
+      end
+    end
   end
 
   # `**attributes` is `{...props}`: `id:`, `title:`, `href:` and the rest reach

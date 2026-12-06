@@ -35,6 +35,13 @@ module Shadcn
           base { "#{Hours::Component::BASE} #{TOKENS}" }
         end
 
+        # A row with the host's body (`agenda_body:`): the chip on top, the body
+        # under it, a rule between rows. The chip is the month's own class, at
+        # the list's width.
+        AGENDA_CARD_CLASS = "flex flex-col gap-2 border-b border-border py-3 first:pt-1 last:border-b-0"
+        AGENDA_CHIP_CLASS = "shadcn-event-calendar-chip rounded-md"
+        AGENDA_BODY_CLASS = "min-w-0 px-1"
+
         # The scrolling grid's focus ring — see `#grid`.
         GRID_FOCUS_CLASS = "outline-none focus-visible:border-ring focus-visible:ring-[3px] " \
                            "focus-visible:ring-ring/50"
@@ -63,9 +70,26 @@ module Shadcn
         # @param showing_url [#call, nil] given the wanted halves, the URL of
         #   that state. It lived on `Hours::Component` and only this class ever
         #   read it, so an hours host could pass one and get nothing.
-        def initialize(showing: :both, showing_url: nil, **attributes)
+        # @param agenda_body [#call, nil] given an `Event`, what the host draws
+        #   under it in the day's list — a component, or a string, escaped
+        #   unless it is `html_safe` — or `nil` for nothing. With it, a row is no
+        #   longer a link: it is an `<li>` that opens with the grid's own chip
+        #   (the popover's trigger under `event_popover:`, as in the month) and
+        #   holds the host's body below, which may then carry links of its own.
+        #   The day is drawn by the server, so no row is ever cloned and the
+        #   body is always the host's. A row without it stays as it was; so does
+        #   `movable:`, which a row with a body does not pick up. Anything that
+        #   does not respond to `call` is the same as `nil`.
+        # @param agenda_header [#call, nil] given the selected `Date`, what goes
+        #   above the list in place of its date and count — for a host whose
+        #   page already names the day. `nil` from the callable keeps the
+        #   default. Anything that does not respond to `call` is the same as
+        #   `nil`.
+        def initialize(showing: :both, showing_url: nil, agenda_body: nil, agenda_header: nil, **attributes)
           @showing = SHOWING.include?(showing&.to_sym) ? showing.to_sym : :both
           @showing_url = showing_url
+          @agenda_body = agenda_body if agenda_body.respond_to?(:call)
+          @agenda_header = agenda_header if agenda_header.respond_to?(:call)
           super(**attributes)
         end
 
@@ -104,6 +128,39 @@ module Shadcn
         def cell_body(day, on_day:, assignees:, hidden:, heads: []) = [ head_faces(heads), day_axis(day) ].compact
 
         private
+
+        attr_reader :agenda_body, :agenda_header
+
+        # A row with the host's body: the chip, then what the host drew. The
+        # chip is the one the month and the axis draw, so the day is read in
+        # the same vocabulary; it keeps `data-slot="event-calendar-day-item"`
+        # so the popover's fade and the done chip's step back apply here too.
+        def agenda_item(event, prototype: false)
+          return super if agenda_body.nil? || prototype
+
+          tag.li(safe_join([ agenda_chip(event), agenda_body_part(event) ].compact),
+                 "data-slot": "event-calendar-agenda-item", "data-color": event.color,
+                 style: color_style(event).presence, class: AGENDA_CARD_CLASS)
+        end
+
+        def agenda_chip(event)
+          chip_shell(event, selected, chip_body(event, selected),
+                     "data-slot": "event-calendar-day-item", class: AGENDA_CHIP_CLASS,
+                     title: event.title, "data-color": event.color,
+                     style: color_style(event).presence, **crossing_attributes(event, selected))
+        end
+
+        def agenda_body_part(event)
+          content = host_content(agenda_body.call(event))
+          return if content.blank?
+
+          tag.div(content, "data-slot": "event-calendar-agenda-body", class: AGENDA_BODY_CLASS)
+        end
+
+        def agenda_heading(on_day)
+          content = host_content(agenda_header&.call(selected))
+          content.presence || super
+        end
 
         def axis? = showing != :agenda
 
