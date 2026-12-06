@@ -639,7 +639,7 @@ module Shadcn
       attr_reader :movable, :month, :selected, :max_events, :schedule, :reading, :month_url,
                   :day_url, :day_attributes, :selectable, :weekend, :default_icon, :title_class,
                   :event_popover, :density, :agenda_as, :agenda_attributes, :drawer_attributes, :drawer_direction,
-                  :agenda_detail, :agenda_footer, :day_action, :legend, :view_url, :shapes, :counts, :views
+                  :agenda_detail, :agenda_footer, :day_action, :legend, :legend_attributes, :view_url, :shapes, :counts, :views
 
       # The readings that are not this class. `.new` hands over to them, so a
       # host writes `Component.new(reading: :hours)` and never names a subclass
@@ -777,6 +777,10 @@ module Shadcn
       #   custom property — and an unknown one is `default_color:`. Present, a
       #   button in the nav opens a dialog listing them; an entry with no label
       #   is left out, and none at all draws nothing.
+      # @param legend_attributes [Hash] merged onto the legend's dialog
+      #   content. Its `class` joins `LEGEND_CONTENT_CLASS` and wins a
+      #   conflict: a host whose `with_legend_content` says more than a list
+      #   of colours widens the dialog (`sm:max-w-md`) or caps its height.
       # @param month_url [#call, nil] given a `Date`, the URL of that month.
       #   Present, the nav is links and the server draws the month; absent, the
       #   controller redraws it in the browser.
@@ -824,7 +828,7 @@ module Shadcn
                      event_popover: false, density: nil,
                      agenda: true, agenda_as: :div, agenda_attributes: {}, drawer_attributes: {},
                      drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, day_action: nil, legend: nil,
-                     view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
+                     legend_attributes: {}, view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
                      **attributes)
         @month = Calendar::Month.new(month || Date.current, week_starts_on:)
@@ -852,6 +856,7 @@ module Shadcn
         @agenda_footer = agenda_footer if agenda_footer.respond_to?(:call)
         @day_action = day_action if day_action.respond_to?(:call)
         @legend = legend_entries(legend, default_color)
+        @legend_attributes = legend_attributes.to_h
         # Checked against its list. Unchecked, `reading: :workLoad` off a params
         # hash fell through every branch and rendered a silent fourth thing: no
         # bars, no `data-labelled`, no rows.
@@ -1101,7 +1106,9 @@ module Shadcn
             safe_join([ render(Icon::Component.new("info")),
                         tag.span(shadcn_t("event_calendar.legend"), class: "max-sm:sr-only") ])
           end
-          dialog.with_dialog_content(class: LEGEND_CONTENT_CLASS) do |content|
+          dialog.with_dialog_content(**legend_attributes,
+                                     class: ShadcnViewComponent.cn(LEGEND_CONTENT_CLASS,
+                                                                   legend_attributes[:class])) do |content|
             content.with_header { |header| header.with_title { shadcn_t("event_calendar.legend") } }
             safe_join([ (legend_list if legend.any?), (legend_host_content if legend_content?) ].compact)
           end

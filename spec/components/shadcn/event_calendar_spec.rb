@@ -1353,6 +1353,17 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(doc.at_css("[data-slot=dialog-title]").text).to eq("Legend")
     end
 
+    # A host whose legend says more than a list of colours makes the dialog
+    # wider, and lets it scroll before it outgrows the screen.
+    it "merges legend_attributes onto the dialog, its class winning a conflict", :aggregate_failures do
+      content = calendar_with(legend, legend_attributes: { class: "sm:max-w-md overflow-y-auto", "data-host": "yes" })
+                .at_css("[data-slot=event-calendar-nav] [data-slot=dialog-content]")
+
+      expect(content["class"].split).to include("sm:max-w-md", "overflow-y-auto")
+      expect(content["class"].split).not_to include("sm:max-w-sm")
+      expect(content["data-host"]).to eq("yes")
+    end
+
     # The word goes on a phone and the name stays; the button becomes the 32px
     # square the panel's trigger is.
     it "keeps only the icon below sm, with the word still its name", :aggregate_failures do
