@@ -1825,7 +1825,8 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
 
     # `agenda_body:` lets the host draw under each row. The row then opens with
-    # the grid's chip and is no longer a link, so the body may hold links.
+    # the grid's chip, as a heading, and is no longer a link, so the body may
+    # hold links.
     describe "with the host's body under each row" do
       def listed(**options)
         render_inline(described_class.new(
@@ -1844,6 +1845,19 @@ RSpec.describe Shadcn::EventCalendar::Component do
         expect(item).to have_css("[data-slot=event-calendar-day-item]", text: "Fit-out")
         expect(item).to have_css("[data-slot=event-calendar-agenda-body] a[href='/files/7']", text: "Plan")
         expect(item).to have_no_css("[data-slot=event-calendar-agenda-row]")
+      end
+
+      it "makes the chip a heading that opens nothing, the body being the way in", :aggregate_failures do
+        item = listed(agenda_body: body, event_popover: true).find("[data-slot=event-calendar-agenda-item]")
+
+        expect(item).to have_css("div[data-slot=event-calendar-day-item]", text: "Fit-out")
+        expect(item).to have_no_css("a[data-slot=event-calendar-day-item], [data-slot=popover-trigger]")
+      end
+
+      it "keeps the chip that opens on a row the host left empty" do
+        item = listed(agenda_body: ->(_) { }, event_popover: true).find("[data-slot=event-calendar-agenda-item]")
+
+        expect(item).to have_css("a[data-slot=event-calendar-day-item][href='/jobs/7']")
       end
 
       it "keeps the row a link without it" do

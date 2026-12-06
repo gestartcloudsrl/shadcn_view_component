@@ -73,9 +73,11 @@ module Shadcn
         # @param agenda_body [#call, nil] given an `Event`, what the host draws
         #   under it in the day's list — a component, or a string, escaped
         #   unless it is `html_safe` — or `nil` for nothing. With it, a row is no
-        #   longer a link: it is an `<li>` that opens with the grid's own chip
-        #   (the popover's trigger under `event_popover:`, as in the month) and
-        #   holds the host's body below, which may then carry links of its own.
+        #   longer a link: it is an `<li>` that opens with the grid's own chip,
+        #   a heading that opens nothing (no popover under `event_popover:`:
+        #   it would repeat the body), and holds the host's body below, which
+        #   carries the way to the event. A row whose body comes back empty
+        #   keeps the chip that opens.
         #   The day is drawn by the server, so no row is ever cloned and the
         #   body is always the host's. A row without it stays as it was; so does
         #   `movable:`, which a row with a body does not pick up. Anything that
@@ -134,20 +136,30 @@ module Shadcn
         # A row with the host's body: the chip, then what the host drew. The
         # chip is the one the month and the axis draw, so the day is read in
         # the same vocabulary; it keeps `data-slot="event-calendar-day-item"`
-        # so the popover's fade and the done chip's step back apply here too.
+        # so the done chip's step back applies here too.
+        #
+        # Under a body the chip is a heading and opens nothing: the popover
+        # would repeat what the body already shows, and the way to the event
+        # is the host's, inside its body. A row the host left empty keeps the
+        # chip that opens, or it would have no way in at all.
         def agenda_item(event, prototype: false)
           return super if agenda_body.nil? || prototype
 
-          tag.li(safe_join([ agenda_chip(event), agenda_body_part(event) ].compact),
+          body = agenda_body_part(event)
+          tag.li(safe_join([ agenda_chip(event, heading: body.present?), body ].compact),
                  "data-slot": "event-calendar-agenda-item", "data-color": event.color,
                  style: color_style(event).presence, class: AGENDA_CARD_CLASS)
         end
 
-        def agenda_chip(event)
-          chip_shell(event, selected, chip_body(event, selected),
-                     "data-slot": "event-calendar-day-item", class: AGENDA_CHIP_CLASS,
-                     title: event.title, "data-color": event.color,
-                     style: color_style(event).presence, **crossing_attributes(event, selected))
+        def agenda_chip(event, heading:)
+          attributes = { "data-slot": "event-calendar-day-item", class: AGENDA_CHIP_CLASS,
+                         title: event.title, "data-color": event.color,
+                         style: color_style(event).presence, **crossing_attributes(event, selected) }
+          body = chip_body(event, selected)
+          return chip_shell(event, selected, body, **attributes) unless heading
+
+          attributes[:"data-done"] = "true" if event.done?
+          tag.div(body, **attributes)
         end
 
         def agenda_body_part(event)
