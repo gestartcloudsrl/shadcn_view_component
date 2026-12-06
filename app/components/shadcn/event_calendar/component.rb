@@ -1053,11 +1053,17 @@ module Shadcn
       # thing on the page that changes when the nav is pressed, and a screen
       # reader has to hear it without being moved.
       def title
-        tag.div(I18n.l(month.date, format: MONTH_FORMAT),
-                "data-slot": "event-calendar-title",
-                class: (title_class ? ShadcnViewComponent.cn(TITLE_LAYOUT_CLASS, title_class) : TITLE_CLASS),
-                role: "status", "aria-live": "polite",
-                "data-shadcn--event-calendar-target": "title")
+        title_tag(I18n.l(month.date, format: MONTH_FORMAT), "data-shadcn--event-calendar-target": "title")
+      end
+
+      # The one title of every reading: the month's, the week's span, the
+      # day's date. What changes is the text; the type is the host's
+      # `title_class:` wherever it is given, so the toolbar reads the same
+      # when the period switch moves from the month to the week.
+      def title_tag(text, **attributes)
+        tag.div(text, "data-slot": "event-calendar-title",
+                      class: (title_class ? ShadcnViewComponent.cn(TITLE_LAYOUT_CLASS, title_class) : TITLE_CLASS),
+                      role: "status", "aria-live": "polite", **attributes)
       end
 
       def nav

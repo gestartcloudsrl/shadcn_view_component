@@ -30,11 +30,7 @@ module Shadcn
                   schedule.weeks.first
       end
 
-      def title
-        tag.div(span_label,
-                "data-slot": "event-calendar-title", class: EventCalendar::Component::TITLE_CLASS,
-                role: "status", "aria-live": "polite")
-      end
+      def title = title_tag(span_label)
 
       # "3 – 9 August 2026", the month said twice when the week crosses one,
       # and the year too when it crosses that — the cases a fixture month

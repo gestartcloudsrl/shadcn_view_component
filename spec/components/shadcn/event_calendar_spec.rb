@@ -399,6 +399,23 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(classes).to include("text-2xl", "font-black", "min-w-0")
       expect(classes).not_to include("text-base", "sm:text-lg", "font-semibold")
     end
+
+    # The week and the day wrote their own title, a date range or a date in
+    # place of the month, and with it the gem's type: the host's lasted only
+    # as far as the month.
+    [ { reading: :weekly }, { reading: :weekly, arrangement: :rows },
+      { reading: :daily }, { reading: :daily, showing: :rows } ].each do |reading|
+      context "with #{reading.values.join(' ')}" do
+        let(:options) { { title_class: "text-2xl font-black", selected: Date.new(2026, 8, 5), **reading } }
+
+        it "keeps the host's type", :aggregate_failures do
+          classes = parts("event-calendar-title").first["class"].split
+
+          expect(classes).to include("text-2xl", "font-black", "min-w-0")
+          expect(classes).not_to include("text-base", "sm:text-lg", "font-semibold")
+        end
+      end
+    end
   end
 
   describe "density:" do

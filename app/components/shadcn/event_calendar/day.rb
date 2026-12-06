@@ -21,11 +21,7 @@ module Shadcn
       def cell_role = "listitem"
 
       # The title is a date rather than a month, because that is what changed.
-      def title
-        tag.div(I18n.l(selected, format: agenda_format),
-                "data-slot": "event-calendar-title", class: EventCalendar::Component::TITLE_CLASS,
-                role: "status", "aria-live": "polite")
-      end
+      def title = title_tag(I18n.l(selected, format: agenda_format))
 
       # `‹` and `›` step a day here, not a month.
       def step_button(direction)
