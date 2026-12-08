@@ -2055,7 +2055,8 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-assignees" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Marie Curie: 19">
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
@@ -2067,7 +2068,167 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">19
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Katherine Johnson: 18">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Marie Curie
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:00
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:33
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:55
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">08:08
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">08:45
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:00
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:48
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:07
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:25
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:28
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:43
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:55
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:11
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:26
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:27
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:28
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:52
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:49
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:59
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
@@ -2079,7 +2240,159 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">18
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Ada Lovelace: 17">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Katherine Johnson
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:00
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:33
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:55
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">08:08
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:00
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:48
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">10:13
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">10:41
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:07
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:25
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:28
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:55
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:11
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:49
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:27
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:28
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:49
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:59
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
@@ -2091,6 +2404,149 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">17
 </span>
 </span>
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Ada Lovelace
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:00
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:33
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:55
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">08:08
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:00
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:48
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:07
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:25
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:28
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:43
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:11
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:42
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:49
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:27
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:50
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:49
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:59
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
 </span>
 </a>
 <a href="/calendar/days/2026-08-04" data-slot="event-calendar-day" data-day="2026-08-04" role="listitem" aria-label="Tuesday, August 4, 2026, 12 events" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more) hover:bg-accent/50" tabindex="-1">
@@ -2105,7 +2561,8 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-assignees" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Marie Curie: 12">
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
@@ -2117,7 +2574,111 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">12
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Alan Turing: 11">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Marie Curie
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">08:46
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:05
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:11
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:00
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:32
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:46
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:40
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:14
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:20
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">15:21
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">15:27
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:07
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AT
@@ -2129,6 +2690,101 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">11
 </span>
 </span>
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Alan Turing
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">08:46
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:11
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:00
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:32
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:46
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:40
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:14
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:20
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">15:21
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">15:27
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:07
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
 </span>
 </a>
 <a href="/calendar/days/2026-08-05" data-slot="event-calendar-day" data-day="2026-08-05" role="listitem" aria-label="Wednesday, August 5, 2026, 20 events" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more) hover:bg-accent/50" data-selected="true" tabindex="0">
@@ -2143,7 +2799,8 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-assignees" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Katherine Johnson: 14">
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
@@ -2155,7 +2812,127 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">14
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Ada Lovelace: 11">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Katherine Johnson
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:08
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:52
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:58
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:03
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:50
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">10:43
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:17
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:19
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:22
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:15
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:36
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:18
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:20
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:22
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
@@ -2167,7 +2944,103 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">11
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Grace Hopper: 11">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Ada Lovelace
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:52
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:58
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:03
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">10:43
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:19
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:22
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:15
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:05
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:18
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:20
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:22
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">GH
@@ -2179,7 +3052,103 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">11
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Alan Turing: 10">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Grace Hopper
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">08:37
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:03
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:50
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:17
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:22
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:15
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:34
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">15:10
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:31
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:18
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:22
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AT
@@ -2191,6 +3160,93 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">10
 </span>
 </span>
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Alan Turing
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:58
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:03
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:50
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">10:43
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:17
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:19
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:22
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:15
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:18
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:58
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
 </span>
 </a>
 <a href="/calendar/days/2026-08-06" data-slot="event-calendar-day" data-day="2026-08-06" role="listitem" aria-label="Thursday, August 6, 2026, 13 events" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more) hover:bg-accent/50" tabindex="-1">
@@ -2205,7 +3261,8 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-assignees" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Linus Pauling: 9">
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">LP
@@ -2217,7 +3274,87 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">9
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Ada Lovelace: 8">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Linus Pauling
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">10:33
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:31
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:04
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:23
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:28
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:54
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:08
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:39
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:26
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
@@ -2229,7 +3366,79 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">8
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Alan Turing: 7">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Ada Lovelace
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">09:31
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:04
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:59
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:23
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:28
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:08
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:39
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:26
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AT
@@ -2241,7 +3450,71 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">7
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Grace Hopper: 6">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Alan Turing
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:04
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:23
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:28
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:00
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:54
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:39
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:26
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">GH
@@ -2253,7 +3526,63 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">6
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Marie Curie: 6">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Grace Hopper
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:04
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:23
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:28
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:00
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">17:08
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:26
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
@@ -2265,6 +3594,61 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">6
 </span>
 </span>
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Marie Curie
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">11:29
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:23
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:28
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:00
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:54
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:26
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
 </span>
 </a>
 <a href="/calendar/days/2026-08-07" data-slot="event-calendar-day" data-day="2026-08-07" role="listitem" aria-label="Friday, August 7, 2026" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more) hover:bg-accent/50" tabindex="-1">
@@ -2289,7 +3673,8 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-assignees" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Ada Lovelace: 9">
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
@@ -2301,7 +3686,87 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">9
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Grace Hopper: 9">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Ada Lovelace
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:52
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">10:27
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:17
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:27
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:43
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">15:15
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:46
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:53
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:37
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">GH
@@ -2313,7 +3778,87 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">9
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Katherine Johnson: 7">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Grace Hopper
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:52
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">10:27
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:17
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:27
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">15:15
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">15:39
+</span>
+<span class="min-w-0 truncate">Delta Clinic
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:46
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">16:53
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:37
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
@@ -2325,6 +3870,69 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">7
 </span>
 </span>
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Katherine Johnson
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">07:52
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">10:27
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:17
+</span>
+<span class="min-w-0 truncate">Orsini &amp; Co
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:27
+</span>
+<span class="min-w-0 truncate">Acme Foods
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">13:43
+</span>
+<span class="min-w-0 truncate">Kite Studio
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">15:15
+</span>
+<span class="min-w-0 truncate">Vega Logistics
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">18:37
+</span>
+<span class="min-w-0 truncate">Northwind
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
 </span>
 </a>
 <a href="/calendar/days/2026-08-09" data-slot="event-calendar-day" data-day="2026-08-09" role="listitem" aria-label="Sunday, August 9, 2026, 3 events" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more) hover:bg-accent/50" tabindex="-1">
@@ -2339,7 +3947,8 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-assignees" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Ada Lovelace: 3">
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
@@ -2351,7 +3960,39 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">3
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Alan Turing: 3">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Ada Lovelace
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:44
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:30
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:41
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AT
@@ -2363,7 +4004,39 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">3
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Grace Hopper: 3">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Alan Turing
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:44
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:30
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:41
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">GH
@@ -2375,7 +4048,39 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">3
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Marie Curie: 3">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Grace Hopper
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:44
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:30
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:41
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
@@ -2387,7 +4092,39 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">3
 </span>
 </span>
-<span data-slot="event-calendar-day-assignee" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground" title="Katherine Johnson: 2">
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Marie Curie
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:44
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:30
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:41
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
+<div data-slot="hover-card" style="display:contents" data-controller="shadcn--hover-card" data-shadcn--hover-card-side-value="bottom" data-shadcn--hover-card-align-value="center" data-shadcn--hover-card-side-offset-value="4" data-shadcn--hover-card-open-delay-value="200" data-shadcn--hover-card-close-delay-value="200">
+<span data-slot="event-calendar-day-assignee" data-state="closed" data-shadcn--hover-card-target="trigger" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close focus-&gt;shadcn--hover-card#open blur-&gt;shadcn--hover-card#close" tabindex="0" class="flex w-full items-center gap-1 overflow-hidden rounded-md border border-border/40 bg-muted px-1 py-0.5 text-foreground">
 <span class="flex shrink-0">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
@@ -2399,6 +4136,29 @@
 <span class="ml-auto shrink-0 text-xs font-medium tabular-nums">2
 </span>
 </span>
+<div data-slot="event-calendar-day-assignee-jobs" hidden="hidden" data-state="closed" data-shadcn--hover-card-target="content" data-action="pointerenter-&gt;shadcn--hover-card#open pointerleave-&gt;shadcn--hover-card#close" class="z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-60 border-primary bg-primary p-1.5 text-primary-foreground">
+<p class="px-2 pb-1 text-xs font-semibold">Katherine Johnson
+</p>
+<ul>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">12:44
+</span>
+<span class="min-w-0 truncate">Bellini SpA
+</span>
+</span>
+</li>
+<li>
+<span class="flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground no-underline hover:bg-primary-foreground/15 focus-visible:outline-none">
+<span class="shrink-0 tabular-nums opacity-80">14:30
+</span>
+<span class="min-w-0 truncate">Fabbri Srl
+</span>
+</span>
+</li>
+</ul>
+</div>
+</div>
 </span>
 </a>
 </div>

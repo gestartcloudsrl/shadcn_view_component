@@ -698,7 +698,10 @@ RSpec.describe "reverse parity" do
     # A pending assignee's corner badge: upstream's `bg-primary` means "has
     # finished" here, and a muted fill is what "not yet" looks like beside it.
     "avatar-badge" => %w[bg-muted-foreground],
-    "event-calendar-day-rest" => %w[border-border/40 text-[0.65rem]]
+    "event-calendar-day-rest" => %w[border-border/40 text-[0.65rem]],
+    # The blue card of a person's jobs, cut by person: narrow enough for a
+    # client's name, with a thin padding around its links.
+    "event-calendar-day-assignee-jobs" => %w[p-1.5 w-60]
   }.freeze
 
   it "renders no class that has disappeared from every vendored source", :aggregate_failures do

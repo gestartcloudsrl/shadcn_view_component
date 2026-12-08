@@ -29,8 +29,22 @@ module Shadcn
         #   (`Preferences::MAX_CHIPS`), so it is the host's to pass back in.
         #   No `max_chips_url:`: no control on the toolbar changes it, and the
         #   host's own `*_url:` lambdas carry it like the rest of its state.
+        # @param roster [Array<String, Hash, Event::Assignee>] everyone who
+        #   could be on a day's work, as an event's `assignees:` are given.
+        #   Cut by person, a working day lists after its busy operators the
+        #   ones on no job that day, in a dashed chip with no number; who marks
+        #   the day's head (an absence) is not among them. Empty, only who has
+        #   work is drawn, as before.
+        # @param job_url [#call, nil] cut by person, the address of each of
+        #   an operator's jobs in the blue card their chip opens on hover,
+        #   called with the event and the day. Nil, the event's own `url`.
+        # @param job_link [Hash] attributes on each of those links, such as
+        #   `data: { turbo_frame: "_top" }` to leave the host's frame.
         def initialize(show_all: false, show_all_url: nil, arrangement: :auto, max_chips: MAX_CHIPS,
-                       **attributes)
+                       roster: [], job_url: nil, job_link: {}, **attributes)
+          @job_url = job_url if job_url.respond_to?(:call)
+          @job_link = job_link.to_h
+          @roster = Array(roster).filter_map { |one| Event::Assignee.wrap(one) }
           @max_chips = [ max_chips.to_i, 1 ].max
           @show_all = show_all
           @show_all_url = show_all_url
@@ -310,6 +324,15 @@ module Shadcn
         # Text tokens, never the ramp's colour: the tint says how much, the
         # numerals stay ink.
         TALLY_CLASS = "ml-auto shrink-0 text-xs font-medium tabular-nums"
+        # A free operator's chip: the busy chip's shape, dashed, on the page
+        # rather than on `bg-muted`, and its face in the neutral pair rather
+        # than a status's green or red.
+        FREE_CLASS = "border-dashed border-muted-foreground/50 bg-transparent text-muted-foreground"
+        FREE_FACE_CLASS = "bg-muted! text-muted-foreground!"
+        # The blue of the tooltips, on a card narrow enough for a name.
+        JOBS_CARD_CLASS = "w-60 border-primary bg-primary p-1.5 text-primary-foreground"
+        JOB_LINK_CLASS = "flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground " \
+                         "no-underline hover:bg-primary-foreground/15 focus-visible:outline-none"
         # The same chip, so the column keeps its rhythm rather than ending in a
         # different shape.
         # Only there when the cap is on: uncapped, the chips it was counting are
@@ -376,7 +399,7 @@ module Shadcn
           [
             tag.span(safe_join([ day_marker(day), head_faces(heads), count_chip(on_day.size) ].compact),
                      "data-slot": "event-calendar-day-head", class: HEAD_CLASS),
-            if by_assignee? then assignee_chips(assignees)
+            if by_assignee? then assignee_chips(assignees, free_on(day, assignees, heads), on_day, day)
             else item_chips(on_day, day)
             end
           ].compact
@@ -388,31 +411,100 @@ module Shadcn
         # In rows (`arrangement: :rows`) every operator is shown, on the two
         # scrolling lines of `STRIP_TOKENS`, and no "+N": the cap is the grid's,
         # where a cell has no room to scroll.
-        def assignee_chips(tallies)
-          return if tallies.empty?
+        #
+        # The free ones (`free_on`) close the list, a count of nothing each:
+        # in the grid they share the cap with the busy ones, after them.
+        def assignee_chips(tallies, free = [], on_day = [], day = nil)
+          everyone = tallies + free.map { |assignee| [ assignee, 0 ] }
+          return if everyone.empty?
 
-          shown = show_all || arrangement == :rows ? tallies : tallies.first(max_chips)
+          shown = show_all || arrangement == :rows ? everyone : everyone.first(max_chips)
 
           tag.span(
-            safe_join(shown.map { |assignee, count| assignee_chip(assignee, count) } +
+            safe_join(shown.map do |assignee, count|
+              count.zero? ? free_chip(assignee) : assignee_chip(assignee, count, jobs_of(assignee, on_day), day)
+            end +
                       # The ones left out, not all of them: `tallies.size` read
                       # "+4" under a day's four operators, all four on show.
-                      [ rest_chip(tallies.size - shown.size) ].compact),
+                      [ rest_chip(everyone.size - shown.size) ].compact),
             "data-slot": "event-calendar-day-assignees", class: CHIPS_CLASS
           )
         end
 
-        def assignee_chip(assignee, count)
+        #
+        # With the jobs of the day (`jobs`), the chip opens on hover a blue
+        # card that lists them, each a link (`job_url:`): a hover card rather
+        # than a tooltip, because a tooltip closes as the pointer leaves the
+        # chip and its links could not be reached.
+        def assignee_chip(assignee, count, jobs = [], day = nil)
+          body = safe_join([
+            # The face every other chip of the calendar wears (`chip_face`,
+            # the `Assignee` tag), not a round avatar of its own.
+            tag.span(chip_face(assignee), class: "flex shrink-0"),
+            tag.span(assignee.name, class: NAME_CLASS),
+            tag.span(count, class: TALLY_CLASS)
+          ])
+          chip = { "data-slot": "event-calendar-day-assignee", class: ASSIGNEE_CLASS }
+          return tag.span(body, **chip, title: "#{assignee.name}: #{count}") if jobs.empty?
+
+          render(HoverCard::Component.new(open_delay: 200, close_delay: 200)) do |card|
+            card.with_trigger(as: :span, tabindex: 0, **chip) { body }
+            card.with_hover_card_content(class: JOBS_CARD_CLASS, "data-slot": "event-calendar-day-assignee-jobs") do
+              jobs_list(assignee, jobs, day)
+            end
+          end
+        end
+
+        # The day's jobs of one person, in the order the day happens.
+        def jobs_of(assignee, on_day)
+          on_day.select { |event| event.assignees.any? { |one| one.name == assignee.name } }
+                .sort_by(&:starts_at)
+        end
+
+        # The card's list: the time and what the job is called to whoever
+        # reads the calendar (`subtitle`, a client's name, before `title`).
+        def jobs_list(assignee, jobs, day)
+          items = jobs.map do |event|
+            label = safe_join([
+              (tag.span(I18n.l(event.starts_at, format: "%H:%M"), class: "shrink-0 tabular-nums opacity-80") unless event.all_day?),
+              tag.span(event.subtitle.presence || event.title, class: "min-w-0 truncate")
+            ].compact, " ")
+            href = @job_url ? @job_url.call(event, day) : event.url
+            tag.li(href ? link_to(label, href, **@job_link, class: JOB_LINK_CLASS) : tag.span(label, class: JOB_LINK_CLASS))
+          end
+          safe_join([ tag.p(assignee.name, class: "px-2 pb-1 text-xs font-semibold"), tag.ul(safe_join(items)) ])
+        end
+
+        # The roster's people with no job on a working day of the month, by
+        # name: not on a weekend, not outside the month, not who marks the
+        # day's head (`heads`, an absence names its person first).
+        def free_on(day, tallies, heads)
+          # Saturday and Sunday whatever `weekend:` says: someone "free" on a
+          # Sunday tells the planner nothing.
+          return [] if @roster.empty? || WEEKEND_DAYS.include?(day.wday) || month.outside?(day)
+
+          taken = tallies.map { |assignee, _| assignee.name } +
+                  heads.filter_map { |event| event.assignees.first&.name }
+          @roster.reject { |assignee| taken.include?(assignee.name) }.sort_by { |assignee| assignee.name.to_s }
+        end
+
+        # An operator on no job that day: the same chip, dashed, with no
+        # number, and a face without a status (nothing to sign).
+        def free_chip(assignee)
           tag.span(
             safe_join([
-              # The face every other chip of the calendar wears (`chip_face`,
-              # the `Assignee` tag), not a round avatar of its own.
-              tag.span(chip_face(assignee), class: "flex shrink-0"),
-              tag.span(assignee.name, class: NAME_CLASS),
-              tag.span(count, class: TALLY_CLASS)
+              tag.span(
+                render(Assignee::Component.new(
+                  name: assignee.name, initials: assignee.initials, image: assignee.image, label: assignee.name,
+                  tooltip: false, class: FACE_TAG_CLASS, fallback_class: "#{FACE_TAG_INITIALS_CLASS} #{FREE_FACE_CLASS}"
+                )),
+                class: "flex shrink-0"
+              ),
+              tag.span(assignee.name, class: NAME_CLASS)
             ]),
-            "data-slot": "event-calendar-day-assignee", class: ASSIGNEE_CLASS,
-            title: "#{assignee.name}: #{count}"
+            "data-slot": "event-calendar-day-assignee", "data-free": "true",
+            class: "#{ASSIGNEE_CLASS} #{FREE_CLASS}",
+            title: shadcn_t("event_calendar.free", name: assignee.name)
           )
         end
 

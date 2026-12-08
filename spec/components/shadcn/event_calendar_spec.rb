@@ -2586,6 +2586,59 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(day_four.at_css("[data-slot=event-calendar-day-rest]")).to be_nil
     end
 
+    # A busy chip opens a blue card of the person's jobs that day, each a
+    # link: the host's `job_url:`, or the event's own `url`.
+    it "lists a person's jobs of the day as links in a blue hover card", :aggregate_failures do
+      events.replace([
+                       { title: "Late", subtitle: "Bianchi", starts_at: Time.zone.local(2026, 8, 4, 15), url: "/jobs/2",
+                         assignees: [ "Ada" ] },
+                       { title: "Early", subtitle: "Rossi", starts_at: Time.zone.local(2026, 8, 4, 8), url: "/jobs/1",
+                         assignees: %w[Ada Bea] }
+                     ])
+      render_month(arrangement: :rows, job_url: ->(event, day) { "/calendar?date=#{day}&open=#{event.url}" })
+
+      card = painted.at_css("[data-day='2026-08-04'] [data-slot=event-calendar-day-assignee-jobs]")
+      expect(card["class"]).to include("bg-primary")
+      expect(card.css("a").map { |link| [ link.text.squish, link["href"] ] }).to eq([
+        [ "08:00 Rossi", "/calendar?date=2026-08-04&open=/jobs/1" ],
+        [ "15:00 Bianchi", "/calendar?date=2026-08-04&open=/jobs/2" ]
+      ])
+    end
+
+    # The roster's people on no job of a working day close its list, dashed
+    # and with no number; not who is away, not on a weekend.
+    context "with a roster" do
+      let(:roster) { %w[Ada Bea Cleo Dora Edna Fay Gia] }
+
+      def chips_on(date)
+        painted.css("[data-slot=event-calendar-day][data-day='#{date}'] [data-slot=event-calendar-day-assignee]")
+      end
+
+      it "lists the free ones after the busy ones, dashed and with no number", :aggregate_failures do
+        render_month(arrangement: :rows, roster:)
+
+        chips = chips_on("2026-08-04")
+        expect(chips.map { |chip| chip.css("span").last.text }.last(2)).to eq(%w[Fay Gia])
+        expect(chips.last["data-free"]).to eq("true")
+        expect(chips.last["class"]).to include("border-dashed")
+        expect(chips.first["data-free"]).to be_nil
+      end
+
+      it "leaves out who marks the day's head" do
+        events << { title: "Ferie", starts_at: Date.new(2026, 8, 4), placement: :head, assignees: [ { name: "Fay" } ] }
+        render_month(arrangement: :rows, roster:)
+
+        expect(chips_on("2026-08-04").map { |chip| chip.css("span").last.text }).not_to include("Fay")
+      end
+
+      it "lists everyone free on a quiet working day, and nobody on a weekend", :aggregate_failures do
+        render_month(arrangement: :rows, roster:)
+
+        expect(chips_on("2026-08-05").size).to eq(7)
+        expect(chips_on("2026-08-08")).to be_empty
+      end
+    end
+
     # A day with one of their jobs still pending says so on the face,
     # whichever job comes first.
     it "marks the face pending when any of the person's jobs of the day is" do

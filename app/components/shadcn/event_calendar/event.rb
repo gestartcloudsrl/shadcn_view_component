@@ -42,6 +42,31 @@ module Shadcn
         const_set(:STATUSES, %i[done pending].freeze)
 
         def initials = name.to_s.split(/\s+/).first(2).filter_map { |part| part[0] }.join.upcase
+
+        # A String is the common case — a name off a record. A Hash is the
+        # one with a picture. Shared by an event's assignees and by the
+        # workload's roster, so the two read a person alike.
+        #
+        # A hash keyed anything but `:name` used to yield `Assignee.new(nil)`
+        # silently, which drew an empty avatar and — once two operators tied on
+        # count — raised `comparison of Array with Array failed` out of
+        # `Schedule#assignees_on` and took the page with it. Loud where it can be
+        # fixed and quiet where it cannot, which is the trade `Icon::Component`
+        # makes for an unknown icon: a host mapping `full_name` finds out in
+        # development, and production draws an unnamed face rather than a 500.
+        def self.wrap(value)
+          case value
+          when nil, self then value
+          when String then new(value.to_s, nil, nil)
+          else
+            name, image, status, label = value.to_h.symbolize_keys.values_at(:name, :image, :status, :label)
+            raise ArgumentError, "an assignee needs a :name, got #{value.inspect}" if name.blank? && Rails.env.local?
+
+            status = status.to_s.to_sym
+            status = nil unless self::STATUSES.include?(status)
+            new(name.to_s, image, status, (label.to_s.strip.presence if status))
+          end
+        end
       end
 
       attr_reader :id, :title, :starts_at, :ends_at, :color, :url, :assignees,
@@ -131,29 +156,7 @@ module Shadcn
       end
       private :wrap_assignees
 
-      # A String is the common case — a name off a record. A Hash is the one
-      # with a picture.
-      #
-      # A hash keyed anything but `:name` used to yield `Assignee.new(nil)`
-      # silently, which drew an empty avatar and — once two operators tied on
-      # count — raised `comparison of Array with Array failed` out of
-      # `Schedule#assignees_on` and took the page with it. Loud where it can be
-      # fixed and quiet where it cannot, which is the trade `Icon::Component`
-      # makes for an unknown icon: a host mapping `full_name` finds out in
-      # development, and production draws an unnamed face rather than a 500.
-      def wrap_assignee(value)
-        case value
-        when nil, Assignee then value
-        when String then Assignee.new(value.to_s, nil, nil)
-        else
-          name, image, status, label = value.to_h.symbolize_keys.values_at(:name, :image, :status, :label)
-          raise ArgumentError, "an assignee needs a :name, got #{value.inspect}" if name.blank? && Rails.env.local?
-
-          status = status.to_s.to_sym
-          status = nil unless Assignee::STATUSES.include?(status)
-          Assignee.new(name.to_s, image, status, (label.to_s.strip.presence if status))
-        end
-      end
+      def wrap_assignee(value) = Assignee.wrap(value)
       private :wrap_assignee
 
       def start_date = @start_date ||= starts_at.to_date
