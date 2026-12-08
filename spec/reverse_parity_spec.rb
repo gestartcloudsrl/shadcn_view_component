@@ -699,9 +699,9 @@ RSpec.describe "reverse parity" do
     # finished" here, and a muted fill is what "not yet" looks like beside it.
     "avatar-badge" => %w[bg-muted-foreground],
     "event-calendar-day-rest" => %w[border-border/40 text-[0.65rem]],
-    # The blue card of a person's jobs, cut by person: narrow enough for a
-    # client's name, with a thin padding around its links.
-    "event-calendar-day-assignee-jobs" => %w[p-1.5 w-60]
+    # The card of a person's jobs, cut by person, dressed as a tooltip: the
+    # tooltip's `px-3` and a taller padding for a title over a list.
+    "event-calendar-day-assignee-jobs" => %w[py-2.5]
   }.freeze
 
   it "renders no class that has disappeared from every vendored source", :aggregate_failures do

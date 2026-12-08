@@ -2598,7 +2598,7 @@ RSpec.describe Shadcn::EventCalendar::Component do
       render_month(arrangement: :rows, job_url: ->(event, day) { "/calendar?date=#{day}&open=#{event.url}" })
 
       card = painted.at_css("[data-day='2026-08-04'] [data-slot=event-calendar-day-assignee-jobs]")
-      expect(card["class"]).to include("bg-primary")
+      expect(card["class"]).to include("bg-foreground")
       expect(card.css("a").map { |link| [ link.text.squish, link["href"] ] }).to eq([
         [ "08:00 Rossi", "/calendar?date=2026-08-04&open=/jobs/1" ],
         [ "15:00 Bianchi", "/calendar?date=2026-08-04&open=/jobs/2" ]

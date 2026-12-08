@@ -329,10 +329,14 @@ module Shadcn
         # than a status's green or red.
         FREE_CLASS = "border-dashed border-muted-foreground/50 bg-transparent text-muted-foreground"
         FREE_FACE_CLASS = "bg-muted! text-muted-foreground!"
-        # The blue of the tooltips, on a card narrow enough for a name.
-        JOBS_CARD_CLASS = "w-60 border-primary bg-primary p-1.5 text-primary-foreground"
-        JOB_LINK_CLASS = "flex items-center gap-2 rounded-sm px-2 py-1 text-xs text-primary-foreground " \
-                         "no-underline hover:bg-primary-foreground/15 focus-visible:outline-none"
+        # Dressed as the tooltip is (`Tooltip::Content`): its `foreground`
+        # ground and `background` words, so a host that recolours its
+        # tooltips by swapping that pair recolours this card too. The title at
+        # 14px bold over a rule at 15%, the jobs at 14px, their time at 12px.
+        JOBS_CARD_CLASS = "w-64 rounded-md border-0 bg-foreground px-3 py-2.5 text-background shadow-md"
+        JOBS_TITLE_CLASS = "block border-b border-background/15 pb-2 text-sm leading-snug font-bold"
+        JOB_LINK_CLASS = "flex items-baseline gap-2 text-sm leading-snug text-background no-underline " \
+                         "hover:underline focus-visible:underline focus-visible:outline-none"
         # The same chip, so the column keeps its rhythm rather than ending in a
         # different shape.
         # Only there when the cap is on: uncapped, the chips it was counting are
@@ -447,7 +451,8 @@ module Shadcn
           chip = { "data-slot": "event-calendar-day-assignee", class: ASSIGNEE_CLASS }
           return tag.span(body, **chip, title: "#{assignee.name}: #{count}") if jobs.empty?
 
-          render(HoverCard::Component.new(open_delay: 200, close_delay: 200)) do |card|
+          # Beside the chip with an arrow, as the tooltips are drawn.
+          render(HoverCard::Component.new(side: :right, side_offset: 8, open_delay: 200, close_delay: 200)) do |card|
             card.with_trigger(as: :span, tabindex: 0, **chip) { body }
             card.with_hover_card_content(class: JOBS_CARD_CLASS, "data-slot": "event-calendar-day-assignee-jobs") do
               jobs_list(assignee, jobs, day)
@@ -466,13 +471,24 @@ module Shadcn
         def jobs_list(assignee, jobs, day)
           items = jobs.map do |event|
             label = safe_join([
-              (tag.span(I18n.l(event.starts_at, format: "%H:%M"), class: "shrink-0 tabular-nums opacity-80") unless event.all_day?),
+              (tag.span(I18n.l(event.starts_at, format: "%H:%M"), class: "shrink-0 text-xs tabular-nums text-background/70") unless event.all_day?),
               tag.span(event.subtitle.presence || event.title, class: "min-w-0 truncate")
             ].compact, " ")
             href = @job_url ? @job_url.call(event, day) : event.url
             tag.li(href ? link_to(label, href, **@job_link, class: JOB_LINK_CLASS) : tag.span(label, class: JOB_LINK_CLASS))
           end
-          safe_join([ tag.p(assignee.name, class: "px-2 pb-1 text-xs font-semibold"), tag.ul(safe_join(items)) ])
+          safe_join([ tag.p(assignee.name, class: JOBS_TITLE_CLASS),
+                      tag.ul(safe_join(items), class: "mt-2 flex flex-col gap-1"),
+                      jobs_arrow ])
+        end
+
+        # The tooltip's own arrow (`Tooltip::Content`), which the floating
+        # layer places on the side the card opened on: it moves any
+        # `[data-slot$=-arrow]` inside the content.
+        def jobs_arrow
+          tag.span("data-slot": "event-calendar-day-assignee-jobs-arrow", style: "position:absolute;display:block") do
+            tag.span(class: Tooltip::Content::Component::ARROW_CLASSES, style: "display:block")
+          end
         end
 
         # The roster's people with no job on a working day of the month, by
