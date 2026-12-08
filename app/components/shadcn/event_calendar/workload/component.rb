@@ -45,8 +45,13 @@ module Shadcn
         #   operator's own page, called with their `Event::Assignee`: the card
         #   of every chip, busy or free, ends with a link to it. Nil, or nil
         #   for that person, no link.
+        # @param person_phone [#call, nil] cut by person, an operator's phone
+        #   number, called with their `Event::Assignee`: under the name on
+        #   their card, a `tel:` link. Nil, or blank for that person, none.
         def initialize(show_all: false, show_all_url: nil, arrangement: :auto, max_chips: MAX_CHIPS,
-                       roster: [], job_url: nil, job_link: {}, person_url: nil, **attributes)
+                       roster: [], job_url: nil, job_link: {}, person_url: nil, person_phone: nil,
+                       **attributes)
+          @person_phone = person_phone if person_phone.respond_to?(:call)
           @job_url = job_url if job_url.respond_to?(:call)
           @person_url = person_url if person_url.respond_to?(:call)
           @job_link = job_link.to_h
@@ -344,7 +349,10 @@ module Shadcn
         # tooltips by swapping that pair recolours this card too. The title at
         # 14px bold over a rule at 15%, the jobs at 14px, their time at 12px.
         JOBS_CARD_CLASS = "w-64 rounded-md border-0 bg-foreground px-3 py-2.5 text-background shadow-md"
-        JOBS_TITLE_CLASS = "block border-b border-background/15 pb-2 text-sm leading-snug font-bold"
+        JOBS_HEAD_CLASS = "border-b border-background/15 pb-2"
+        JOBS_TITLE_CLASS = "block text-sm leading-snug font-bold"
+        PHONE_LINK_CLASS = "mt-0.5 inline-block text-xs tabular-nums text-background/70 no-underline " \
+                           "hover:underline focus-visible:underline focus-visible:outline-none"
         PERSON_LINK_CLASS = "text-xs text-background/70 underline underline-offset-2 hover:text-background " \
                             "focus-visible:outline-none"
         JOB_LINK_CLASS = "flex items-baseline gap-2 text-sm leading-snug text-background no-underline " \
@@ -474,8 +482,19 @@ module Shadcn
           render(HoverCard::Component.new(side: :right, side_offset: 8, open_delay: 200, close_delay: 200)) do |card|
             card.with_trigger(as: :span, tabindex: 0, **chip) { body }
             card.with_hover_card_content(class: JOBS_CARD_CLASS, "data-slot": "event-calendar-day-assignee-jobs") do
-              safe_join([ tag.p(assignee.name, class: JOBS_TITLE_CLASS), yield, person_link(assignee), jobs_arrow ].compact)
+              safe_join([ person_head(assignee), yield, person_link(assignee), jobs_arrow ].compact)
             end
+          end
+        end
+
+        # The name over the rule, and the phone under it when the host has one.
+        def person_head(assignee)
+          phone = @person_phone&.call(assignee).to_s.strip.presence
+          tag.div(class: JOBS_HEAD_CLASS) do
+            safe_join([
+              tag.p(assignee.name, class: JOBS_TITLE_CLASS),
+              (link_to(phone, "tel:#{phone.delete('^+0-9')}", class: PHONE_LINK_CLASS) if phone)
+            ].compact)
           end
         end
 

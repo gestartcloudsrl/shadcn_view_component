@@ -2602,6 +2602,18 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(ada.css("a").last["href"]).to eq("/people/Ada")
     end
 
+    # The phone under the name, a link to call; none for a person without.
+    it "shows a person's phone under the name as a link to call", :aggregate_failures do
+      render_month(arrangement: :rows, roster: %w[Ada Zoe],
+                   person_phone: ->(person) { "+39 333 123 4567" if person.name == "Zoe" })
+
+      cards = painted.css("[data-day='2026-08-04'] [data-slot=event-calendar-day-assignee-jobs]")
+      zoe = cards.find { |card| card.text.include?("Zoe") }
+      expect(zoe.at_css("a[href='tel:+393331234567']").text).to eq("+39 333 123 4567")
+      ada = cards.find { |card| card.text.include?("Ada") }
+      expect(ada.css("a[href^='tel:']")).to be_empty
+    end
+
     # Every chip names its person for the hover that marks theirs across the
     # month (`event-calendar#markPerson`), busy and free alike.
     it "names the person on every chip, busy and free" do
