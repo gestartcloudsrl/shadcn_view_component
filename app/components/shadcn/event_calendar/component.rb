@@ -1185,7 +1185,9 @@ module Shadcn
             ])
           end
           dropdown.with_menu_content(class: "w-56") do
-            safe_join([ period_options, (view_options if view_choices.size > 1), *reading_options,
+            # One period offered is no choice: the panel starts at its views.
+            safe_join([ (period_options if periods.size > 1), (view_options if view_choices.size > 1),
+                        *reading_options,
                         (preferences_item if preferences?) ].compact)
           end
         end

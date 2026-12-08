@@ -3234,6 +3234,17 @@ RSpec.describe Shadcn::EventCalendar::Component do
                                         preferences: :host, preferences_save_url: "/prefs", **options))
     end
 
+    # One period offered is no choice: neither the options nor the
+    # preferences ask it, and the form still names it.
+    it "asks no period when only the month is offered", :aggregate_failures do
+      render_limit(views: { monthly: %i[grid rows], weekly: [], daily: [] })
+
+      labels = painted.css("[data-slot=dropdown-menu-label]").map { |label| label.text.squish }
+      expect(labels).not_to include(I18n.t("shadcn_view_component.event_calendar.period.label"))
+      expect(form.css("input[name='preferences[period]']").map { |input| [ input["type"], input["value"] ] })
+        .to eq([ %w[hidden monthly] ])
+    end
+
     it "asks no chip limit with chip_limit: false" do
       render_limit(chip_limit: false, max_chips: 7)
 

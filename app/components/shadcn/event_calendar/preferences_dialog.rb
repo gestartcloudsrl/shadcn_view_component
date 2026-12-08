@@ -212,6 +212,9 @@ module Shadcn
       # (the shape, when only one is offered); drawn but `hidden` when it has
       # tokens that do not include this reading's.
       def preference_question(form, question)
+        # One period offered is not asked, but the set still names it.
+        return preference_only_period(form) if question == :period && preference_table.periods.size == 1
+
         tokens = preference_table.when(question)
         return if tokens.empty?
 
@@ -243,6 +246,12 @@ module Shadcn
         render(Label::Component.new(id:, "data-preferences-when": period, hidden: (true unless shown))) do
           shadcn_t("event_calendar.#{key}")
         end
+      end
+
+      def preference_only_period(form)
+        period = preference_table.periods.first
+        tag.input(type: "hidden", name: form.field_name(:period), value: period,
+                  "data-preferences-view": preference_table.only_view(period))
       end
 
       # The `view` group is named by whichever heading is showing; the
