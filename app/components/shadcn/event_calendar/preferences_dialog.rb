@@ -86,7 +86,7 @@ module Shadcn
         "shadcn-event-calendar-preferences-#{@preference_hex}-#{question}-#{part}"
       end
 
-      def preference_table = @preference_table ||= Preferences.new(shapes:, agenda: @agenda, views:)
+      def preference_table = @preference_table ||= Preferences.new(shapes:, agenda: @agenda, views:, limit: chip_limit?)
 
       # What the reading is drawing right now, as one of `Preferences#sets`.
       def preference_current

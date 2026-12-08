@@ -831,7 +831,7 @@ module Shadcn
                      drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, day_action: nil, legend: nil,
                      legend_attributes: {}, view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
-                     **attributes)
+                     chip_limit: true, **attributes)
         @month = Calendar::Month.new(month || Date.current, week_starts_on:)
         @max_events = max_events.to_i.clamp(MAX_EVENTS.first, MAX_EVENTS.last)
         @selected = (selected || default_selection).to_date
@@ -856,6 +856,10 @@ module Shadcn
         @agenda_detail = agenda_detail.with_indifferent_access if agenda_detail.is_a?(Hash)
         @agenda_footer = agenda_footer if agenda_footer.respond_to?(:call)
         @day_action = day_action if day_action.respond_to?(:call)
+        # `chip_limit: false`: every day shows all its events, and neither the
+        # options panel ("All events") nor the preferences (events per day)
+        # offer the cap. The cap's code stays, for a host that wants it.
+        @chip_limit = chip_limit != false
         @legend = legend_entries(legend, default_color)
         @legend_attributes = legend_attributes.to_h
         # Checked against its list. Unchecked, `reading: :workLoad` off a params
@@ -1075,10 +1079,11 @@ module Shadcn
             *reading_controls,
             (preferences_dialog if preferences?),
             (legend_dialog if legend.any? || legend_content?),
+            # Today between the arrows, as the step back and forth it resets.
+            step_button(:previous),
             nav_button(today, size: :sm, action: "click->shadcn--event-calendar#today") do
               shadcn_t("event_calendar.today")
             end,
-            step_button(:previous),
             step_button(:next)
           ].compact),
           "data-slot": "event-calendar-nav", class: NAV_CLASS
@@ -1382,6 +1387,9 @@ module Shadcn
       # hours out under the head, so the rows rule would put the control after
       # the timeline, where nobody decided it should be.
       def day_action_reading? = false
+
+      # Whether a day may be capped at some events and a "+N" (`chip_limit:`).
+      def chip_limit? = @chip_limit != false
 
       def day_action? = day_action.present? && !selectable && !client_drawn? && day_action_reading?
 

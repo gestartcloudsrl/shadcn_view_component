@@ -346,7 +346,7 @@ RSpec.describe Shadcn::EventCalendar::Component do
 
     it "makes the nav links to the months either side", :aggregate_failures do
       expect(nav.map { |link| link["href"] })
-        .to eq([ "/calendar/2026-08", "/calendar/2026-07", "/calendar/2026-09" ])
+        .to eq([ "/calendar/2026-07", "/calendar/2026-08", "/calendar/2026-09" ])
     end
 
     # A link that also preventDefaults is a link that goes nowhere.
@@ -2624,6 +2624,16 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(day_four.at_css("[data-slot=event-calendar-day-rest]")).to be_nil
     end
 
+    # `chip_limit: false`: no cap, and no "All events" to lift one.
+    it "shows every operator without a cap, and offers no show-all", :aggregate_failures do
+      render_month(chip_limit: false, max_chips: 3, show_all: false)
+
+      expect(day_four.css("[data-slot=event-calendar-day-assignee]").size).to eq(5)
+      expect(day_four.at_css("[data-slot=event-calendar-day-rest]")).to be_nil
+      expect(painted.css("[role=menuitemcheckbox]").map(&:text).map(&:squish))
+        .not_to include(I18n.t("shadcn_view_component.event_calendar.group.show_all"))
+    end
+
     # In rows every operator is drawn, on two lines that scroll sideways.
     it "shows every operator in rows, with no count", :aggregate_failures do
       render_month(arrangement: :rows, max_chips: 3)
@@ -3222,6 +3232,18 @@ RSpec.describe Shadcn::EventCalendar::Component do
     def render_limit(**options)
       render_inline(described_class.new(month: Date.new(2026, 8, 1), reading: :workload,
                                         preferences: :host, preferences_save_url: "/prefs", **options))
+    end
+
+    it "asks no chip limit with chip_limit: false" do
+      render_limit(chip_limit: false, max_chips: 7)
+
+      expect(painted.to_html).not_to include("preferences[max_chips]")
+    end
+
+    it "takes a saved set without a chip limit with chip_limit: false" do
+      table = Shadcn::EventCalendar::Preferences.new(shapes: %i[chips], agenda: true, limit: false)
+
+      expect(table.normalize(period: "weekly", view: "rows", group: "events")).not_to include(:max_chips)
     end
 
     # The chip limit is typed: "at most [n]" or "All", one name between them,

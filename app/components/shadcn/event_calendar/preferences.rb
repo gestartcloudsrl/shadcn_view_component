@@ -62,7 +62,10 @@ module Shadcn
       #   and `:hours` for a month or a week, `:rows` and `:hours` for a day.
       #   A period with one second answer is not asked it and its sets carry
       #   none, as a single shape is not asked; one with none is not a period.
-      def initialize(shapes:, agenda:, views: Component::DEFAULT_VIEWS)
+      # `limit: false`: the calendar shows every event of a day
+      # (`chip_limit: false`), and the events per day are never asked.
+      def initialize(shapes:, agenda:, views: Component::DEFAULT_VIEWS, limit: true)
+        @limit = limit != false
         @shapes = shapes.to_a.map(&:to_sym)
         @agenda = !!agenda
         @views = views.to_h { |period, list| [ period.to_sym, Array(list).map(&:to_sym) ] }
@@ -140,6 +143,7 @@ module Shadcn
         return VIEW_APPLIES.fetch(value.to_sym) & asked_views if question == :view && value
         return ALWAYS.dup if APPLIES.fetch(question).nil?
         return [] if question == :shape && shapes.size <= 1
+        return [] if question == :max_chips && !@limit
         return asked_views if question == :view
         if question == :showing
           return seconds(:daily).size > 1 ? APPLIES.fetch(:showing).dup : []
@@ -182,6 +186,7 @@ module Shadcn
 
       def applies?(question, context)
         return true if question == :period
+        return false if question == :max_chips && !@limit
         return false if question == :shape && shapes.size <= 1
         return seconds(context.first.to_sym).size > 1 if question == :view && context.first != "daily"
         return seconds(:daily).size > 1 if question == :showing && context.first == "daily"

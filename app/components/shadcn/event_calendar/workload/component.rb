@@ -61,6 +61,8 @@ module Shadcn
           @show_all_url = show_all_url
           @arrangement = EventCalendar::Component::ARRANGEMENTS.include?(arrangement&.to_sym) ? arrangement.to_sym : :auto
           super(**attributes)
+          # No cap to lift: every event of a day, whatever `show_all:` said.
+          @show_all = true unless chip_limit?
         end
 
         # The horizontal strip a row's chips scroll in, and the `shrink-0` that
@@ -196,7 +198,7 @@ module Shadcn
 
         def reading_label = grouping_label
 
-        def reading_options = [ grouping_items, show_all_item ]
+        def reading_options = [ grouping_items, show_all_item ].compact
 
         def panel? = true
 
@@ -405,6 +407,8 @@ module Shadcn
         # was a `Switch` once, and a link it has to be: what it changes is
         # what the server renders.
         def show_all_item
+          return unless chip_limit?
+
           href = show_all_url&.call(!show_all)
 
           safe_join([
