@@ -189,11 +189,46 @@ export default class extends Controller {
     // means cancelling the page's own.
     this.onWheel = this.stripWheel.bind(this)
     this.element.addEventListener("wheel", this.onWheel, { passive: false })
+
+    // Cut by person, the pointer on an operator's chip marks theirs on every
+    // other day. Delegated as the wheel is, and on `pointerover`: the busy
+    // chip is a hover card's trigger, whose own `data-action` a chip's would
+    // replace.
+    this.onPersonOver = this.markPerson.bind(this)
+    this.onPersonOut = this.unmarkPerson.bind(this)
+    this.element.addEventListener("pointerover", this.onPersonOver)
+    this.element.addEventListener("pointerout", this.onPersonOut)
   }
 
   disconnect() {
     this.compactRoom?.removeEventListener("change", this.onCompactRoom)
     this.element.removeEventListener("wheel", this.onWheel, { passive: false })
+    this.element.removeEventListener("pointerover", this.onPersonOver)
+    this.element.removeEventListener("pointerout", this.onPersonOut)
+  }
+
+  // Every chip of the person under the pointer gets `data-person-hover`,
+  // which the chip's classes draw as a solid outline. By the name the server
+  // wrote on each (`data-person`), the way it groups a person's jobs.
+  markPerson(event) {
+    const chip = event.target.closest?.("[data-person]")
+    if (!chip || chip.dataset.personHover !== undefined) return
+
+    this.unmarkPerson()
+    const name = chip.dataset.person
+    this.element.querySelectorAll("[data-person]").forEach((one) => {
+      if (one.dataset.person === name) one.dataset.personHover = ""
+    })
+  }
+
+  // Leaving a chip for anything but another part of the same chip.
+  unmarkPerson(event) {
+    const chip = event?.target.closest?.("[data-person]")
+    if (event && (!chip || chip.contains(event.relatedTarget))) return
+
+    this.element.querySelectorAll("[data-person-hover]").forEach((one) => {
+      delete one.dataset.personHover
+    })
   }
 
   // A row reading's day is a strip of chips that scrolls sideways with its

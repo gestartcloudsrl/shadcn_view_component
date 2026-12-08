@@ -3359,4 +3359,25 @@ RSpec.describe "Event calendar", :js do
       expect(page).to have_no_css("[data-slot=event-calendar-day][tabindex='0']", visible: :all)
     end
   end
+
+  # Cut by person, the pointer on an operator's chip marks every chip of
+  # theirs in the week, and leaving it clears the mark.
+  describe "a person's chips under the pointer" do
+    it "marks all of the person's chips, and only theirs, until the pointer leaves", :aggregate_failures do
+      visit "/lookbook/preview/shadcn/event_calendar/density?period=weekly&view=rows&group=assignees&most=12&show_all=true"
+      wait_for_stimulus
+
+      chip = first("[data-slot=event-calendar-day-assignee][data-person]")
+      name = chip["data-person"]
+      theirs = all("[data-person='#{name}']").size
+      expect(theirs).to be > 1
+
+      chip.hover
+      expect(page).to have_css("[data-person-hover]", count: theirs)
+      expect(page).to have_no_css("[data-person-hover]:not([data-person='#{name}'])")
+
+      first("[data-slot=event-calendar-day-head]").hover
+      expect(page).to have_no_css("[data-person-hover]")
+    end
+  end
 end

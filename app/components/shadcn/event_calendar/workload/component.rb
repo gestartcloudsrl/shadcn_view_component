@@ -296,8 +296,12 @@ module Shadcn
         # moved to the count chip and the cell went plain, every chip was white on
         # white with a hairline round it. A chip needs a surface of its own, not a
         # borrowed one.
+        # `data-person-hover`: the pointer is on a chip of the same person,
+        # anywhere in the month (`event-calendar#markPerson`), and every one
+        # of theirs takes a solid primary border, the dashed free ones too.
         ASSIGNEE_CLASS = "flex w-full items-center gap-1 overflow-hidden rounded-md " \
-                                  "border border-border/40 bg-muted px-1 py-0.5 text-foreground"
+                         "border border-border/40 bg-muted px-1 py-0.5 text-foreground " \
+                         "data-person-hover:border-solid data-person-hover:border-primary"
 
 
         # An intervention chip is two levels: the clock and who is on it above,
@@ -448,7 +452,7 @@ module Shadcn
             tag.span(assignee.name, class: NAME_CLASS),
             tag.span(count, class: TALLY_CLASS)
           ])
-          chip = { "data-slot": "event-calendar-day-assignee", class: ASSIGNEE_CLASS }
+          chip = { "data-slot": "event-calendar-day-assignee", "data-person": assignee.name, class: ASSIGNEE_CLASS }
           return tag.span(body, **chip, title: "#{assignee.name}: #{count}") if jobs.empty?
 
           # Beside the chip with an arrow, as the tooltips are drawn.
@@ -518,7 +522,7 @@ module Shadcn
               ),
               tag.span(assignee.name, class: NAME_CLASS)
             ]),
-            "data-slot": "event-calendar-day-assignee", "data-free": "true",
+            "data-slot": "event-calendar-day-assignee", "data-free": "true", "data-person": assignee.name,
             class: "#{ASSIGNEE_CLASS} #{FREE_CLASS}",
             title: shadcn_t("event_calendar.free", name: assignee.name)
           )

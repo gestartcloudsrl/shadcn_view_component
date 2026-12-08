@@ -623,7 +623,7 @@ RSpec.describe "reverse parity" do
     # panel width in this list.
     "dropdown-menu-content" => %w[w-56],
     "event-calendar-day-count" => %w[border-border/40 data-[heavy]:text-primary-foreground py-0 text-[0.65rem]],
-    "event-calendar-day-assignee" => %w[border-border/40],
+    "event-calendar-day-assignee" => %w[border-border/40 data-person-hover:border-primary data-person-hover:border-solid],
     # A lane a day does not use, held open so the day that does use it finds it
     # in the same place. It wears a chip's own classes because it is a chip with
     # nothing in it — given a height instead, it came out 45px against a real 53
@@ -698,7 +698,10 @@ RSpec.describe "reverse parity" do
     # A pending assignee's corner badge: upstream's `bg-primary` means "has
     # finished" here, and a muted fill is what "not yet" looks like beside it.
     "avatar-badge" => %w[bg-muted-foreground],
-    "event-calendar-day-rest" => %w[border-border/40 text-[0.65rem]],
+    # The pointer on a person's chip marks theirs across the month
+    # (`event-calendar#markPerson`); the "+N" shares the chip's classes.
+    "event-calendar-day-rest" => %w[border-border/40 text-[0.65rem]
+                                    data-person-hover:border-primary data-person-hover:border-solid],
     # The card of a person's jobs, cut by person, dressed as a tooltip: the
     # tooltip's `px-3` and a taller padding for a title over a list.
     "event-calendar-day-assignee-jobs" => %w[py-2.5]

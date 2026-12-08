@@ -2586,6 +2586,15 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(day_four.at_css("[data-slot=event-calendar-day-rest]")).to be_nil
     end
 
+    # Every chip names its person for the hover that marks theirs across the
+    # month (`event-calendar#markPerson`), busy and free alike.
+    it "names the person on every chip, busy and free" do
+      render_month(arrangement: :rows, roster: %w[Ada Zoe])
+
+      names = painted.css("[data-day='2026-08-04'] [data-slot=event-calendar-day-assignee]").map { |chip| chip["data-person"] }
+      expect(names).to include("Ada", "Zoe")
+    end
+
     # A busy chip opens a blue card of the person's jobs that day, each a
     # link: the host's `job_url:`, or the event's own `url`.
     it "lists a person's jobs of the day as links in a blue hover card", :aggregate_failures do
