@@ -69,6 +69,23 @@ module Shadcn
       # person, groups in the order they first appear. Those without a reason
       # close the list, under no heading.
       HEAD_FACES_CAP = 3
+
+      # Where the day carries the host's "+" (`day_action:`), it sits beside
+      # the number, and in a narrow cell three faces leave it no room. There,
+      # while the day is under a fine pointer, the head folds to the first
+      # face and a "+n" for the rest: the same grouping as past three, earlier.
+      # The cell is the container (`@container/day`, only with a day action),
+      # and 9rem is where three faces and the "+" stop fitting side by side
+      # (a weekday at 1280px is 7.75rem). The folded "+n" is a second count,
+      # drawn hidden and `aria-hidden`: the first one already names who it
+      # stands for. Under 6rem (a weekday at 1024px is 4.5rem) the number and
+      # the "+" fill the head alone, and the faces step aside while the day is
+      # hovered; they are back as soon as the pointer leaves.
+      HEAD_FOLD_CLASS =
+        "@max-[9rem]/day:pointer-fine:group-hover/day:[&>[data-slot=event-calendar-day-face]~[data-slot=event-calendar-day-face]]:hidden " \
+        "@max-[9rem]/day:pointer-fine:group-hover/day:[&>:has([data-slot=event-calendar-day-faces-more])]:hidden " \
+        "@max-[9rem]/day:pointer-fine:group-hover/day:[&>[data-slot=event-calendar-day-faces-fold]]:flex"
+      HEAD_STEP_ASIDE_CLASS = "@max-[6rem]/day:pointer-fine:group-hover/day:invisible"
       HEAD_MORE_CLASS = "inline-flex h-4 min-w-4 items-center justify-center rounded-xs bg-muted px-1 " \
                         "text-[0.625rem] leading-none font-medium text-muted-foreground tabular-nums"
       HEAD_ROLL_CLASS = "flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left"
@@ -93,18 +110,31 @@ module Shadcn
         shown = heads.size > HEAD_FACES_CAP ? heads.first(HEAD_FACES_CAP) : heads
         faces = shown.map { |event| head_face(event) }
         faces << head_more(heads, heads.size - shown.size) if shown.size < heads.size
-        tag.span(safe_join(faces), "data-slot": "event-calendar-day-faces", class: HEAD_FACES_CLASS)
+        fold = head_fold?(heads)
+        faces << head_fold(heads) if fold
+        tag.span(safe_join(faces), "data-slot": "event-calendar-day-faces",
+                                   class: [ HEAD_FACES_CLASS, (HEAD_FOLD_CLASS if fold),
+                                            (HEAD_STEP_ASIDE_CLASS if head_room?) ].compact.join(" "))
+      end
+
+      # Only where a "+" can need the room; folding needs a face to fold.
+      def head_room? = respond_to?(:day_action?, true) && day_action?
+      def head_fold?(heads) = heads.size > 1 && head_room?
+
+      def head_fold(heads)
+        tag.span(head_more(heads, heads.size - 1, slot: "event-calendar-day-faces-fold-more"),
+                 "data-slot": "event-calendar-day-faces-fold", "aria-hidden": "true", class: "hidden")
       end
 
       # The count's own name says who it stands for, the Tooltip being for
       # the pointer; the roll inside it is `aria-hidden` so a reader is not
       # told the same names twice.
-      def head_more(heads, rest)
+      def head_more(heads, rest, slot: "event-calendar-day-faces-more")
         hidden = heads.last(rest).map { |event| head_name(event) }.join(", ")
         render(Tooltip::Component.new(as: :span)) do |tooltip|
           tooltip.with_trigger(as: :span, type: nil, class: "flex") do
             tag.span(shadcn_t("event_calendar.more", count: rest), role: "img", "aria-label": hidden,
-                                                                    "data-slot": "event-calendar-day-faces-more",
+                                                                    "data-slot": slot,
                                                                     class: HEAD_MORE_CLASS)
           end
           tooltip.with_tooltip_content(as: :span, class: "block") { head_roll(heads) }

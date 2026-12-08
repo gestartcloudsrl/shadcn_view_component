@@ -1269,6 +1269,35 @@ RSpec.describe Shadcn::EventCalendar::Component do
 
     def actions(doc) = doc.css("[data-slot=event-calendar-day-action]")
 
+    # Beside the number, the "+" needs room a narrow head of three faces does
+    # not leave: the cell measures itself and the head carries a folded "+n"
+    # (one face and a count for the rest), hidden until the cell is narrow and
+    # hovered; narrower still, the faces step aside on hover. Only where there
+    # is a "+", and the fold only with more than one face.
+    it "lets a head of several faces fold to one and a count where the day has a +", :aggregate_failures do
+      away = ->(name) { { title: "Ferie - #{name}", assignees: [ name ], placement: :head, color: "violet",
+                          starts_at: Date.new(2026, 8, 20), ends_at: Date.new(2026, 8, 20) } }
+      events = [ away.call("Carla Bianchi"), away.call("Marco Neri"), away.call("Luca Verdi") ]
+      cell = ->(doc, date) { doc.at_css("[data-slot=event-calendar-day][data-day='#{date}']") }
+
+      doc = draw(reading: :workload, selectable: false, day_action: link, events: events)
+      fold = cell.call(doc, "2026-08-20").at_css("[data-slot=event-calendar-day-faces] > [data-slot=event-calendar-day-faces-fold]")
+
+      expect(cell.call(doc, "2026-08-20")["class"].split).to include("@container/day")
+      expect([ fold["class"], fold["aria-hidden"] ]).to eq(%w[hidden true])
+      expect(fold.at_css("[data-slot=event-calendar-day-faces-fold-more]").text.strip).to eq("+2")
+      expect(cell.call(doc, "2026-08-20").at_css("[data-slot=event-calendar-day-faces]")["class"].split)
+        .to include(*described_class::HEAD_FOLD_CLASS.split)
+
+      plain = draw(reading: :workload, selectable: false, events: events)
+      expect(plain.at_css("[data-slot=event-calendar-day-faces-fold]")).to be_nil
+      expect(cell.call(plain, "2026-08-20")["class"].split).not_to include("@container/day")
+      one = draw(reading: :workload, selectable: false, day_action: link, events: events.first(1))
+      expect(one.at_css("[data-slot=event-calendar-day-faces-fold]")).to be_nil
+      expect(one.at_css("[data-slot=event-calendar-day-faces]")["class"].split)
+        .to include(described_class::HEAD_STEP_ASIDE_CLASS)
+    end
+
     it "draws one as the last child of every day's cell, but a day the lambda answers nil", :aggregate_failures do
       doc = draw(reading: :workload, selectable: false,
                  day_action: ->(day) { link.call(day) unless day == Date.new(2026, 8, 21) })

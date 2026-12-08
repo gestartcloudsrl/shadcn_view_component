@@ -3306,16 +3306,9 @@ RSpec.describe "Event calendar", :js do
       a["left"] < b["right"] && b["left"] < a["right"] && a["top"] < b["bottom"] && b["top"] < a["bottom"]
     end
 
-    # The fade is a transition: wait for it to settle.
-    def settled(number, slot)
-      Timeout.timeout(3) { sleep 0.1 until yield(measure(number, slot)) }
-    rescue Timeout::Error
-      nil
-    end
-
     after { forget_weekend }
 
-    it "shows over the day under the pointer in the grid, and not on a closed Saturday", :aggregate_failures do
+    it "shows beside the number of the day under the pointer in the grid, and not on a closed Saturday", :aggregate_failures do
       open_preview
       hover(find("[data-slot=event-calendar-title]", match: :first))
       expect(measure(20, "event-calendar-day-action")["opacity"]).to eq("0")
@@ -3325,9 +3318,10 @@ RSpec.describe "Event calendar", :js do
       action = measure(20, "event-calendar-day-action")
       number = measure(20, "event-calendar-day-number")
       expect(action["position"]).to eq("absolute")
-      expect(overlap?(action, number)).to be(true), "action #{action.slice("left", "right", "top", "bottom")}, number #{number.slice("left", "right", "top", "bottom")}"
-      settled(20, "event-calendar-day-number") { |box| box["opacity"] == "0" }
-      expect(measure(20, "event-calendar-day-number")["opacity"]).to eq("0")
+      expect(overlap?(action, number)).to be(false), "action #{action.slice("left", "right", "top", "bottom")}, number #{number.slice("left", "right", "top", "bottom")}"
+      expect(action["left"] - number["right"]).to be_between(0, 8)
+      expect(action["top"]).to eq(number["top"])
+      expect(measure(20, "event-calendar-day-number")["opacity"]).to eq("1")
 
       hover(day(15))
       expect(page).to have_no_css("[data-slot=event-calendar-day][data-weekend] [data-slot=event-calendar-day-action]", visible: :visible)

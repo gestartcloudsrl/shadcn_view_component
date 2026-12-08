@@ -459,13 +459,13 @@ module Shadcn
       # must not be pressable), and never on a coarse pointer, which has no hover
       # and would only get a control it cannot see coming.
       #
-      # In the grid it sits *over the day's number*, in the number's own box
-      # (`pt-1.5`, `px-1.5` from `sm`, `size-6`), not beside it: beside it would
-      # cover the absence faces at the end of the head, which a weekday cell a
-      # hundred and twenty pixels wide already fills with three. The grid is
-      # only drawn from `lg`, so the `sm` padding is the one that applies. The
-      # number fades while the control is shown, so the two never read as one
-      # glyph on top of the other.
+      # In the grid it sits *beside the day's number*, on its line (`top-1.5`,
+      # the number's `pt-1.5`) and just past its box (`px-1.5` from `sm` and
+      # `size-6`, then a 4px gap: `left-8.5`). The number stays: a "+" in its
+      # place took away the date being pointed at, which is what the pointer
+      # was reading. The absence faces sit at the *end* of the head, so the
+      # start past the number is free. The grid is only drawn from `lg`, so
+      # the `sm` padding is the one that applies.
       #
       # In rows it is a flex child at the row's end (`h-20`, so it grows nothing).
       # `ROWS_TOKENS`-style rules on the root, because `rows:` reads
@@ -473,19 +473,15 @@ module Shadcn
       # the weekend button on `ms-auto`, and two automatic margins would share
       # the space: the last token gives the control a small margin instead.
       # The control needs no closed-weekend rule: `WEEKEND_TOKENS` hides every
-      # child of the cell it does not name. The number's fade is split in two
-      # tokens for the same reason: a closed weekend day still holds the hidden
-      # container, and one rule for every day would take its number away on hover.
-      DAY_ACTION_CLASS = "absolute top-1.5 left-1.5 flex size-6 items-center justify-center " \
+      # child of the cell it does not name.
+      DAY_ACTION_CLASS = "absolute top-1.5 left-8.5 flex size-6 items-center justify-center " \
                          "pointer-events-none opacity-0 transition-opacity " \
                          "group-hover/day:pointer-events-auto group-hover/day:opacity-100 pointer-coarse:hidden"
       DAY_ACTION_TOKENS =
         "rows:[&_[data-slot=event-calendar-day-action]]:static " \
         "rows:[&_[data-slot=event-calendar-day-action]]:ms-auto " \
         "rows:[&_[data-slot=event-calendar-day-action]]:shrink-0 " \
-        "rows:[&_[data-slot=event-calendar-weekend-row-toggle]+[data-slot=event-calendar-day-action]]:ms-1 " \
-        "not-rows:pointer-fine:[&_[data-slot=event-calendar-day]:not([data-weekend]):has([data-slot=event-calendar-day-action]):hover_[data-slot=event-calendar-day-number]]:opacity-0 " \
-        "not-rows:not-data-[weekend=closed]:pointer-fine:[&_[data-slot=event-calendar-day][data-weekend]:has([data-slot=event-calendar-day-action]):hover_[data-slot=event-calendar-day-number]]:opacity-0"
+        "rows:[&_[data-slot=event-calendar-weekend-row-toggle]+[data-slot=event-calendar-day-action]]:ms-1"
       DAY_NUMBER_CLASS = "flex size-6 shrink-0 items-center justify-center rounded-full text-xs " \
                          "font-medium tabular-nums select-none " \
                          "group-data-[outside]/day:text-muted-foreground " \
@@ -1581,7 +1577,10 @@ module Shadcn
                       (weekend_toggle(row: true) if weekend && day.wday == WEEKEND_DAYS.first),
                       day_action_part(day) ].compact),
           **day_facts(day, on_day),
-          class: DAY_STILL_CLASS
+          # The cell measures itself where it carries the host's "+", so the
+          # head can fold its faces, or step them aside, to make room
+          # (`Faces::HEAD_FOLD_CLASS`, `HEAD_STEP_ASIDE_CLASS`).
+          class: [ DAY_STILL_CLASS, ("@container/day" if day_action?) ].compact.join(" ")
         )
       end
 

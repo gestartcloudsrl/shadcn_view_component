@@ -445,14 +445,14 @@ RSpec.describe "reverse parity" do
     ] + Shadcn::EventCalendar::Component::WEEKEND_TOKENS.split +
       Shadcn::EventCalendar::Component::DENSITY_TOKENS.split +
       # `day_action:`'s rules on the root, because `rows:` and the hover on the
-      # number read what only the root and the cell know: the control goes to the
-      # row's end, and the number gives way to it while it shows.
+      # number read what only the root knows: the control goes to the row's
+      # end.
       Shadcn::EventCalendar::Component::DAY_ACTION_TOKENS.split,
-    # `day_action:`: the host's control in a day. Over the number in the grid,
-    # out of sight and of the pointer until the day is hovered, and never on a
-    # pointer that cannot hover.
+    # `day_action:`: the host's control in a day. Beside the number in the
+    # grid, out of sight and of the pointer until the day is hovered, and never
+    # on a pointer that cannot hover.
     "event-calendar-day-action" => %w[
-      group-hover/day:opacity-100 group-hover/day:pointer-events-auto pointer-coarse:hidden left-1.5
+      group-hover/day:opacity-100 group-hover/day:pointer-events-auto pointer-coarse:hidden left-8.5
     ],
     # `density:`'s switch: on the toolbar from `lg`, where the grid it acts on is.
     "event-calendar-density" => %w[lg:flex],
@@ -511,7 +511,10 @@ RSpec.describe "reverse parity" do
       sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)
       sm:items-start sm:px-1.5 pt-1
       group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell)
-    ],
+    ] +
+      # With `day_action:` the cell measures itself, so a narrow head folds its
+      # faces to make room for the "+" beside the number (`HEAD_FOLD_CLASS`).
+      %w[@container/day],
     "event-calendar-day-number" => %w[
       group-data-[outside]/day:text-muted-foreground
       group-data-[today]/day:bg-primary group-data-[today]/day:font-semibold
