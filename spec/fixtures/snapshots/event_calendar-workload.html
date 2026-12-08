@@ -3,6 +3,59 @@
 <div data-slot="event-calendar-title" class="min-w-0 text-base leading-none font-semibold sm:text-lg" role="status" aria-live="polite" data-shadcn--event-calendar-target="title">August 2026
 </div>
 <div data-slot="event-calendar-nav" class="flex min-w-0 flex-wrap items-center gap-1">
+<div role="group" aria-label="Show the month as" data-slot="event-calendar-view-switch" class="hidden lg:flex">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<button data-slot="button" data-variant="outline" data-size="icon-sm" aria-current="true" data-value="grid" type="button" data-action="click-&gt;shadcn--event-calendar#changeView" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&#39;size-&#39;])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 size-8 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground rounded-r-none">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-layout-grid">
+<rect width="7" height="7" x="3" y="3" rx="1"/>
+<rect width="7" height="7" x="14" y="3" rx="1"/>
+<rect width="7" height="7" x="14" y="14" rx="1"/>
+<rect width="7" height="7" x="3" y="14" rx="1"/>
+</svg>
+<span class="sr-only">Grid
+</span>
+</button>
+</span>
+<div data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Grid
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</div>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<button data-slot="button" data-variant="outline" data-size="icon-sm" aria-current="false" data-value="rows" type="button" data-action="click-&gt;shadcn--event-calendar#changeView" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&#39;size-&#39;])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 size-8 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground rounded-l-none border-l-0 rounded-r-none">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-rows-3">
+<rect width="18" height="18" x="3" y="3" rx="2"/>
+<path d="M21 9H3"/>
+<path d="M21 15H3"/>
+</svg>
+<span class="sr-only">Rows
+</span>
+</button>
+</span>
+<div data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Rows
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</div>
+</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
+<button data-slot="button" data-variant="outline" data-size="sm" aria-current="false" data-value="hours" type="button" data-action="click-&gt;shadcn--event-calendar#changeView" class="inline-flex shrink-0 items-center justify-center text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&#39;size-&#39;])]:size-4 border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50 h-8 gap-1.5 rounded-md px-3 has-[&gt;svg]:px-2.5 aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground rounded-l-none border-l-0">Timeline
+</button>
+</span>
+<div data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95">Timeline
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</div>
+</span>
+</div>
 <span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
 <span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focus-&gt;shadcn--tooltip#show blur-&gt;shadcn--tooltip#hide" class="flex">
 <div data-slot="dropdown-menu" style="display:contents" data-controller="shadcn--dropdown-menu" data-shadcn--dropdown-menu-open-value="false" data-shadcn--dropdown-menu-side-value="bottom" data-shadcn--dropdown-menu-align-value="start" data-shadcn--dropdown-menu-side-offset-value="4" data-shadcn--dropdown-menu-align-offset-value="0" data-shadcn--dropdown-menu-loop-value="false">
@@ -47,39 +100,6 @@
 </svg>
 </span>
 </span>Daily
-</div>
-</div>
-<div data-slot="dropdown-menu-label" class="px-2 py-1.5 text-sm font-medium data-[inset]:pl-8">Show the month as
-</div>
-<div data-slot="dropdown-menu-separator" class="-mx-1 my-1 h-px bg-border">
-</div>
-<div data-slot="dropdown-menu-radio-group" role="group">
-<div data-slot="dropdown-menu-radio-item" role="menuitemradio" tabindex="-1" aria-checked="true" data-value="grid" data-state="checked" data-shadcn--dropdown-menu-target="item" data-action="click-&gt;shadcn--dropdown-menu#select pointerenter-&gt;shadcn--dropdown-menu#pointerenter click-&gt;shadcn--event-calendar#changeView" class="relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pr-2 pl-8 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&#39;size-&#39;])]:size-4">
-<span class="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
-<span data-slot="dropdown-menu-radio-item-indicator">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle size-2 fill-current">
-<circle cx="12" cy="12" r="10"/>
-</svg>
-</span>
-</span>Grid
-</div>
-<div data-slot="dropdown-menu-radio-item" role="menuitemradio" tabindex="-1" aria-checked="false" data-value="rows" data-state="unchecked" data-shadcn--dropdown-menu-target="item" data-action="click-&gt;shadcn--dropdown-menu#select pointerenter-&gt;shadcn--dropdown-menu#pointerenter click-&gt;shadcn--event-calendar#changeView" class="relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pr-2 pl-8 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&#39;size-&#39;])]:size-4">
-<span class="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
-<span data-slot="dropdown-menu-radio-item-indicator" hidden="hidden">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle size-2 fill-current">
-<circle cx="12" cy="12" r="10"/>
-</svg>
-</span>
-</span>Rows
-</div>
-<div data-slot="dropdown-menu-radio-item" role="menuitemradio" tabindex="-1" aria-checked="false" data-value="hours" data-state="unchecked" data-shadcn--dropdown-menu-target="item" data-action="click-&gt;shadcn--dropdown-menu#select pointerenter-&gt;shadcn--dropdown-menu#pointerenter click-&gt;shadcn--event-calendar#changeView" class="relative flex cursor-default items-center gap-2 rounded-sm py-1.5 pr-2 pl-8 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*=&#39;size-&#39;])]:size-4">
-<span class="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
-<span data-slot="dropdown-menu-radio-item-indicator" hidden="hidden">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle size-2 fill-current">
-<circle cx="12" cy="12" r="10"/>
-</svg>
-</span>
-</span>Timeline
 </div>
 </div>
 <div data-slot="dropdown-menu-label" class="px-2 py-1.5 text-sm font-medium data-[inset]:pl-8">Group by

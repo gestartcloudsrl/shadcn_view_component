@@ -272,7 +272,14 @@ module Shadcn
       # chip is drawn, never how many there are. In rows it is always the
       # whole chip: the switch is not drawn and the tokens act outside rows.
       DENSITIES = %i[mini compact extended].freeze
-      DENSITY_ICONS = { mini: "list", compact: "layout-grid", extended: "rows-3" }.freeze
+      # How tall a chip is: one line, folded, unfolded.
+      DENSITY_ICONS = { mini: "list", compact: "fold-vertical", extended: "unfold-vertical" }.freeze
+      # The view switch's: the grid and the rows as they look. They were the
+      # density's once, which took the fold to leave them to the views. A view
+      # with none is named.
+      VIEW_ICONS = { grid: "layout-grid", rows: "rows-3" }.freeze
+      # The pressed one reads as the density's pressed segment does.
+      VIEW_SWITCH_ITEM_CLASS = "aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground"
       DENSITY_TOKENS =
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:flex-row " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:items-center " \
@@ -1076,6 +1083,7 @@ module Shadcn
           safe_join([
             (toolbar_content if toolbar_content?),
             (density_switch if density_switch?),
+            (view_switch if view_switch?),
             *reading_controls,
             (preferences_dialog if preferences?),
             (legend_dialog if legend.any? || legend_content?),
@@ -1186,7 +1194,8 @@ module Shadcn
           end
           dropdown.with_menu_content(class: "w-56") do
             # One period offered is no choice: the panel starts at its views.
-            safe_join([ (period_options if periods.size > 1), (view_options if view_choices.size > 1),
+            # The views are on the toolbar (`view_switch`) where it is drawn.
+            safe_join([ (period_options if periods.size > 1), (view_options if view_options?),
                         *reading_options,
                         (preferences_item if preferences?) ].compact)
           end
@@ -1230,6 +1239,45 @@ module Shadcn
             safe_join(view_choices.map { |name| view_option(name) })
           end
         ])
+      end
+
+      def view_options? = view_choices.size > 1 && !view_switch?
+
+      # The month's views beside the options rather than inside them: one
+      # icon each, named by a Tooltip, the current one pressed. Links where
+      # `view_url:` gives them, as what a view changes the server renders;
+      # the controller's `changeView` otherwise. Only beside the options
+      # panel, in the readings that draw one. Not below `lg`, where the grid
+      # is drawn as rows anyway (`view`), so the switch would change nothing.
+      def view_switch? = view_choices.size > 1 && options_panel?
+
+      def view_switch
+        last = view_choices.size - 1
+        tag.div(
+          safe_join(view_choices.each_with_index.map { |name, index| view_switch_item(name, index, last) }),
+          role: "group", "aria-label": view_heading,
+          "data-slot": "event-calendar-view-switch", class: "hidden lg:flex"
+        )
+      end
+
+      def view_switch_item(name, index, last)
+        label = shadcn_t("event_calendar.view.#{name}")
+        icon = VIEW_ICONS[name.to_sym]
+        href = view_url&.call(name)
+        current = name.to_sym == view.to_sym
+        rounding = [ ("rounded-l-none border-l-0" if index.positive?), ("rounded-r-none" if index < last) ]
+        button = Button::Component.new(
+          variant: :outline, size: (icon ? :"icon-sm" : :sm),
+          class: [ VIEW_SWITCH_ITEM_CLASS, *rounding ].compact.join(" "),
+          "aria-current": current.to_s, "data-value": name,
+          **(href ? { as: :a, href: } : { type: "button", "data-action": "click->shadcn--event-calendar#changeView" })
+        )
+        content = icon ? safe_join([ render(Icon::Component.new(icon, "aria-hidden": "true")), tag.span(label, class: "sr-only") ]) : label
+
+        render(Tooltip::Component.new(as: :span)) do |tooltip|
+          tooltip.with_trigger(as: :span, type: nil, class: "flex") { render(button) { content } }
+          tooltip.with_tooltip_content { label }
+        end
       end
 
       def view_option(name)
@@ -1378,6 +1426,10 @@ module Shadcn
       # and is not here; these are the ones only one of them can act on — which
       # is what stopped two of them being drawn where they did nothing.
       def reading_controls = []
+
+      # Whether `reading_controls` holds the options panel: a predicate apart,
+      # as the panel asks `view_switch?` while it is drawn.
+      def options_panel? = false
 
       # Only where a day stacks chips: the workload month and week.
       def density_reading? = false

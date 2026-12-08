@@ -213,6 +213,8 @@ module Shadcn
 
         def reading_controls = [ view_panel ]
 
+        def options_panel? = true
+
         # Whether there is a shape to choose. Without one the trigger does not
         # name the shape and the panel does not ask: a question with one
         # answer is still a mention of the answers it does not have.

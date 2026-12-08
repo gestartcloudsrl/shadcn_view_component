@@ -456,6 +456,12 @@ RSpec.describe "reverse parity" do
     ],
     # `density:`'s switch: on the toolbar from `lg`, where the grid it acts on is.
     "event-calendar-density" => %w[lg:flex],
+    # The month's views on the toolbar, from `lg` as the grid is rows below.
+    "event-calendar-view-switch" => %w[lg:flex],
+    # Its two Buttons, each in a Tooltip and so not a ButtonGroup's direct
+    # children: they join themselves, and the current one reads as pressed.
+    "button" => %w[aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground
+                   border-l-0 rounded-l-none rounded-r-none],
     # A chip's "+n" Tooltip: the whole crew, as the day's "+n" names the
     # absent, a full name to a line up to 16rem.
     "event-calendar-day-people-roll" => %w[max-w-64],

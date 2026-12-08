@@ -572,9 +572,12 @@ RSpec.describe "Event calendar", :js do
       open_panel
 
       expect(page.all("[data-slot=dropdown-menu-label]").map(&:text))
-        .to eq([ "Show", "Show the month as", "Group by" ])
+        .to eq([ "Show", "Group by" ])
       expect(page.all("[data-slot=dropdown-menu-radio-item]").map(&:text))
-        .to eq([ "Monthly", "Weekly", "Daily", "Grid", "Rows", "Timeline", "By assignee", "By event" ])
+        .to eq([ "Monthly", "Weekly", "Daily", "By assignee", "By event" ])
+      # The month's views are on the toolbar instead, beside the panel.
+      expect(page.all("#{calendar} [data-slot=event-calendar-view-switch] [data-value]").map { |item| item["data-value"] })
+        .to eq(%w[grid rows hours])
     end
 
     # A day has one arrangement, so the monthly question goes; the grouping

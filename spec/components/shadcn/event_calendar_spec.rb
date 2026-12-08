@@ -3220,6 +3220,56 @@ RSpec.describe Shadcn::EventCalendar::Component do
   # questions, with the fields that do not apply to the current set `hidden` and
   # `disabled`. Showing and hiding them as the answers change is the
   # controller's, and `spec/system/event_calendar_spec.rb`'s to prove.
+  # The month's views sit on the toolbar, beside the options panel: an icon
+  # each, named by a tooltip, the current one pressed.
+  describe "the view switch" do
+    def switch = painted.at_css("[data-slot=event-calendar-view-switch]")
+
+    def render_switch(**options)
+      render_inline(described_class.new(month: Date.new(2026, 8, 1), reading: :workload,
+                                        views: { monthly: %i[grid rows] }, **options))
+    end
+
+    it "draws the month's views as links, the current one pressed", :aggregate_failures do
+      render_switch(arrangement: :rows, view_url: ->(name) { "/calendar?view=#{name}" })
+
+      links = switch.css("a[data-value]")
+      expect(links.map { |link| [ link["data-value"], link["href"], link["aria-current"] ] })
+        .to eq([ [ "grid", "/calendar?view=grid", "false" ], [ "rows", "/calendar?view=rows", "true" ] ])
+      expect(links.map { |link| link.at_css("svg")["class"] }).to eq([ "lucide lucide-layout-grid", "lucide lucide-rows-3" ])
+      expect(switch.css("[data-slot=tooltip-content]").map { |tip| tip.text.squish }).to eq(%w[Grid Rows])
+      expect(switch["aria-label"]).to eq("Show the month as")
+    end
+
+    # The grid and the rows icons are the views' alone: the density folds.
+    it "leaves the grid and the rows icons to the views, the density folding", :aggregate_failures do
+      render_switch(density: :compact)
+
+      density = painted.css("[data-slot=event-calendar-density] svg").map { |icon| icon["class"] }
+      expect(density).to eq([ "lucide lucide-list", "lucide lucide-fold-vertical", "lucide lucide-unfold-vertical" ])
+    end
+
+    it "leaves the views out of the options panel" do
+      render_switch
+
+      expect(painted.css("[role=menuitemradio]").map { |item| item.text.squish }).not_to include("Grid", "Rows")
+    end
+
+    it "hands the views to the controller without a view_url" do
+      render_switch
+
+      expect(switch.css("button[data-value]").map { |button| button["data-action"] })
+        .to all(eq("click->shadcn--event-calendar#changeView"))
+    end
+
+    it "draws no switch with one view, and asks none in the panel", :aggregate_failures do
+      render_switch(views: { monthly: %i[grid] })
+
+      expect(switch).to be_nil
+      expect(painted.css("[role=menuitemradio]").map { |item| item.text.squish }).not_to include("Grid")
+    end
+  end
+
   describe "preferences" do
     let(:prefix) { "data-shadcn--event-calendar-preferences" }
     let(:form) { painted.at_css("form") }

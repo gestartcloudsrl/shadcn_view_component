@@ -188,6 +188,8 @@ module Shadcn
 
         def reading_controls = [ view_panel ]
 
+        def options_panel? = true
+
         # Not in rows: a row of chips scrolls sideways, and only the whole
         # chip reads there. The rows the grid falls back to below `lg` are
         # covered by the tokens, which act only outside rows.
