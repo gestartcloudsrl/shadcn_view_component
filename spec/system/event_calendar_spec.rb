@@ -528,17 +528,15 @@ RSpec.describe "Event calendar", :js do
     # one you picked — `view_url:` is handed `:rows`, and the host is what
     # remembers it was the week's rows rather than the month's.
     it "switches the week to rows and keeps them across a step", :aggregate_failures do
-      open_panel
-      expect(page.all("[data-slot=dropdown-menu-label]").map(&:text))
-        .to eq([ "Show", "Show the week as", "Show each job as" ])
+      expect(page).to have_css("#{calendar} [data-slot=event-calendar-view-switch][aria-label='Show the week as']")
 
-      find("[data-slot=dropdown-menu-radio-item][data-value=rows]").click
-      expect(page).to have_css("#{calendar} [data-slot=dropdown-menu-trigger]", text: "Weekly · Rows")
+      find("#{calendar} [data-slot=event-calendar-view-switch] [data-value=rows]").click
+      expect(page).to have_css("#{calendar} [data-slot=event-calendar-view-switch] [data-value=rows][aria-current=true]")
       expect(all("#{calendar} [data-slot=event-calendar-day]").size).to eq(7)
 
       find("#{calendar} [data-slot=event-calendar-nav] [aria-label='Go to the Next Week']").click
       expect(page).to have_css("#{calendar} [data-slot=event-calendar-title]", text: "10 – 16 August 2026")
-      expect(page).to have_css("#{calendar} [data-slot=dropdown-menu-trigger]", text: "Weekly · Rows")
+      expect(page).to have_css("#{calendar} [data-slot=event-calendar-view-switch] [data-value=rows][aria-current=true]")
     end
   end
 
@@ -558,8 +556,7 @@ RSpec.describe "Event calendar", :js do
     end
 
     it "swaps which one on the server", :aggregate_failures do
-      open_panel
-      find("[data-slot=dropdown-menu-radio-item][data-value=assignees]").click
+      find("#{calendar} [data-slot=event-calendar-group-switch] [data-value=assignees]").click
 
       expect(page).to have_css("#{calendar} [data-slot=event-calendar-day-assignee]")
       expect(page).to have_no_css("#{calendar} [data-slot=event-calendar-day-item]", visible: :all)
@@ -571,13 +568,13 @@ RSpec.describe "Event calendar", :js do
     it "narrows from the period to the question the view has", :aggregate_failures do
       open_panel
 
-      expect(page.all("[data-slot=dropdown-menu-label]").map(&:text))
-        .to eq([ "Show", "Group by" ])
-      expect(page.all("[data-slot=dropdown-menu-radio-item]").map(&:text))
-        .to eq([ "Monthly", "Weekly", "Daily", "By assignee", "By event" ])
-      # The month's views are on the toolbar instead, beside the panel.
+      expect(page.all("[data-slot=dropdown-menu-label]").map(&:text)).to eq([ "Show" ])
+      expect(page.all("[data-slot=dropdown-menu-radio-item]").map(&:text)).to eq(%w[Monthly Weekly Daily])
+      # The month's views and the grouping are on the toolbar instead.
       expect(page.all("#{calendar} [data-slot=event-calendar-view-switch] [data-value]").map { |item| item["data-value"] })
         .to eq(%w[grid rows hours])
+      expect(page.all("#{calendar} [data-slot=event-calendar-group-switch] [data-value]").map { |item| item["data-value"] })
+        .to eq(%w[events assignees])
     end
 
     # A day has one arrangement, so the monthly question goes; the grouping
@@ -601,10 +598,11 @@ RSpec.describe "Event calendar", :js do
       open_panel
 
       expect(page.all("[data-slot=dropdown-menu-label]").map(&:text))
-        .to eq([ "Show", "Show the day as", "Show each job as", "Group by" ])
+        .to eq([ "Show", "Show the day as", "Show each job as" ])
       expect(page.all("[data-slot=dropdown-menu-radio-item]").map(&:text))
-        .to eq([ "Monthly", "Weekly", "Daily", "Timeline only", "List only", "Timeline and list",
-                 "Chips", "Bars", "By assignee", "By event" ])
+        .to eq([ "Monthly", "Weekly", "Daily", "Timeline only", "List only", "Timeline and list", "Chips", "Bars" ])
+      # The grouping is on the toolbar, as on the month.
+      expect(page).to have_css("#{calendar} [data-slot=event-calendar-group-switch]")
     end
 
     # And it goes again when there is no axis for it to decide, which is the
@@ -622,7 +620,7 @@ RSpec.describe "Event calendar", :js do
       open_panel
 
       expect(page.all("[data-slot=dropdown-menu-label]").map(&:text))
-        .to eq([ "Show", "Show the day as", "Group by" ])
+        .to eq([ "Show", "Show the day as" ])
     end
 
     # The period and the view are two questions, and the answer to one has to
@@ -647,8 +645,7 @@ RSpec.describe "Event calendar", :js do
     end
 
     it "carries the month across to the hours view" do
-      open_panel
-      find("[data-slot=dropdown-menu-radio-item][data-value=hours]").click
+      find("#{calendar} [data-slot=event-calendar-view-switch] [data-value=hours]").click
 
       expect(page).to have_css("#{calendar} [data-slot=event-calendar-ruler]")
     end
@@ -842,8 +839,7 @@ RSpec.describe "Event calendar", :js do
       end
 
       it "lays it out as rows once it is", :aggregate_failures do
-        open_panel
-        find("[data-slot=dropdown-menu-radio-item][data-value=rows]").click
+        find("#{calendar} [data-slot=event-calendar-view-switch] [data-value=rows]").click
 
         expect(page).to have_css("#{calendar}[data-arrangement=rows]")
         expect(display_of(week)).to eq("contents")
@@ -1318,7 +1314,7 @@ RSpec.describe "Event calendar", :js do
 
           lines = page.evaluate_script(<<~JS)
             new Set(Array.from(document.querySelector("[data-slot=event-calendar-nav]").children)
-              .filter((control) => control.getClientRects().length)
+              .filter((control) => control.getClientRects().length && control.getAttribute("aria-hidden") !== "true")
               .map((control) => Math.round(control.getBoundingClientRect().top))).size
           JS
           expect(lines).to eq(1)
@@ -1326,18 +1322,17 @@ RSpec.describe "Event calendar", :js do
       end
     end
 
-    # The word goes below `sm` and the button is the panel trigger's 32px
-    # square, its icon centred; at a desktop width the word is back.
-    it "draws the legend's button as an icon on a phone and with its word on a desktop", :aggregate_failures do
+    # An icon at every width, the 32px square the gear is, its icon centred;
+    # the word is its name and its tooltip.
+    it "draws the legend's button as an icon on a phone and on a desktop", :aggregate_failures do
       measure = <<~JS
         (() => {
           const button = [...document.querySelectorAll("[data-slot=event-calendar-nav] [data-slot=dialog-trigger]")]
-                           .find((trigger) => trigger.textContent.trim() === "Legend")
+                           .find((trigger) => trigger.querySelector(".sr-only")?.textContent.trim() === "Legend")
           const [box, icon] = [button.getBoundingClientRect(), button.querySelector("svg").getBoundingClientRect()]
           return { width: Math.round(box.width), height: Math.round(box.height),
                    offset: Math.round((icon.left + icon.width / 2) - (box.left + box.width / 2)),
-                   word: button.querySelector("span").getClientRects().length > 0 &&
-                         getComputedStyle(button.querySelector("span")).position !== "absolute",
+                   word: getComputedStyle(button.querySelector(".sr-only")).position !== "absolute",
                    name: button.computedName ?? button.textContent.trim() }
         })()
       JS
@@ -1348,8 +1343,8 @@ RSpec.describe "Event calendar", :js do
         phone = page.evaluate_script(measure)
 
         expect(phone.slice("width", "height", "offset", "word")).to eq("width" => 32, "height" => 32, "offset" => 0, "word" => false)
-        expect(find("#{calendar} [data-slot=event-calendar-nav] [data-slot=dialog-trigger]", text: "Legend").native.accessible_name)
-          .to eq("Legend")
+        expect(find("#{calendar} [data-slot=event-calendar-nav] [data-slot=dialog-trigger]").native.accessible_name)
+          .to start_with("Legend")
       end
 
       page.driver.browser.manage.window.resize_to(1400, 1000)
@@ -1357,8 +1352,7 @@ RSpec.describe "Event calendar", :js do
       wait_for_stimulus
       desktop = page.evaluate_script(measure)
 
-      expect(desktop["word"]).to be(true)
-      expect(desktop["width"]).to be > 32
+      expect(desktop.slice("width", "height", "offset", "word")).to eq("width" => 32, "height" => 32, "offset" => 0, "word" => false)
     end
 
     it "keeps every control whole, wrapping onto lines of its own" do
@@ -1371,7 +1365,9 @@ RSpec.describe "Event calendar", :js do
             .filter((control) => control.getClientRects().length)
             .map((control) => Math.round(control.getBoundingClientRect().height))
         JS
-        expect(sizes.size).to eq(4)
+        # The grouping's two, the arrows and Today: the views and the
+        # density are not on a phone, the panel is.
+        expect(sizes.size).to eq(6)
         expect(sizes).to all(eq(32))
       end
     end
@@ -2963,7 +2959,7 @@ RSpec.describe "Event calendar", :js do
       page.send_keys(:escape)
 
       expect(page).to have_no_css(dialog, visible: :visible)
-      expect(page.evaluate_script("document.activeElement.textContent.trim()")).to eq("Legend")
+      expect(page.evaluate_script("document.activeElement.querySelector('.sr-only')?.textContent.trim()")).to eq("Legend")
     end
 
     # Two dialogs of the calendar's, each a layer of its own: Escape closes the

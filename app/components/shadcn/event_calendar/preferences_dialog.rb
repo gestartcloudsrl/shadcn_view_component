@@ -41,6 +41,11 @@ module Shadcn
       LIMIT_PLACEHOLDER = "#"
       LIMIT_PROBES = [ 23, 45 ].freeze
       PREFERENCES_CONTENT_CLASS = "max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)]"
+      # The head as an alert dialog's (a deletion's): the gear in a tinted
+      # circle on the left, the title and what it is for beside it.
+      PREFERENCES_HEADER_CLASS = "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 text-left"
+      PREFERENCES_MEDIA_CLASS = "row-span-2 inline-flex size-12 items-center justify-center rounded-full " \
+                                "bg-primary/10 text-primary [&>svg]:size-6"
       PREFERENCES_FORM_CLASS = "flex min-h-0 flex-col gap-4"
       # `-m-1 p-1`: a scroller clips what overflows it, and the radios'
       # focus ring is 3px outside them.
@@ -173,9 +178,11 @@ module Shadcn
           # row that gives (`minmax(0,1fr)`, since a grid row will not shrink
           # below its content otherwise).
           dialog.with_dialog_content(class: PREFERENCES_CONTENT_CLASS) do |content|
-            content.with_header do |header|
-              header.with_title { shadcn_t("event_calendar.preferences.title") }
-              header.with_description { shadcn_t("event_calendar.preferences.description") }
+            content.with_header(class: PREFERENCES_HEADER_CLASS) do |header|
+              header.with_title(class: "col-start-2 text-xl") { shadcn_t("event_calendar.preferences.title") }
+              header.with_description(class: "col-start-2") { shadcn_t("event_calendar.preferences.description") }
+              tag.span(render(Icon::Component.new("settings", "aria-hidden": "true")),
+                       "data-slot": "event-calendar-preferences-media", class: "#{PREFERENCES_MEDIA_CLASS} col-start-1 row-start-1")
             end
             preferences_form
           end

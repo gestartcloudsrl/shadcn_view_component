@@ -10,6 +10,8 @@ module Shadcn
     # is one menu, so the two cannot drift apart in what they call things.
     module Groupings
       GROUPINGS = %i[assignees events].freeze
+      # The grouping switch's: the jobs as a list, the people on them.
+      GROUP_ICONS = { events: "clipboard-list", assignees: "users" }.freeze
 
       def self.included(base) = base.attr_reader(:group, :group_url)
 
@@ -29,7 +31,20 @@ module Shadcn
 
       def grouping_label = shadcn_t("event_calendar.group.#{group}")
 
+      # On the toolbar beside the options panel, where a reading draws one:
+      # the jobs first, as the calendar opens on them.
+      def group_switch? = options_panel?
+
+      def group_switch
+        toolbar_switch(slot: "event-calendar-group-switch", label: shadcn_t("event_calendar.group.label"),
+                       choices: GROUPINGS.reverse, current: group, key: "group", icons: GROUP_ICONS,
+                       url: group_url, action: "regroup")
+      end
+
+      # The panel's, where no switch is drawn.
       def grouping_items
+        return if group_switch?
+
         safe_join([
           render(DropdownMenu::Label::Component.new) { shadcn_t("event_calendar.group.label") },
           render(DropdownMenu::Separator::Component.new),

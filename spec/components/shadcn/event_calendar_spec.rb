@@ -1410,7 +1410,7 @@ RSpec.describe Shadcn::EventCalendar::Component do
       trigger = nav.at_css("[data-slot=dialog-trigger]")
 
       expect(trigger.at_css("svg.lucide-info")).not_to be_nil
-      expect(trigger.at_css("span").text).to eq("Legend")
+      expect(trigger.at_css("span.sr-only").text).to eq("Legend")
       expect(trigger.parent["data-slot"]).to eq("dialog")
       expect(trigger.parent.parent).to eq(nav)
       expect(doc.at_css("[data-slot=dialog-title]").text).to eq("Legend")
@@ -1427,13 +1427,15 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(content["data-host"]).to eq("yes")
     end
 
-    # The word goes on a phone and the name stays; the button becomes the 32px
-    # square the panel's trigger is.
-    it "keeps only the icon below sm, with the word still its name", :aggregate_failures do
+    # An icon beside the gear, its word read out and shown by a tooltip.
+    it "is an icon named by its tooltip", :aggregate_failures do
       trigger = calendar_with(legend).at_css("[data-slot=event-calendar-nav] [data-slot=dialog-trigger]")
 
-      expect(trigger.at_css("span")["class"]).to eq("max-sm:sr-only")
-      expect(trigger["class"].split).to include("h-8", "max-sm:size-8")
+      expect(trigger.at_css("svg.lucide-info")).to be_present
+      expect(trigger.at_css("span.sr-only").text).to eq("Legend")
+      expect(trigger.at_css("[data-slot=tooltip-trigger]")).to be_present
+      expect(trigger.at_css("[data-slot=tooltip-content]").text.squish).to eq("Legend")
+      expect(trigger["class"].split).to include("size-8")
     end
 
     it "lists each entry with its colour, the swatch hidden from assistive technology", :aggregate_failures do
@@ -1478,7 +1480,7 @@ RSpec.describe Shadcn::EventCalendar::Component do
       doc = calendar_with_content(nil)
       body = doc.at_css("[data-slot=event-calendar-legend-content]")
 
-      expect(doc.at_css("[data-slot=event-calendar-nav] [data-slot=dialog-trigger] span").text).to eq("Legend")
+      expect(doc.at_css("[data-slot=event-calendar-nav] [data-slot=dialog-trigger] span.sr-only").text).to eq("Legend")
       expect(doc.at_css("[data-slot=dialog-title]").text).to eq("Legend")
       expect(body.at_css("p.host-note").text).to eq("Ask the office.")
       expect(doc.at_css("[data-slot=event-calendar-legend-list]")).to be_nil
@@ -2296,21 +2298,21 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(parts("event-calendar-title").first.text).to eq("3 – 9 August 2026")
     end
 
-    it "asks how to show the week, offering rows and the timeline", :aggregate_failures do
-      labels = painted.css("[data-slot=dropdown-menu-label]").map(&:text)
-      views = painted.css("[data-slot=dropdown-menu-radio-item]").map { |item| item["data-value"] }
+    # The week's views on the toolbar's switch, as the month's.
+    it "asks how to show the week on the switch, offering rows and the timeline", :aggregate_failures do
+      switch = parts("event-calendar-view-switch").first
 
-      expect(labels).to include("Show the week as")
-      expect(views).to include("rows", "hours")
-      expect(views).not_to include("grid")
+      expect(switch["aria-label"]).to eq("Show the week as")
+      expect(switch.css("[data-value]").map { |item| item["data-value"] }).to eq(%w[rows hours])
     end
 
-    it "checks the timeline and says so on the trigger", :aggregate_failures do
+    it "presses the timeline on the switch and checks the week in the panel", :aggregate_failures do
       checked = painted.css("[data-slot=dropdown-menu-radio-item][data-state=checked]")
                        .map { |item| item["data-value"] }
+      current = parts("event-calendar-view-switch").first.at_css("[aria-current=true]")
 
-      expect(checked).to include("weekly", "hours")
-      expect(parts("dropdown-menu-trigger").first.text.squish).to eq("Weekly · Timeline · Chips")
+      expect(checked).to include("weekly")
+      expect(current["data-value"]).to eq("hours")
     end
 
     context "with a week that crosses a month" do
@@ -2551,11 +2553,14 @@ RSpec.describe Shadcn::EventCalendar::Component do
       painted.css("[data-slot=dropdown-menu-radio-item]").map { |item| item["data-value"] }
     end
 
+    # The views of the period drawn sit on the toolbar's switch.
+    def switch_values = painted.css("[data-slot=event-calendar-view-switch] [data-value]").map { |item| item["data-value"] }
+
     def headings = painted.css("[data-slot=dropdown-menu-label]").map { |label| label.text.strip }
 
-    it "offers only the views given, in the gem's order" do
-      expect(panel_values(reading: :workload, views: %i[hours grid]).first(5))
-        .to eq(%w[monthly weekly daily grid hours])
+    it "offers only the views given, in the gem's order", :aggregate_failures do
+      expect(panel_values(reading: :workload, views: %i[rows grid hours]).first(3)).to eq(%w[monthly weekly daily])
+      expect(switch_values).to eq(%w[grid rows hours])
     end
 
     it "stops asking the view of a month left with one" do
@@ -2572,8 +2577,9 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(panel_values(reading: :weekly, views: %i[grid hours])).not_to include("rows", "hours")
     end
 
-    it "ignores unknown names, and none left is every view" do
-      expect(panel_values(reading: :workload, views: %i[timeline])).to include("grid", "rows", "hours")
+    it "ignores unknown names, and none left is every view", :aggregate_failures do
+      expect(panel_values(reading: :workload, views: %i[timeline])).to include("weekly", "daily")
+      expect(switch_values).to eq(%w[grid rows hours])
     end
 
     it "tells the dialog's period which view it is drawn in when it has one", :aggregate_failures do
@@ -2586,11 +2592,12 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(painted.css("form [role=radio][data-value=rows]")).to be_empty
     end
 
+    # The month is the one period left, so the dialog asks none and sends it.
     it "starts the dialog on an offered set when the reading draws one that is not" do
       render_inline(described_class.new(month: Date.new(2026, 8, 1), reading: :hours, views: %i[grid],
                                         preferences: :host, preferences_save_url: "/prefs"))
 
-      expect(painted.at_css(%(form [role=radio][data-value=monthly]))["aria-checked"]).to eq("true")
+      expect(painted.at_css(%(form input[name="preferences[period]"]))["value"]).to eq("monthly")
     end
   end
 
@@ -3241,12 +3248,52 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(switch["aria-label"]).to eq("Show the month as")
     end
 
-    # The grid and the rows icons are the views' alone: the density folds.
+    # The grid and the rows icons are the views' alone: the density grows from lines to a block.
     it "leaves the grid and the rows icons to the views, the density folding", :aggregate_failures do
       render_switch(density: :compact)
 
       density = painted.css("[data-slot=event-calendar-density] svg").map { |icon| icon["class"] }
-      expect(density).to eq([ "lucide lucide-list", "lucide lucide-fold-vertical", "lucide lucide-unfold-vertical" ])
+      expect(density).to eq([ "lucide lucide-list", "lucide lucide-stretch-horizontal", "lucide lucide-rectangle-horizontal" ])
+    end
+
+    it "draws the grouping beside the views, the jobs first, and leaves it out of the panel", :aggregate_failures do
+      render_switch(group: :assignees, group_url: ->(cut) { "/calendar?group=#{cut}" })
+
+      group = painted.at_css("[data-slot=event-calendar-group-switch]")
+      expect(group.css("a[data-value]").map { |link| [ link["data-value"], link["href"], link["aria-current"] ] })
+        .to eq([ [ "events", "/calendar?group=events", "false" ], [ "assignees", "/calendar?group=assignees", "true" ] ])
+      expect(group.css("svg").map { |icon| icon["class"] }).to eq([ "lucide lucide-clipboard-list", "lucide lucide-users" ])
+      expect(group.css("[data-slot=tooltip-content]").map { |tip| tip.text.squish }).to eq([ "By event", "By assignee" ])
+      expect(painted.css("[role=menuitemradio]").map { |item| item.text.squish }).not_to include("By event", "By assignee")
+    end
+
+    context "with nothing left in the options panel" do
+      before do
+        render_switch(views: { monthly: %i[grid rows], weekly: [], daily: [] }, chip_limit: false,
+                      preferences: :host, preferences_save_url: "/prefs")
+      end
+
+      it "makes the gear open the preferences, with no menu", :aggregate_failures do
+        gear = painted.at_css("[data-slot=event-calendar-preferences-button]")
+
+        expect(gear["data-action"]).to eq("click->shadcn--event-calendar#openPreferences")
+        expect(gear.at_css("svg.lucide-settings")).to be_present
+        expect(painted.css("[data-slot=event-calendar-nav] [aria-haspopup=menu]")).to be_empty
+      end
+
+      # As a deletion's alert dialog: the gear in a tinted circle, beside the title.
+      it "heads the preferences with the gear in a tinted circle", :aggregate_failures do
+        media = painted.at_css("[data-slot=dialog-header] [data-slot=event-calendar-preferences-media]")
+
+        expect(media.at_css("svg.lucide-settings")).to be_present
+        expect(media["class"]).to include("rounded-full", "bg-primary/10", "text-primary")
+      end
+    end
+
+    it "draws no gear with nothing in the panel and no preferences" do
+      render_switch(views: { monthly: %i[grid rows], weekly: [], daily: [] }, chip_limit: false)
+
+      expect(painted.css("[data-slot=event-calendar-preferences-button], [data-slot=event-calendar-nav] [aria-haspopup=menu]")).to be_empty
     end
 
     it "leaves the views out of the options panel" do
@@ -3260,6 +3307,40 @@ RSpec.describe Shadcn::EventCalendar::Component do
 
       expect(switch.css("button[data-value]").map { |button| button["data-action"] })
         .to all(eq("click->shadcn--event-calendar#changeView"))
+    end
+
+    # The words show while the header has room, and are read out once it
+    # has not: the header is the container they measure.
+    it "words the switches by the header's room", :aggregate_failures do
+      render_switch(density: :compact)
+
+      labels = painted.css("[data-slot=event-calendar-view-switch] a > span, " \
+                           "[data-slot=event-calendar-view-switch] button > span, " \
+                           "[data-slot=event-calendar-density] [data-slot=toggle-group-item] > span")
+      expect(labels.map { |label| label["class"] }.uniq).to eq([ "@max-[50rem]/calendar-header:sr-only" ])
+      expect(labels.map(&:text)).to include("Grid", "Rows", "Mini", "Compact", "Extended")
+      expect(painted.at_css("[data-slot=event-calendar-header]")["class"]).to include("@container/calendar-header")
+    end
+
+    # The grouping, the views and the density, then a rule, then the help and
+    # the options, then the arrows with Today between them.
+    it "orders the toolbar, with a rule before the help and the options" do
+      render_switch(density: :compact, legend: [ { color: :blue, label: "Job" } ], preferences: :host,
+                    preferences_save_url: "/prefs")
+
+      slots = painted.at_css("[data-slot=event-calendar-nav]").element_children.map do |child|
+        child["data-slot"] || child.at_css("[data-slot]")&.[]("data-slot")
+      end
+      expect(slots.compact.uniq).to eq(%w[event-calendar-group-switch event-calendar-view-switch
+                                          event-calendar-density event-calendar-nav-rule dialog tooltip button])
+    end
+
+    it "draws no arrows and no Today with step_nav: false", :aggregate_failures do
+      render_switch(step_nav: false)
+
+      nav = painted.at_css("[data-slot=event-calendar-nav]")
+      expect(nav.css("[data-action*='#previous'], [data-action*='#next'], [data-action*='#today']")).to be_empty
+      expect(nav.text).not_to include("Today")
     end
 
     it "draws no switch with one view, and asks none in the panel", :aggregate_failures do

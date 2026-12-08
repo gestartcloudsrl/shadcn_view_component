@@ -458,10 +458,24 @@ RSpec.describe "reverse parity" do
     "event-calendar-density" => %w[lg:flex],
     # The month's views on the toolbar, from `lg` as the grid is rows below.
     "event-calendar-view-switch" => %w[lg:flex],
+    # The preferences dialog's head, laid out as an alert dialog's (a
+    # deletion's): the gear in a tinted circle, the title and its line beside.
+    "dialog-header" => %w[gap-x-4 gap-y-1 grid-cols-[auto_minmax(0,1fr)]],
+    "dialog-title" => %w[text-xl],
+    "event-calendar-preferences-media" => %w[[&>svg]:size-6 bg-primary/10 col-start-1 size-12],
     # Its two Buttons, each in a Tooltip and so not a ButtonGroup's direct
-    # children: they join themselves, and the current one reads as pressed.
-    "button" => %w[aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground
-                   border-l-0 rounded-l-none rounded-r-none],
+    # children: they join themselves, and the current one reads as pressed,
+    # in `primary` (`accent` was a shade off white). Narrower once the
+    # header has no room for their words.
+    "button" => %w[aria-[current=true]:bg-primary/10 aria-[current=true]:text-primary
+                   border-l-0 rounded-l-none rounded-r-none @max-[50rem]/calendar-header:px-2],
+    # The density's items, pressed as the switches' are.
+    "toggle-group-item" => %w[data-[state=on]:bg-primary/10 data-[state=on]:text-primary
+                              @max-[50rem]/calendar-header:px-2],
+    # The header is the container the switches' words measure, and the nav
+    # stays on the right when it wraps under the title.
+    "event-calendar-header" => %w[@container/calendar-header],
+    "event-calendar-nav" => %w[ms-auto justify-end],
     # A chip's "+n" Tooltip: the whole crew, as the day's "+n" names the
     # absent, a full name to a line up to 16rem.
     "event-calendar-day-people-roll" => %w[max-w-64],

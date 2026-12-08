@@ -272,14 +272,19 @@ module Shadcn
       # chip is drawn, never how many there are. In rows it is always the
       # whole chip: the switch is not drawn and the tokens act outside rows.
       DENSITIES = %i[mini compact extended].freeze
-      # How tall a chip is: one line, folded, unfolded.
-      DENSITY_ICONS = { mini: "list", compact: "fold-vertical", extended: "unfold-vertical" }.freeze
+      # How tall a chip is, as shapes that grow: lines, two bars, one block.
+      DENSITY_ICONS = { mini: "list", compact: "stretch-horizontal", extended: "rectangle-horizontal" }.freeze
       # The view switch's: the grid and the rows as they look. They were the
       # density's once, which took the fold to leave them to the views. A view
       # with none is named.
       VIEW_ICONS = { grid: "layout-grid", rows: "rows-3" }.freeze
       # The pressed one reads as the density's pressed segment does.
-      VIEW_SWITCH_ITEM_CLASS = "aria-[current=true]:bg-accent aria-[current=true]:text-accent-foreground"
+      # `primary` at a tenth under `primary` text: `accent` was a shade off
+      # white, and the chosen one could not be told from the others.
+      VIEW_SWITCH_ITEM_CLASS = "aria-[current=true]:bg-primary/10 aria-[current=true]:text-primary " \
+                               "@max-[50rem]/calendar-header:px-2"
+      DENSITY_ITEM_CLASS = "gap-1.5 data-[state=on]:bg-primary/10 data-[state=on]:text-primary " \
+                           "@max-[50rem]/calendar-header:px-2"
       DENSITY_TOKENS =
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:flex-row " \
         "not-rows:data-[density=mini]:[&_[data-slot=event-calendar-day-item]]:items-center " \
@@ -304,10 +309,12 @@ module Shadcn
         "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-continues-before]]:col-span-2 " \
         "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-continues-after]]:col-span-2 " \
         "not-rows:min-[75rem]:data-[density=compact]:[&_[data-slot=event-calendar-day-items]_[data-slot=event-calendar-day-held]]:col-span-2"
-      DENSITY_LABEL_CLASS = "text-sm text-muted-foreground"
       DENSITY_CLASS = "hidden items-center gap-2 lg:flex"
 
-      HEADER_CLASS = "flex flex-wrap items-center justify-between gap-2 pb-3"
+      # A container, so the toolbar's switches drop their words by the room
+      # the header has, not by the window: a calendar beside an open column
+      # is narrower than the screen says (`SWITCH_LABEL_CLASS`).
+      HEADER_CLASS = "@container/calendar-header flex flex-wrap items-center justify-between gap-2 pb-3"
       # The header wraps the nav under the title, and that is not enough on a
       # phone: the nav was one unbreakable row, 406px of it for the day against
       # 342px of header at 390px wide, so the page scrolled sideways. It wraps
@@ -325,7 +332,17 @@ module Shadcn
       # left `sm:text-lg` behind — tailwind_merge replaces `text-base` but not a
       # variant of it — and the host's size lasted only to the first breakpoint.
       TITLE_LAYOUT_CLASS = "min-w-0 leading-none"
-      NAV_CLASS = "flex min-w-0 flex-wrap items-center gap-1"
+      # On the right, also when it wraps under the title.
+      NAV_CLASS = "ms-auto flex min-w-0 flex-wrap items-center justify-end gap-1"
+      # The switches' words, shown while the header has room for all of them
+      # on a line, and read out (`sr-only`) once it has not: the icon, its
+      # tooltip and the pressed state carry the choice then.
+      SWITCH_LABEL_CLASS = "@max-[50rem]/calendar-header:sr-only"
+      # The gap between the switches, and the rule before the help and the
+      # options, which act on the calendar rather than choose how it looks.
+      # The gaps from `lg`, where the views and the density they part are.
+      NAV_GROUP_GAP_CLASS = "hidden w-2 lg:block"
+      NAV_RULE_CLASS = "mx-2 h-6 w-px bg-border"
       # `legend:`. The dialog is the Dialog's own width, `sm:max-w-sm` rather
       # than its `sm:max-w-lg`: a list of colours and short labels. The items
       # are upstream's chart legend item (`flex items-center gap-1.5`,
@@ -335,7 +352,7 @@ module Shadcn
       # The trigger below `sm`: `icon-sm`'s `size-8`. `sm`'s icon padding stays;
       # the icon is wider than what it leaves, and the flex centring spreads the
       # difference evenly, so it sits in the middle anyway (measured at 390px).
-      LEGEND_TRIGGER_CLASS = "max-sm:size-8"
+      LEGEND_TRIGGER_CLASS = "size-8"
       LEGEND_LIST_CLASS = "flex flex-col gap-2.5 text-sm"
       LEGEND_ITEM_CLASS = "flex items-center gap-1.5"
       LEGEND_SWATCH_CLASS = "h-2 w-2 shrink-0 rounded-[2px] bg-(--event-color)"
@@ -838,7 +855,7 @@ module Shadcn
                      drawer_direction: :bottom, agenda_detail: nil, agenda_footer: nil, day_action: nil, legend: nil,
                      legend_attributes: {}, view_url: nil, movable: false, shapes: SHAPES, views: nil, counts: true,
                      preferences: nil, preferences_url: nil, preferences_save_url: nil, restore: false,
-                     chip_limit: true, **attributes)
+                     chip_limit: true, step_nav: true, **attributes)
         @month = Calendar::Month.new(month || Date.current, week_starts_on:)
         @max_events = max_events.to_i.clamp(MAX_EVENTS.first, MAX_EVENTS.last)
         @selected = (selected || default_selection).to_date
@@ -867,6 +884,9 @@ module Shadcn
         # options panel ("All events") nor the preferences (events per day)
         # offer the cap. The cap's code stays, for a host that wants it.
         @chip_limit = chip_limit != false
+        # `step_nav: false`: no arrows and no "Today" here, for a host that
+        # draws them elsewhere from `month_url:` (Gestart, above the card).
+        @step_nav = step_nav != false
         @legend = legend_entries(legend, default_color)
         @legend_attributes = legend_attributes.to_h
         # Checked against its list. Unchecked, `reading: :workLoad` off a params
@@ -1082,20 +1102,36 @@ module Shadcn
         tag.div(
           safe_join([
             (toolbar_content if toolbar_content?),
-            (density_switch if density_switch?),
-            (view_switch if view_switch?),
-            *reading_controls,
+            *nav_switches,
+            *nav_tools,
             (preferences_dialog if preferences?),
-            (legend_dialog if legend.any? || legend_content?),
-            # Today between the arrows, as the step back and forth it resets.
-            step_button(:previous),
-            nav_button(today, size: :sm, action: "click->shadcn--event-calendar#today") do
-              shadcn_t("event_calendar.today")
-            end,
-            step_button(:next)
+            *(step_nav if @step_nav)
           ].compact),
           "data-slot": "event-calendar-nav", class: NAV_CLASS
         )
+      end
+
+      # What the calendar shows and how: the grouping, the views, the
+      # density, a little apart from each other.
+      def nav_switches
+        switches = [ (group_switch if group_switch?), (view_switch if view_switch?),
+                     (density_switch if density_switch?) ].compact
+        switches.flat_map { |switch| [ switch, tag.span("aria-hidden": "true", class: NAV_GROUP_GAP_CLASS) ] }[0...-1]
+      end
+
+      # The help and the options, after a rule when switches stand before them.
+      def nav_tools
+        tools = [ (legend_dialog if legend.any? || legend_content?), *reading_controls ].compact
+        return tools if tools.empty? || nav_switches.empty?
+
+        [ tag.span("aria-hidden": "true", "data-slot": "event-calendar-nav-rule", class: NAV_RULE_CLASS), *tools ]
+      end
+
+      # Today between the arrows, as the step back and forth it resets.
+      def step_nav
+        [ step_button(:previous),
+          nav_button(today, size: :sm, action: "click->shadcn--event-calendar#today") { shadcn_t("event_calendar.today") },
+          step_button(:next) ]
       end
 
       # `legend:` as `[color, property, label]`, the colour by `Event`'s own
@@ -1120,12 +1156,19 @@ module Shadcn
       # agenda's drawer. The swatch is upstream's chart legend square (`h-2 w-2
       # shrink-0 rounded-[2px]`, `vendor/shadcn/ui/chart.tsx`) in the event's
       # colour, `aria-hidden`: the label is what it means.
+      # An icon, named by a Tooltip as the gear is: the toolbar has no room
+      # for its word beside the switches'.
       def legend_dialog
         render(Dialog::Component.new) do |dialog|
-          dialog.with_trigger(class: Button::Component.variant_classes(variant: :outline, size: :sm,
+          dialog.with_trigger(class: Button::Component.variant_classes(variant: :outline, size: :"icon-sm",
                                                                        class: LEGEND_TRIGGER_CLASS)) do
-            safe_join([ render(Icon::Component.new("info")),
-                        tag.span(shadcn_t("event_calendar.legend"), class: "max-sm:sr-only") ])
+            render(Tooltip::Component.new(as: :span)) do |tooltip|
+              tooltip.with_trigger(as: :span, type: nil, class: "flex") do
+                safe_join([ render(Icon::Component.new("info", "aria-hidden": "true")),
+                            tag.span(shadcn_t("event_calendar.legend"), class: "sr-only") ])
+              end
+              tooltip.with_tooltip_content { shadcn_t("event_calendar.legend") }
+            end
           end
           dialog.with_dialog_content(**legend_attributes,
                                      class: ShadcnViewComponent.cn(LEGEND_CONTENT_CLASS,
@@ -1177,14 +1220,38 @@ module Shadcn
       # A gear, `settings`, and a Tooltip that names the panel
       # (`event_calendar.view_panel`): `settings-2`'s sliders read as a filter
       # once a host put filters beside the calendar.
+      #
+      # A panel left with nothing but "Preferences" is no panel: the gear
+      # opens the preferences itself, and with none of them there is no gear.
       def view_panel
+        entries = panel_entries
+        return if entries.empty? && !preferences?
+
         render(Tooltip::Component.new(as: :span)) do |tooltip|
-          tooltip.with_trigger(as: :span, type: nil, class: "flex") { view_panel_menu }
+          tooltip.with_trigger(as: :span, type: nil, class: "flex") do
+            entries.empty? ? preferences_button : view_panel_menu(entries)
+          end
           tooltip.with_tooltip_content { shadcn_t("event_calendar.view_panel") }
         end
       end
 
-      def view_panel_menu
+      # One period offered is no choice: the panel starts at its views. The
+      # views and the grouping are on the toolbar where their switches are.
+      def panel_entries
+        [ (period_options if periods.size > 1), (view_options if view_options?), *reading_options ].compact
+      end
+
+      def preferences_button
+        render(Button::Component.new(
+          variant: :outline, size: :"icon-sm", type: "button", "data-slot": "event-calendar-preferences-button",
+          "data-action": "click->shadcn--event-calendar#openPreferences"
+        )) do
+          safe_join([ render(Icon::Component.new("settings", "aria-hidden": "true")),
+                      tag.span(shadcn_t("event_calendar.view_panel"), class: "sr-only") ])
+        end
+      end
+
+      def view_panel_menu(entries)
         render(DropdownMenu::Component.new(align: :start)) do |dropdown|
           dropdown.with_trigger(class: Button::Component.variant_classes(variant: :outline, size: :"icon-sm")) do
             safe_join([
@@ -1193,11 +1260,7 @@ module Shadcn
             ])
           end
           dropdown.with_menu_content(class: "w-56") do
-            # One period offered is no choice: the panel starts at its views.
-            # The views are on the toolbar (`view_switch`) where it is drawn.
-            safe_join([ (period_options if periods.size > 1), (view_options if view_options?),
-                        *reading_options,
-                        (preferences_item if preferences?) ].compact)
+            safe_join([ *entries, (preferences_item if preferences?) ].compact)
           end
         end
       end
@@ -1252,27 +1315,40 @@ module Shadcn
       def view_switch? = view_choices.size > 1 && options_panel?
 
       def view_switch
-        last = view_choices.size - 1
+        toolbar_switch(slot: "event-calendar-view-switch", label: view_heading, choices: view_choices,
+                       current: view, key: "view", icons: VIEW_ICONS, url: view_url, action: "changeView",
+                       class: "hidden lg:flex")
+      end
+
+      # Never on the readings without a grouping: `Groupings` says where.
+      def group_switch? = false
+
+      # A row of icons on the toolbar, one per choice, each named by a Tooltip
+      # and the current one pressed: the month's views and the grouping. Links
+      # where the host names a URL, as what they change the server renders;
+      # the controller's `action` otherwise, which reads `data-value`.
+      def toolbar_switch(slot:, label:, choices:, current:, key:, icons:, url:, action:, **attributes)
+        last = choices.size - 1
         tag.div(
-          safe_join(view_choices.each_with_index.map { |name, index| view_switch_item(name, index, last) }),
-          role: "group", "aria-label": view_heading,
-          "data-slot": "event-calendar-view-switch", class: "hidden lg:flex"
+          safe_join(choices.each_with_index.map do |name, index|
+            toolbar_switch_item(name, index, last, current:, key:, icons:, url:, action:)
+          end),
+          role: "group", "aria-label": label, "data-slot": slot, class: attributes.fetch(:class, "flex")
         )
       end
 
-      def view_switch_item(name, index, last)
-        label = shadcn_t("event_calendar.view.#{name}")
-        icon = VIEW_ICONS[name.to_sym]
-        href = view_url&.call(name)
-        current = name.to_sym == view.to_sym
+      def toolbar_switch_item(name, index, last, current:, key:, icons:, url:, action:)
+        label = shadcn_t("event_calendar.#{key}.#{name}")
+        icon = icons[name.to_sym]
+        href = url&.call(name)
         rounding = [ ("rounded-l-none border-l-0" if index.positive?), ("rounded-r-none" if index < last) ]
         button = Button::Component.new(
-          variant: :outline, size: (icon ? :"icon-sm" : :sm),
+          variant: :outline, size: :sm,
           class: [ VIEW_SWITCH_ITEM_CLASS, *rounding ].compact.join(" "),
-          "aria-current": current.to_s, "data-value": name,
-          **(href ? { as: :a, href: } : { type: "button", "data-action": "click->shadcn--event-calendar#changeView" })
+          "aria-current": (name.to_sym == current.to_sym).to_s, "data-value": name,
+          **(href ? { as: :a, href: } : { type: "button", "data-action": "click->shadcn--event-calendar##{action}" })
         )
-        content = icon ? safe_join([ render(Icon::Component.new(icon, "aria-hidden": "true")), tag.span(label, class: "sr-only") ]) : label
+        content = icon ? safe_join([ render(Icon::Component.new(icon, "aria-hidden": "true")), tag.span(label, class: SWITCH_LABEL_CLASS) ]) : label
 
         render(Tooltip::Component.new(as: :span)) do |tooltip|
           tooltip.with_trigger(as: :span, type: nil, class: "flex") { render(button) { content } }
@@ -1459,12 +1535,11 @@ module Shadcn
         )
         tag.div(
           safe_join([
-            tag.span(shadcn_t("event_calendar.density.label"), class: DENSITY_LABEL_CLASS, "aria-hidden": "true"),
             render(group) do |toggle|
               DENSITIES.each do |name|
-                toggle.with_item(value: name, pressed: name == density, class: "gap-1.5") do
+                toggle.with_item(value: name, pressed: name == density, class: DENSITY_ITEM_CLASS) do
                   safe_join([ render(Icon::Component.new(DENSITY_ICONS.fetch(name), "aria-hidden": "true")),
-                              shadcn_t("event_calendar.density.#{name}") ])
+                              tag.span(shadcn_t("event_calendar.density.#{name}"), class: SWITCH_LABEL_CLASS) ])
                 end
               end
             end
