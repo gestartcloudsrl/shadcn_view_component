@@ -39,10 +39,16 @@ module Shadcn
         #   an operator's jobs in the blue card their chip opens on hover,
         #   called with the event and the day. Nil, the event's own `url`.
         # @param job_link [Hash] attributes on each of those links, such as
-        #   `data: { turbo_frame: "_top" }` to leave the host's frame.
+        #   `data: { turbo_frame: "_top" }` to leave the host's frame. The
+        #   person's link below them takes the same.
+        # @param person_url [#call, nil] cut by person, the address of an
+        #   operator's own page, called with their `Event::Assignee`: the card
+        #   of every chip, busy or free, ends with a link to it. Nil, or nil
+        #   for that person, no link.
         def initialize(show_all: false, show_all_url: nil, arrangement: :auto, max_chips: MAX_CHIPS,
-                       roster: [], job_url: nil, job_link: {}, **attributes)
+                       roster: [], job_url: nil, job_link: {}, person_url: nil, **attributes)
           @job_url = job_url if job_url.respond_to?(:call)
+          @person_url = person_url if person_url.respond_to?(:call)
           @job_link = job_link.to_h
           @roster = Array(roster).filter_map { |one| Event::Assignee.wrap(one) }
           @max_chips = [ max_chips.to_i, 1 ].max
@@ -339,6 +345,8 @@ module Shadcn
         # 14px bold over a rule at 15%, the jobs at 14px, their time at 12px.
         JOBS_CARD_CLASS = "w-64 rounded-md border-0 bg-foreground px-3 py-2.5 text-background shadow-md"
         JOBS_TITLE_CLASS = "block border-b border-background/15 pb-2 text-sm leading-snug font-bold"
+        PERSON_LINK_CLASS = "text-xs text-background/70 underline underline-offset-2 hover:text-background " \
+                            "focus-visible:outline-none"
         JOB_LINK_CLASS = "flex items-baseline gap-2 text-sm leading-snug text-background no-underline " \
                          "hover:underline focus-visible:underline focus-visible:outline-none"
         # The same chip, so the column keeps its rhythm rather than ending in a
@@ -453,15 +461,30 @@ module Shadcn
             tag.span(count, class: TALLY_CLASS)
           ])
           chip = { "data-slot": "event-calendar-day-assignee", "data-person": assignee.name, class: ASSIGNEE_CLASS }
-          return tag.span(body, **chip, title: "#{assignee.name}: #{count}") if jobs.empty?
+          return tag.span(body, **chip, title: "#{assignee.name}: #{count}") if jobs.empty? && !@person_url
 
-          # Beside the chip with an arrow, as the tooltips are drawn.
+          person_card(assignee, chip, body) { jobs_list(jobs, day) }
+        end
+
+        # A person's chip as the trigger of their card, beside it with an
+        # arrow as the tooltips are drawn: the name over a rule, what the
+        # block gives (their jobs, or that they have none), and the link to
+        # their page when the host gives one (`person_url:`).
+        def person_card(assignee, chip, body)
           render(HoverCard::Component.new(side: :right, side_offset: 8, open_delay: 200, close_delay: 200)) do |card|
             card.with_trigger(as: :span, tabindex: 0, **chip) { body }
             card.with_hover_card_content(class: JOBS_CARD_CLASS, "data-slot": "event-calendar-day-assignee-jobs") do
-              jobs_list(assignee, jobs, day)
+              safe_join([ tag.p(assignee.name, class: JOBS_TITLE_CLASS), yield, person_link(assignee), jobs_arrow ].compact)
             end
           end
+        end
+
+        def person_link(assignee)
+          href = @person_url&.call(assignee)
+          return unless href
+
+          tag.p(link_to(shadcn_t("event_calendar.person_link"), href, **@job_link, class: PERSON_LINK_CLASS),
+                class: "mt-2 border-t border-background/15 pt-2")
         end
 
         # The day's jobs of one person, in the order the day happens.
@@ -472,7 +495,7 @@ module Shadcn
 
         # The card's list: the time and what the job is called to whoever
         # reads the calendar (`subtitle`, a client's name, before `title`).
-        def jobs_list(assignee, jobs, day)
+        def jobs_list(jobs, day)
           items = jobs.map do |event|
             label = safe_join([
               (tag.span(I18n.l(event.starts_at, format: "%H:%M"), class: "shrink-0 text-xs tabular-nums text-background/70") unless event.all_day?),
@@ -481,9 +504,9 @@ module Shadcn
             href = @job_url ? @job_url.call(event, day) : event.url
             tag.li(href ? link_to(label, href, **@job_link, class: JOB_LINK_CLASS) : tag.span(label, class: JOB_LINK_CLASS))
           end
-          safe_join([ tag.p(assignee.name, class: JOBS_TITLE_CLASS),
-                      tag.ul(safe_join(items), class: "mt-2 flex flex-col gap-1"),
-                      jobs_arrow ])
+          return if items.empty?
+
+          tag.ul(safe_join(items), class: "mt-2 flex flex-col gap-1")
         end
 
         # The tooltip's own arrow (`Tooltip::Content`), which the floating
@@ -510,22 +533,24 @@ module Shadcn
 
         # An operator on no job that day: the same chip, dashed, with no
         # number, and a face without a status (nothing to sign).
+        #
+        # Its card, the busy chips' own, says it is on no job that day.
         def free_chip(assignee)
-          tag.span(
-            safe_join([
-              tag.span(
-                render(Assignee::Component.new(
-                  name: assignee.name, initials: assignee.initials, image: assignee.image, label: assignee.name,
-                  tooltip: false, class: FACE_TAG_CLASS, fallback_class: "#{FACE_TAG_INITIALS_CLASS} #{FREE_FACE_CLASS}"
-                )),
-                class: "flex shrink-0"
-              ),
-              tag.span(assignee.name, class: NAME_CLASS)
-            ]),
-            "data-slot": "event-calendar-day-assignee", "data-free": "true", "data-person": assignee.name,
-            class: "#{ASSIGNEE_CLASS} #{FREE_CLASS}",
-            title: shadcn_t("event_calendar.free", name: assignee.name)
-          )
+          body = safe_join([
+            tag.span(
+              render(Assignee::Component.new(
+                name: assignee.name, initials: assignee.initials, image: assignee.image, label: assignee.name,
+                tooltip: false, class: FACE_TAG_CLASS, fallback_class: "#{FACE_TAG_INITIALS_CLASS} #{FREE_FACE_CLASS}"
+              )),
+              class: "flex shrink-0"
+            ),
+            tag.span(assignee.name, class: NAME_CLASS)
+          ])
+          chip = { "data-slot": "event-calendar-day-assignee", "data-free": "true", "data-person": assignee.name,
+                   class: "#{ASSIGNEE_CLASS} #{FREE_CLASS}" }
+          person_card(assignee, chip, body) do
+            tag.p(shadcn_t("event_calendar.free_note"), class: "mt-2 text-sm leading-snug")
+          end
         end
 
         # One chip per intervention, in the order the day happens: the clock, who

@@ -61,8 +61,10 @@ en:
       # rather than a sentence: the controller re-renders it for a month the
       # server never drew.
       more: "+%{count}"
-      # A free operator's chip, cut by person: on no job that day.
-      free: "%{name}: free"
+      # A free operator's card, cut by person: on no job that day.
+      free_note: Not assigned to any job
+      # The link at the foot of an operator's card, to their own page.
+      person_link: Open profile
       day_label: "%{date}, %{events}"
       # What a move says out loud, into a region of its own — the calendar's
       # other `role="status"` is the title, and the month lives there.

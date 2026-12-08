@@ -2586,6 +2586,22 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(day_four.at_css("[data-slot=event-calendar-day-rest]")).to be_nil
     end
 
+    # A free chip opens the busy chips' card rather than the browser's own
+    # tooltip, saying it has no job; every card ends with the person's page
+    # when the host gives one.
+    it "gives a free chip the card, and every card the person's link", :aggregate_failures do
+      render_month(arrangement: :rows, roster: %w[Ada Zoe], person_url: ->(person) { "/people/#{person.name}" })
+
+      day = painted.at_css("[data-day='2026-08-04']")
+      zoe = day.at_css("[data-person=Zoe]")
+      expect(zoe["title"]).to be_nil
+      card = day.css("[data-slot=event-calendar-day-assignee-jobs]").find { |one| one.text.include?("Zoe") }
+      expect(card.text).to include("Not assigned to any job")
+      expect(card.css("a").map { |link| link["href"] }).to eq([ "/people/Zoe" ])
+      ada = day.css("[data-slot=event-calendar-day-assignee-jobs]").find { |one| one.text.include?("Ada") }
+      expect(ada.css("a").last["href"]).to eq("/people/Ada")
+    end
+
     # Every chip names its person for the hover that marks theirs across the
     # month (`event-calendar#markPerson`), busy and free alike.
     it "names the person on every chip, busy and free" do
