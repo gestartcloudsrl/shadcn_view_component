@@ -1255,6 +1255,23 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  describe "toolbar_content" do
+    it "draws the host's controls first among the nav's actions" do
+      render_inline(described_class.new(month: Date.new(2026, 8, 1), events: [], agenda: false)) do |calendar|
+        calendar.with_toolbar_content { "<input type=\"search\" name=\"q\">".html_safe }
+      end
+      nav = page.find("[data-slot=event-calendar-nav]")
+
+      expect(nav.first("*")[:name]).to eq("q")
+    end
+
+    it "draws nothing in their place without them" do
+      render_inline(described_class.new(month: Date.new(2026, 8, 1), events: [], agenda: false))
+
+      expect(page).to have_no_css("[data-slot=event-calendar-nav] input[name=q]")
+    end
+  end
+
   describe "day_action:" do
     let(:link) { ->(day) { tag_for(day) } }
     let(:tokens) { described_class::DAY_ACTION_TOKENS.split }

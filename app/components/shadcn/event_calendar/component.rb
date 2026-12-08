@@ -42,6 +42,11 @@ module Shadcn
       # `legend:` — see `#legend_dialog`.
       renders_one :legend_content
 
+      # The host's own controls in the toolbar, first among the actions beside
+      # the title (a search field, a filter): what the host adds to the
+      # calendar's chrome without the gem knowing what it does.
+      renders_one :toolbar_content
+
       # Each colour is two custom properties, declared once on the root as
       # descendant rules rather than as utilities on every chip and every dot.
       # Two things follow, and both are the reason for the shape: an element is
@@ -1065,6 +1070,7 @@ module Shadcn
       def nav
         tag.div(
           safe_join([
+            (toolbar_content if toolbar_content?),
             (density_switch if density_switch?),
             *reading_controls,
             (preferences_dialog if preferences?),
