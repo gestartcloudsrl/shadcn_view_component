@@ -2548,6 +2548,70 @@ RSpec.describe Shadcn::EventCalendar::Component do
     end
   end
 
+  # The month cut by person (`reading: :workload, group: :assignees`): a chip
+  # per operator with their day's count.
+  describe "the month by person" do
+    let(:events) do
+      %w[Ada Bea Cleo Dora Edna].map do |name|
+        { title: "Job for #{name}", starts_at: Time.zone.local(2026, 8, 4, 9), assignees: [ { name: } ] }
+      end
+    end
+
+    def render_month(**options)
+      render_inline(described_class.new(month: Date.new(2026, 8, 1), reading: :workload, group: :assignees,
+                                        events:, **options))
+    end
+
+    def day_four = painted.at_css("[data-slot=event-calendar-day][data-day='2026-08-04']")
+
+    # The grid's cap counts the ones it leaves out: it used to count them all.
+    it "counts only the operators the grid leaves out", :aggregate_failures do
+      render_month(max_chips: 3)
+
+      expect(day_four.css("[data-slot=event-calendar-day-assignee]").size).to eq(3)
+      expect(day_four.at_css("[data-slot=event-calendar-day-rest]").text).to eq("+2")
+    end
+
+    it "draws no count when every operator is on show" do
+      render_month(max_chips: 5)
+
+      expect(day_four.at_css("[data-slot=event-calendar-day-rest]")).to be_nil
+    end
+
+    # In rows every operator is drawn, on two lines that scroll sideways.
+    it "shows every operator in rows, with no count", :aggregate_failures do
+      render_month(arrangement: :rows, max_chips: 3)
+
+      expect(day_four.css("[data-slot=event-calendar-day-assignee]").size).to eq(5)
+      expect(day_four.at_css("[data-slot=event-calendar-day-rest]")).to be_nil
+    end
+
+    # A day with one of their jobs still pending says so on the face,
+    # whichever job comes first.
+    it "marks the face pending when any of the person's jobs of the day is" do
+      render_inline(described_class.new(
+                      month: Date.new(2026, 8, 1), reading: :workload, group: :assignees,
+                      events: [
+                        { title: "Signed", starts_at: Time.zone.local(2026, 8, 4, 8),
+                          assignees: [ { name: "Ada", status: :done } ] },
+                        { title: "Pending", starts_at: Time.zone.local(2026, 8, 4, 10),
+                          assignees: [ { name: "Ada", status: :pending } ] }
+                      ]
+                    ))
+
+      face = day_four.at_css("[data-slot=event-calendar-day-assignee] [data-status]")
+      expect(face["data-status"]).to eq("pending")
+    end
+
+    # The face every other chip wears, the `Assignee` tag.
+    it "wears the calendar's face on each chip" do
+      render_month
+
+      face = day_four.at_css("[data-slot=event-calendar-day-assignee] [data-slot=avatar]")
+      expect(face["class"]).to include("rounded-xs")
+    end
+  end
+
   # The day as one of the week's rows: `reading: :daily, showing: :rows`.
   describe "the day as rows" do
     let(:events) do

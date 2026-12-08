@@ -102,7 +102,10 @@ module Shadcn
       def assignees_on(day)
         on(day).flat_map(&:assignees)
                .group_by(&:name)
-               .map { |_, worked| [ worked.first, worked.size ] }
+               # The face shows a status as the jobs' chips do: the one of a
+               # job still pending wins, so a day with any unsigned job of
+               # theirs says so, whichever job came first.
+               .map { |_, worked| [ worked.find { |one| one.status == :pending } || worked.first, worked.size ] }
                # `name.to_s`: an `Assignee` a host built itself can still carry
                # a nil, and a nil in a sort key is a 500 rather than a bad
                # ordering.

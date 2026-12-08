@@ -3050,6 +3050,15 @@ RSpec.describe "Event calendar", :js do
           before do
             visit "/lookbook/preview/shadcn/event_calendar/density?#{query}&group=#{group}&most=12&show_all=true"
             wait_for_stimulus
+            # The operators sit on two lines, and the preview's six fit a cell
+            # at any width: their strip is narrowed so that it runs past its
+            # edge, which is the case under test.
+            if group == "assignees"
+              page.execute_script(<<~JS)
+                document.querySelectorAll("[data-slot=event-calendar-day-assignees]")
+                  .forEach((strip) => { strip.style.maxWidth = "200px" })
+              JS
+            end
             tag_strips
           end
 

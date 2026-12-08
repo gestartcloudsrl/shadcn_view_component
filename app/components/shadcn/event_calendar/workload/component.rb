@@ -60,7 +60,9 @@ module Shadcn
         # rule a reading has to undo does not belong to the frame.
         # The operator's name in a chip. Workload's alone: the daily reading
         # sizes its own column and `Chips` is for what both draw.
-        NAME_CLASS = "min-w-0 flex-1 truncate text-[0.65rem]"
+        # `text-xs`, the 12px the rest of a host's small text reads at: at
+        # 0.65rem (10.4px) an operator's name read badly in a row of them.
+        NAME_CLASS = "min-w-0 flex-1 truncate text-xs"
 
         # The last rule is contrast, not layout. In a row the weekday is shown,
         # and on the selected day it sits on the cell's `bg-accent`: muted on
@@ -116,15 +118,24 @@ module Shadcn
           "not-rows:[&_[data-slot=event-calendar-day-item][data-continues-after]]:-me-[calc(var(--spacing)*1.5_+_0.5px)] " \
           "not-rows:[&_[data-slot=event-calendar-day-item][data-continues-after]]:w-auto"
 
+        # The operators of a day in a row are every one of them, on two lines
+        # that fill column by column and scroll sideways past the cell's
+        # width (`grid-rows-2 grid-flow-col`): a "+4" hid who was on the day,
+        # which is what this grouping is read for. The scrollbar stays, thin,
+        # so the reader sees there is more; the jobs' strip below keeps its
+        # single hidden-bar line.
         STRIP_TOKENS =
           "rows:[&_[data-slot=event-calendar-day-assignees]]:w-auto " \
-          "rows:[&_[data-slot=event-calendar-day-assignees]]:flex-row " \
-          "rows:[&_[data-slot=event-calendar-day-assignees]]:flex-nowrap " \
+          "rows:[&_[data-slot=event-calendar-day-assignees]]:grid " \
+          "rows:[&_[data-slot=event-calendar-day-assignees]]:grid-rows-2 " \
+          "rows:[&_[data-slot=event-calendar-day-assignees]]:grid-flow-col " \
+          "rows:[&_[data-slot=event-calendar-day-assignees]]:auto-cols-max " \
+          "rows:[&_[data-slot=event-calendar-day-assignees]]:self-center " \
           "rows:[&_[data-slot=event-calendar-day-assignees]]:overflow-x-auto " \
           "rows:[&_[data-slot=event-calendar-day-assignees]]:overscroll-x-contain " \
           "rows:[&_[data-slot=event-calendar-day-assignees]]:touch-pan-x " \
-          "rows:[&_[data-slot=event-calendar-day-assignees]]:[scrollbar-width:none] " \
-          "rows:[&_[data-slot=event-calendar-day-assignees]]:[&::-webkit-scrollbar]:hidden " \
+          "rows:[&_[data-slot=event-calendar-day-assignees]]:[scrollbar-width:thin] " \
+          "rows:[&_[data-slot=event-calendar-day-assignees]]:pb-1 " \
           "rows:[&_[data-slot=event-calendar-day-assignees]]:min-w-0 " \
           "rows:[&_[data-slot=event-calendar-day-items]]:w-auto " \
           "rows:[&_[data-slot=event-calendar-day-items]]:flex-row " \
@@ -274,12 +285,6 @@ module Shadcn
         ASSIGNEE_CLASS = "flex w-full items-center gap-1 overflow-hidden rounded-md " \
                                   "border border-border/40 bg-muted px-1 py-0.5 text-foreground"
 
-        ASSIGNEE_AVATAR_CLASS = "size-4 shrink-0"
-        # `bg-background` rather than the fallback's own `bg-muted`: the chip *is*
-        # `bg-muted` now, so an avatar wearing it would be an invisible circle
-        # with initials floating in it. Inverting them also lifts the initials off
-        # the pair `accessibility_spec` excludes as upstream's — 4.34:1 on muted,
-        # 4.74:1 on background.
 
         # An intervention chip is two levels: the clock and who is on it above,
         # what it is below. It is the one chip with room to be a card — an
@@ -304,7 +309,7 @@ module Shadcn
 
         # Text tokens, never the ramp's colour: the tint says how much, the
         # numerals stay ink.
-        TALLY_CLASS = "ml-auto shrink-0 text-[0.65rem] font-medium tabular-nums"
+        TALLY_CLASS = "ml-auto shrink-0 text-xs font-medium tabular-nums"
         # The same chip, so the column keeps its rhythm rather than ending in a
         # different shape.
         # Only there when the cap is on: uncapped, the chips it was counting are
@@ -380,14 +385,19 @@ module Shadcn
         # Three faces and a "+2", busiest first. Identity is the initials or the
         # picture, never the colour — every avatar here is the same neutral, which
         # is what stops a fourth operator from needing a fourth hue.
+        # In rows (`arrangement: :rows`) every operator is shown, on the two
+        # scrolling lines of `STRIP_TOKENS`, and no "+N": the cap is the grid's,
+        # where a cell has no room to scroll.
         def assignee_chips(tallies)
           return if tallies.empty?
 
-          shown = show_all ? tallies : tallies.first(max_chips)
+          shown = show_all || arrangement == :rows ? tallies : tallies.first(max_chips)
 
           tag.span(
             safe_join(shown.map { |assignee, count| assignee_chip(assignee, count) } +
-                      [ rest_chip(tallies.size) ].compact),
+                      # The ones left out, not all of them: `tallies.size` read
+                      # "+4" under a day's four operators, all four on show.
+                      [ rest_chip(tallies.size - shown.size) ].compact),
             "data-slot": "event-calendar-day-assignees", class: CHIPS_CLASS
           )
         end
@@ -395,10 +405,9 @@ module Shadcn
         def assignee_chip(assignee, count)
           tag.span(
             safe_join([
-              render(Avatar::Component.new(size: :sm, class: ASSIGNEE_AVATAR_CLASS)) do |avatar|
-                avatar.with_fallback(class: INITIALS_CLASS) { assignee.initials }
-                avatar.with_image(src: assignee.image, alt: "") if assignee.image
-              end,
+              # The face every other chip of the calendar wears (`chip_face`,
+              # the `Assignee` tag), not a round avatar of its own.
+              tag.span(chip_face(assignee), class: "flex shrink-0"),
               tag.span(assignee.name, class: NAME_CLASS),
               tag.span(count, class: TALLY_CLASS)
             ]),
