@@ -2980,9 +2980,11 @@ RSpec.describe Shadcn::EventCalendar::Component do
         trigger = painted.at_css("[data-slot=event-calendar-nav] [data-slot=dropdown-menu-trigger]")
 
         expect(trigger["class"].split).to include("size-8")
-        expect(trigger.at_css("svg")["class"].split).to include("lucide-settings-2")
+        expect(trigger.at_css("svg")["class"].split).to include("lucide-settings")
         expect(trigger.at_css("span.sr-only").text).to eq("Daily · Timeline and list · By event")
         expect(trigger.text.squish).to eq("Daily · Timeline and list · By event")
+        expect(trigger.ancestors("[data-controller~='shadcn--tooltip']").first
+          .at_css("[data-slot=tooltip-content]").text.squish).to eq("Calendar preferences")
       end
     end
   end

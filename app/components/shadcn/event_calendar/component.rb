@@ -1153,18 +1153,29 @@ module Shadcn
       # question that view has: the readings answer it themselves through
       # `#reading_options`, so no control exists for a reading that cannot act
       # on it.
-      # The panel's trigger is an icon, `settings-2`, which shadcn's tasks
+      # The panel's trigger is an icon, once `settings-2`, which shadcn's tasks
       # example puts on its data table's "View" menu. That example is not
       # vendored here, so nothing in this repo checks it. It used to say where you are in a
       # sentence ("Giornaliero · Timeline ed elenco · Per assegnatario"), which
       # on a phone ended in an ellipsis and took the nav a line of its own.
       # The sentence is still its name, `sr-only` as the sidebar trigger's is,
       # and what it said is still the checked items in the menu it opens.
+      #
+      # A gear, `settings`, and a Tooltip that names the panel
+      # (`event_calendar.view_panel`): `settings-2`'s sliders read as a filter
+      # once a host put filters beside the calendar.
       def view_panel
+        render(Tooltip::Component.new(as: :span)) do |tooltip|
+          tooltip.with_trigger(as: :span, type: nil, class: "flex") { view_panel_menu }
+          tooltip.with_tooltip_content { shadcn_t("event_calendar.view_panel") }
+        end
+      end
+
+      def view_panel_menu
         render(DropdownMenu::Component.new(align: :start)) do |dropdown|
           dropdown.with_trigger(class: Button::Component.variant_classes(variant: :outline, size: :"icon-sm")) do
             safe_join([
-              render(Icon::Component.new("settings-2")),
+              render(Icon::Component.new("settings")),
               tag.span(view_label, class: "sr-only")
             ])
           end

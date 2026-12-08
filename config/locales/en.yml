@@ -31,6 +31,7 @@ en:
     dialog:
       close: Close
     event_calendar:
+      view_panel: Calendar preferences
       previous: Go to the Previous Month
       next: Go to the Next Month
       today: Today
