@@ -15,8 +15,8 @@ module Shadcn
             "data-shadcn--tooltip-target" => "trigger",
             "data-action" => "mouseenter->shadcn--tooltip#show " \
                              "mouseleave->shadcn--tooltip#hide " \
-                             "focus->shadcn--tooltip#show " \
-                             "blur->shadcn--tooltip#hide"
+                             "focusin->shadcn--tooltip#show " \
+                             "focusout->shadcn--tooltip#hide"
           }.merge(defaults))
         end
       end

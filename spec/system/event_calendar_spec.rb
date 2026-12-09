@@ -555,6 +555,16 @@ RSpec.describe "Event calendar", :js do
       expect(page).to have_no_css("#{calendar} [data-slot=event-calendar-day-assignee]", visible: :all)
     end
 
+    # The tooltip's trigger wraps the switch's link: focus does not bubble,
+    # so the trigger listens for `focusin`, and a keyboard gets the word too.
+    it "names a switch with its tooltip when the keyboard reaches it" do
+      page.execute_script(
+        "document.querySelector('[data-slot=event-calendar-group-switch] [data-value=assignees]').focus()"
+      )
+
+      expect(page).to have_css("[data-slot=tooltip-content]", text: "By assignee", visible: :visible)
+    end
+
     it "swaps which one on the server", :aggregate_failures do
       find("#{calendar} [data-slot=event-calendar-group-switch] [data-value=assignees]").click
 

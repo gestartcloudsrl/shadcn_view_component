@@ -282,6 +282,7 @@ module Shadcn
       # `primary` at a tenth under `primary` text: `accent` was a shade off
       # white, and the chosen one could not be told from the others.
       VIEW_SWITCH_ITEM_CLASS = "aria-[current=true]:bg-primary/10 aria-[current=true]:text-primary " \
+                               "aria-pressed:bg-primary/10 aria-pressed:text-primary " \
                                "@max-[50rem]/calendar-header:px-2"
       DENSITY_ITEM_CLASS = "gap-1.5 data-[state=on]:bg-primary/10 data-[state=on]:text-primary " \
                            "@max-[50rem]/calendar-header:px-2"
@@ -1114,9 +1115,11 @@ module Shadcn
       # What the calendar shows and how: the grouping, the views, the
       # density, a little apart from each other.
       def nav_switches
-        switches = [ (group_switch if group_switch?), (view_switch if view_switch?),
-                     (density_switch if density_switch?) ].compact
-        switches.flat_map { |switch| [ switch, tag.span("aria-hidden": "true", class: NAV_GROUP_GAP_CLASS) ] }[0...-1]
+        @nav_switches ||= begin
+          switches = [ (group_switch if group_switch?), (view_switch if view_switch?),
+                       (density_switch if density_switch?) ].compact
+          switches.flat_map { |switch| [ switch, tag.span("aria-hidden": "true", class: NAV_GROUP_GAP_CLASS) ] }[0...-1]
+        end
       end
 
       # The help and the options, after a rule when switches stand before them.
@@ -1160,8 +1163,11 @@ module Shadcn
       # for its word beside the switches'.
       def legend_dialog
         render(Dialog::Component.new) do |dialog|
+          # Named by `aria-label`: the Tooltip inside it would otherwise add
+          # its own word to the name while it is open.
           dialog.with_trigger(class: Button::Component.variant_classes(variant: :outline, size: :"icon-sm",
-                                                                       class: LEGEND_TRIGGER_CLASS)) do
+                                                                       class: LEGEND_TRIGGER_CLASS),
+                              "aria-label": shadcn_t("event_calendar.legend")) do
             render(Tooltip::Component.new(as: :span)) do |tooltip|
               tooltip.with_trigger(as: :span, type: nil, class: "flex") do
                 safe_join([ render(Icon::Component.new("info", "aria-hidden": "true")),
@@ -1238,7 +1244,7 @@ module Shadcn
       # One period offered is no choice: the panel starts at its views. The
       # views and the grouping are on the toolbar where their switches are.
       def panel_entries
-        [ (period_options if periods.size > 1), (view_options if view_options?), *reading_options ].compact
+        [ (period_options if periods.size > 1), (panel_view_options if view_options?), *reading_options ].compact
       end
 
       def preferences_button
@@ -1304,7 +1310,15 @@ module Shadcn
         ])
       end
 
-      def view_options? = view_choices.size > 1 && !view_switch?
+      def view_options? = view_choices.size > 1 && (!view_switch? || phone_views?)
+
+      # Beside the switch, the panel asks the views only below `lg`, where the
+      # switch is hidden: a phone still reaches the hours, and leaves them.
+      def panel_view_options
+        return view_options unless view_switch?
+
+        tag.div(view_options, "data-slot": "event-calendar-phone-views", class: "lg:hidden")
+      end
 
       # The month's views beside the options rather than inside them: one
       # icon each, named by a Tooltip, the current one pressed. Links where
@@ -1318,6 +1332,13 @@ module Shadcn
         toolbar_switch(slot: "event-calendar-view-switch", label: view_heading, choices: view_choices,
                        current: view, key: "view", icons: VIEW_ICONS, url: view_url, action: "changeView",
                        class: "hidden lg:flex")
+      end
+
+      # Grid and rows are one picture below `lg`, where the grid is rows; any
+      # other view (the hours) is a choice a phone has too, which the panel
+      # asks there (`panel_view_options`).
+      def phone_views?
+        (view_choices.map(&:to_sym) - %i[grid rows]).any?
       end
 
       # Never on the readings without a grouping: `Groupings` says where.
@@ -1345,8 +1366,15 @@ module Shadcn
         button = Button::Component.new(
           variant: :outline, size: :sm,
           class: [ VIEW_SWITCH_ITEM_CLASS, *rounding ].compact.join(" "),
-          "aria-current": (name.to_sym == current.to_sym).to_s, "data-value": name,
-          **(href ? { as: :a, href: } : { type: "button", "data-action": "click->shadcn--event-calendar##{action}" })
+          "data-value": name,
+          # A link says it is the current page; a button that acts here says
+          # it is pressed, as a toggle does.
+          **(if href
+               { as: :a, href:, "aria-current": (name.to_sym == current.to_sym).to_s }
+             else
+               { type: "button", "aria-pressed": (name.to_sym == current.to_sym).to_s,
+                 "data-action": "click->shadcn--event-calendar##{action}" }
+             end)
         )
         content = icon ? safe_join([ render(Icon::Component.new(icon, "aria-hidden": "true")), tag.span(label, class: SWITCH_LABEL_CLASS) ]) : label
 

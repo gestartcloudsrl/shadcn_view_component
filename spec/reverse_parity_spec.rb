@@ -458,6 +458,8 @@ RSpec.describe "reverse parity" do
     "event-calendar-density" => %w[lg:flex],
     # The month's views on the toolbar, from `lg` as the grid is rows below.
     "event-calendar-view-switch" => %w[lg:flex],
+    # The views asked in the panel where that switch is hidden.
+    "event-calendar-phone-views" => %w[lg:hidden],
     # The preferences dialog's head, laid out as an alert dialog's (a
     # deletion's): the gear in a tinted circle, the title and its line beside.
     "dialog-header" => %w[gap-x-4 gap-y-1 grid-cols-[auto_minmax(0,1fr)]],
@@ -468,6 +470,7 @@ RSpec.describe "reverse parity" do
     # in `primary` (`accent` was a shade off white). Narrower once the
     # header has no room for their words.
     "button" => %w[aria-[current=true]:bg-primary/10 aria-[current=true]:text-primary
+                   aria-pressed:bg-primary/10 aria-pressed:text-primary
                    border-l-0 rounded-l-none rounded-r-none @max-[50rem]/calendar-header:px-2],
     # The density's items, pressed as the switches' are.
     "toggle-group-item" => %w[data-[state=on]:bg-primary/10 data-[state=on]:text-primary

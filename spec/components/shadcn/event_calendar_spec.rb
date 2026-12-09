@@ -1434,6 +1434,7 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(trigger.at_css("svg.lucide-info")).to be_present
       expect(trigger.at_css("span.sr-only").text).to eq("Legend")
       expect(trigger.at_css("[data-slot=tooltip-trigger]")).to be_present
+      expect(trigger["aria-label"]).to eq("Legend")
       expect(trigger.at_css("[data-slot=tooltip-content]").text.squish).to eq("Legend")
       expect(trigger["class"].split).to include("size-8")
     end
@@ -1944,7 +1945,8 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(item.text.strip).to eq("Show all events")
       expect(item["aria-checked"]).to eq("false")
       expect(item["data-action"]).to include("shadcn--dropdown-menu#select", "shadcn--event-calendar#showAll")
-      expect(painted).to have_no_css("[data-slot=event-calendar-nav] [aria-pressed]")
+      expect(painted.css("[data-slot=event-calendar-nav] [aria-pressed]").map { |item| item.text.squish })
+        .not_to include(a_string_matching(/Show all/))
     end
 
     it "is ticked while every chip is shown" do
@@ -2309,7 +2311,7 @@ RSpec.describe Shadcn::EventCalendar::Component do
     it "presses the timeline on the switch and checks the week in the panel", :aggregate_failures do
       checked = painted.css("[data-slot=dropdown-menu-radio-item][data-state=checked]")
                        .map { |item| item["data-value"] }
-      current = parts("event-calendar-view-switch").first.at_css("[aria-current=true]")
+      current = parts("event-calendar-view-switch").first.at_css("[aria-pressed=true]")
 
       expect(checked).to include("weekly")
       expect(current["data-value"]).to eq("hours")
@@ -3302,11 +3304,37 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(painted.css("[role=menuitemradio]").map { |item| item.text.squish }).not_to include("Grid", "Rows")
     end
 
-    it "hands the views to the controller without a view_url" do
+    it "hands the views to the controller without a view_url, pressed as toggles", :aggregate_failures do
+      render_switch(arrangement: :rows)
+
+      buttons = switch.css("button[data-value]")
+      expect(buttons.map { |button| button["data-action"] }).to all(eq("click->shadcn--event-calendar#changeView"))
+      expect(buttons.map { |button| [ button["data-value"], button["aria-pressed"] ] })
+        .to eq([ %w[grid false], %w[rows true] ])
+      expect(buttons.map { |button| button["aria-current"] }).to all(be_nil)
+    end
+
+    # Grid and rows are one picture on a phone; the hours are not.
+    it "hides the switch below lg when it parts grid from rows" do
       render_switch
 
-      expect(switch.css("button[data-value]").map { |button| button["data-action"] })
-        .to all(eq("click->shadcn--event-calendar#changeView"))
+      expect(switch["class"].split).to include("hidden", "lg:flex")
+    end
+
+    # A phone has no switch, and still reaches the hours from the panel.
+    it "asks the views in the panel below lg when they include the hours", :aggregate_failures do
+      render_switch(views: { monthly: %i[grid rows hours] })
+      phone = painted.at_css("[data-slot=event-calendar-phone-views]")
+
+      expect(switch["class"].split).to include("hidden", "lg:flex")
+      expect(phone["class"]).to eq("lg:hidden")
+      expect(phone.css("[data-slot=dropdown-menu-radio-item]").map { |item| item["data-value"] }).to eq(%w[grid rows hours])
+    end
+
+    it "asks no views in the panel when they are grid and rows" do
+      render_switch
+
+      expect(painted.at_css("[data-slot=event-calendar-phone-views]")).to be_nil
     end
 
     # The words show while the header has room, and are read out once it
