@@ -299,15 +299,14 @@ module Shadcn
       # (`event_popover:`).
       #
       # - An event the host opens in a frame (its `attributes` name a
-      #   `turbo_frame`) is the trigger of a Popover whose content is a lazy
-      #   `<turbo-frame>` on the event's `url`: nothing is fetched until the
-      #   popover opens, and a month of jobs ships one empty frame each.
+      #   `turbo_frame`) is a button carrying the event's `url` and its frame
+      #   id; the calendar's one popover (`event_popover_layer`) loads it.
       # - Any other event with a `url` is a plain link, with its attributes.
       # - Everything else, and every chip without `event_popover:`, is the
       #   `span` it always was.
       #
-      # The frame's id is the event's and the day's, so a job across three
-      # days is three popovers, and the host's preview answers whichever asked.
+      # The frame's id is the event's and the day's, and the host's preview
+      # answers whichever asked.
       def chip_shell(item, day, body, **chip_attributes)
         # A done job steps back to half (`data-done`, in `shadcn.css`): the
         # day's open work reads first, and a hover brings the chip back.
@@ -315,16 +314,25 @@ module Shadcn
         return tag.span(body, **chip_attributes) unless event_popover && item.url.present?
         return tag.a(body, href: item.url, **merge_attributes(chip_attributes, item.attributes).symbolize_keys) unless popover_frame?(item)
 
-        render(Popover::Component.new(as: :span, side: :right, align: :start, side_offset: 6)) do |popover|
-          popover.with_trigger(**chip_attributes, type: "button",
-                               class: [ chip_attributes[:class], CHIP_TRIGGER_CLASS ].flatten.compact.join(" ")) { body }
-          popover.with_popover_content(**popover_content_attributes) do
-            content_tag("turbo-frame", popover_loading,
-                        id: "event-calendar-popover-#{item.id || item.object_id}-#{day.iso8601}",
-                        src: item.url, loading: "lazy", target: "_top",
-                        "data-slot": "event-calendar-popover-frame")
-          end
+        @event_popovers = true
+        tag.button(body, **chip_attributes, type: "button",
+                         class: [ chip_attributes[:class], CHIP_TRIGGER_CLASS ].flatten.compact.join(" "),
+                         "aria-haspopup": "dialog", "aria-expanded": "false", "data-state": "closed",
+                         "data-event-calendar-popover-src": item.url,
+                         "data-event-calendar-popover-frame": "event-calendar-popover-#{item.id || item.object_id}-#{day.iso8601}")
+      end
+
+      def event_popover_layer
+        return unless @event_popovers
+
+        target = "data-shadcn--event-calendar-popover-target"
+        content = render(Popover::Content::Component.new(**popover_content_attributes, "data-shadcn--popover-target": nil,
+                                                                                         target => "content")) do
+          content_tag("turbo-frame", popover_loading, target: "_top", "data-slot": "event-calendar-popover-frame",
+                                                      target => "frame")
         end
+        tag.div(safe_join([ content, tag.template(popover_loading, target => "loading") ]),
+                style: "display:contents", "data-controller": "shadcn--event-calendar-popover")
       end
 
       def popover_frame?(item)
@@ -337,6 +345,8 @@ module Shadcn
         merge_attributes({ class: POPOVER_CONTENT_CLASS, "aria-label": shadcn_t("event_calendar.event_detail") },
                          extra).symbolize_keys
       end
+
+      def reading_layer = event_popover_layer
 
       def popover_loading
         tag.span(render(Spinner::Component.new), class: POPOVER_LOADING_CLASS)

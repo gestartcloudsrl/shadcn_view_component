@@ -3274,6 +3274,21 @@ RSpec.describe "Event calendar", :js do
       expect(page).to have_no_css("[data-slot=event-calendar-day-item][aria-expanded=true]")
       expect(page).to have_css("[data-slot=event-calendar-day-item]", text: "Stock take", style: { opacity: "1" })
     end
+
+    it "moves the one popover to the next chip pressed, and loads that one's frame", :aggregate_failures do
+      chips = all("button[data-event-calendar-popover-src]")
+      first_chip, second_chip = chips.uniq { |chip| chip["data-event-calendar-popover-src"] }.first(2)
+      frame = "turbo-frame[data-slot=event-calendar-popover-frame]"
+
+      first_chip.click
+      expect(page).to have_css("#{frame}##{first_chip['data-event-calendar-popover-frame']}")
+
+      second_chip.click
+      expect(page).to have_css("#{frame}##{second_chip['data-event-calendar-popover-frame']}" \
+                               "[src$='#{second_chip['data-event-calendar-popover-src']}']")
+      expect(page).to have_css("button[data-event-calendar-popover-src][aria-expanded=true]", count: 1)
+      expect(page).to have_css(frame, count: 1, visible: :all)
+    end
   end
 
   describe "a day's action" do

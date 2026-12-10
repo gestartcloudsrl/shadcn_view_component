@@ -1378,6 +1378,27 @@ The card's markup is still HoverCard's content (its classes, `data-state`, the
 arrow); it exists once. The chip keeps `tabindex="0"` and `data-state`, so focus
 opens the card as hover does.
 
+**Every framed chip carried its own Popover** (`event_popover:`), with a lazy
+`<turbo-frame>` and a Spinner inside, about 17 ms and 97 KB on the same host
+month. A framed chip is now a `<button>` with `aria-haspopup="dialog"` and two
+attributes, `data-event-calendar-popover-src` (the event's `url`) and
+`data-event-calendar-popover-frame` (the frame id it always had,
+`event-calendar-popover-<id>-<day>`). The calendar draws one Popover content
+with one empty frame, and a `<template>` of the Spinner.
+`event-calendar-popover` listens for clicks on the root; on a chip it moves the
+content right after that chip, so it opens inside the same container the
+per-chip popover did (a drawer's focus trap included), gives the frame the
+chip's id and `src` (the Spinner back in first, unless the `src` is the one
+already loaded), and opens it with `FloatingLayer`, the focus trap and the
+`aria-expanded`/`aria-controls` the Popover had. A second press on the same
+chip closes it; a press on another moves it.
+
+Hosts that found a chip from its frame
+(`frame.closest('[data-controller~="shadcn--popover"]')`) now find it by
+`[data-event-calendar-popover-src="<url>"]`, and open it with
+`openOn(chip)` on the `shadcn--event-calendar-popover` controller inside the
+calendar.
+
 ## The keyboard
 
 `role="grid"` on the weeks, `role="row"` on each, `role="gridcell"` and

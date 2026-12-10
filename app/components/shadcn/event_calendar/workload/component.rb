@@ -505,7 +505,7 @@ module Shadcn
           end
         end
 
-        def reading_layer = person_card_layer
+        def reading_layer = safe_join([ person_card_layer, event_popover_layer ].compact)
 
         def person_card_layer
           return unless @person_cards

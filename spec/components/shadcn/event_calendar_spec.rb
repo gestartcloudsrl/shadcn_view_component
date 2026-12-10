@@ -556,18 +556,23 @@ RSpec.describe Shadcn::EventCalendar::Component do
 
     def chip_on(date) = painted.at_css(%([data-day="#{date}"] [data-slot=event-calendar-day-item]))
 
-    it "makes a framed event's chip the trigger of a popover with a lazy frame on its url", :aggregate_failures do
+    it "makes a framed event's chip a button that carries its url and frame", :aggregate_failures do
       chip = chip_on("2026-08-20")
-      popover = chip.ancestors("[data-controller='shadcn--popover']").first
-      frame = popover.at_css("turbo-frame[data-slot=event-calendar-popover-frame]")
 
       expect(chip.name).to eq("button")
       expect(chip.text).to include("Framed")
-      expect(chip["data-shadcn--popover-target"]).to eq("trigger")
-      expect(frame["src"]).to eq("/jobs/7/preview")
-      expect(frame["loading"]).to eq("lazy")
-      expect(frame["id"]).to eq("event-calendar-popover-7-2026-08-20")
-      expect(frame.parent["role"]).to eq("dialog")
+      expect(chip["aria-haspopup"]).to eq("dialog")
+      expect(chip["data-event-calendar-popover-src"]).to eq("/jobs/7/preview")
+      expect(chip["data-event-calendar-popover-frame"]).to eq("event-calendar-popover-7-2026-08-20")
+    end
+
+    it "draws one popover for the calendar, with an empty frame", :aggregate_failures do
+      frames = painted.css("turbo-frame[data-slot=event-calendar-popover-frame]")
+
+      expect(frames.size).to eq(1)
+      expect(frames.first["src"]).to be_nil
+      expect(frames.first.parent["role"]).to eq("dialog")
+      expect(frames.first.parent.parent["data-controller"]).to eq("shadcn--event-calendar-popover")
     end
 
     it "links an event with a url and no frame, and leaves the rest a span", :aggregate_failures do
@@ -576,10 +581,11 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(chip_on("2026-08-22").name).to eq("span")
     end
 
-    it "draws every chip a span without it" do
-      chips = repainted(event_popover: false).css("[data-slot=event-calendar-day-item]")
+    it "draws every chip a span without it, and no popover", :aggregate_failures do
+      page = repainted(event_popover: false)
 
-      expect(chips.map(&:name).uniq).to eq([ "span" ])
+      expect(page.css("[data-slot=event-calendar-day-item]").map(&:name).uniq).to eq([ "span" ])
+      expect(page.at_css("[data-controller='shadcn--event-calendar-popover']")).to be_nil
     end
   end
 

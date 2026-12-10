@@ -1,7 +1,7 @@
 <%# A press on a chip opens the event in a Popover (`event_popover:`), and the
-    other chips fade while it is open. The first job names a `turbo_frame` in
-    its `attributes`, so its chip is the popover's trigger and the content a
-    lazy `<turbo-frame>` on its `url`, fetched when the popover opens; the
+    other chips fade while it is open. The first and the last job name a
+    `turbo_frame` in their `attributes`, so their chips open the calendar's
+    one popover, whose `<turbo-frame>` loads the pressed chip's `url`; the
     second has a `url` alone and is a plain link; the third has neither and
     stays a `span`.
 
@@ -20,6 +20,9 @@
           attributes: { data: { turbo_frame: "event" } } },
         { id: 2, title: "Flue inspection", starts_at: Time.zone.local(2026, 8, 5, 13), color: :green,
           assignees: [ "Luca Verdi" ], url: "/calendar/events/2" },
-        { id: 3, title: "Stock take", starts_at: Time.zone.local(2026, 8, 6, 8) }
+        { id: 3, title: "Stock take", starts_at: Time.zone.local(2026, 8, 6, 8) },
+        { id: 4, title: "Valve swap", starts_at: Time.zone.local(2026, 8, 19, 10), color: "--chart-4",
+          assignees: [ "Marco Rossi" ], url: "/calendar/events/4",
+          attributes: { data: { turbo_frame: "event" } } }
       ]
     )) %>

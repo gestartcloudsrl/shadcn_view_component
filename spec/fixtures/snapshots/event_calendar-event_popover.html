@@ -363,8 +363,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
-<span data-slot="popover" style="display:contents" data-controller="shadcn--popover" data-shadcn--popover-open-value="false" data-shadcn--popover-side-value="right" data-shadcn--popover-align-value="start" data-shadcn--popover-side-offset-value="6" data-shadcn--popover-align-offset-value="0">
-<button data-slot="event-calendar-day-item" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-shadcn--popover-target="trigger" data-action="shadcn--popover#toggle" title="Boiler service" data-color="host" style="--event-color:var(--chart-2);--event-ink:var(--foreground);" class="shadcn-event-calendar-chip cursor-pointer text-left">
+<button data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip cursor-pointer text-left" title="Boiler service" data-color="host" style="--event-color:var(--chart-2);--event-ink:var(--foreground);" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-event-calendar-popover-src="/calendar/events/1" data-event-calendar-popover-frame="event-calendar-popover-1-2026-08-05">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Boiler service
 </span>
@@ -410,16 +409,6 @@
 </span>
 </span>
 </button>
-<div data-slot="popover-content" role="dialog" tabindex="-1" data-state="closed" hidden="hidden" data-shadcn--popover-target="content" aria-label="Event details" class="z-50 origin-(--radix-popover-content-transform-origin) rounded-md border bg-popover text-popover-foreground shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-80 overflow-hidden p-0">
-<turbo-frame id="event-calendar-popover-1-2026-08-05" src="/calendar/events/1" loading="lazy" target="_top" data-slot="event-calendar-popover-frame">
-<span class="flex min-h-24 items-center justify-center text-muted-foreground">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="status" aria-label="Loading" class="lucide lucide-loader-circle size-4 animate-spin">
-<path d="M21 12a9 9 0 1 1-6.219-8.56"/>
-</svg>
-</span>
-</turbo-frame>
-</div>
-</span>
 <a href="/calendar/events/2" data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Flue inspection" data-color="green">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Flue inspection
@@ -630,7 +619,7 @@
 </span>
 </span>
 </div>
-<div data-slot="event-calendar-day" data-day="2026-08-19" role="gridcell" aria-label="Wednesday, August 19, 2026" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)">
+<div data-slot="event-calendar-day" data-day="2026-08-19" role="gridcell" aria-label="Wednesday, August 19, 2026, 1 event" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)">
 <span data-slot="event-calendar-day-head" class="flex w-full items-center justify-between gap-1">
 <span data-slot="event-calendar-day-label" class="contents shrink-0 items-center gap-1">
 <span data-slot="event-calendar-day-weekday" class="hidden text-[0.7rem] font-normal text-muted-foreground tabular-nums">Wed
@@ -638,6 +627,56 @@
 <span data-slot="event-calendar-day-number" class="flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-medium tabular-nums select-none group-data-[outside]/day:text-muted-foreground group-data-[today]/day:bg-primary group-data-[today]/day:font-semibold group-data-[today]/day:text-primary-foreground sm:text-[0.8rem]">19
 </span>
 </span>
+<span data-slot="event-calendar-day-count" data-variant="outline" style="background-image:linear-gradient(color-mix(in oklab, var(--primary) 3.4%, transparent),color-mix(in oklab, var(--primary) 3.4%, transparent))" class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&amp;&gt;svg]:pointer-events-none [&amp;&gt;svg]:size-3 [a&amp;]:hover:bg-accent [a&amp;]:hover:text-accent-foreground border-border/40 bg-transparent px-1.5 py-0 text-[0.65rem] tabular-nums text-foreground data-[heavy]:text-primary-foreground">1
+</span>
+</span>
+<span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
+<button data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip cursor-pointer text-left" title="Valve swap" data-color="host" style="--event-color:var(--chart-4);--event-ink:var(--foreground);" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-event-calendar-popover-src="/calendar/events/4" data-event-calendar-popover-frame="event-calendar-popover-4-2026-08-19">
+<span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
+<span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Valve swap
+</span>
+</span>
+<span data-slot="event-calendar-day-chip-foot" class="flex min-h-4.5 items-center gap-1">
+<span data-slot="event-calendar-day-clock" class="flex h-4 min-w-0 flex-1 flex-wrap overflow-hidden">
+<span aria-hidden="true" class="h-4 w-0">
+</span>
+<span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">10:00 AM
+</span>
+</span>
+<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
+<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marco Rossi">
+<span data-slot="avatar" data-size="sm" role="img" aria-label="Marco Rossi" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
+<span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MR
+</span>
+</span>
+</span>
+<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
+<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
+</span>
+</span>
+</span>
+<span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
+<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span class="flex flex-col gap-1">
+<span class="flex items-center gap-1.5 text-sm leading-snug">
+<span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
+</span>
+<span>Marco Rossi
+</span>
+</span>
+</span>
+</span>
+<span data-slot="tooltip-arrow" style="position:absolute;display:block">
+<span class="z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" style="display:block">
+</span>
+</span>
+</span>
+</span>
+</span>
+</span>
+</button>
 </span>
 </div>
 <div data-slot="event-calendar-day" data-day="2026-08-20" role="gridcell" aria-label="Thursday, August 20, 2026" class="group/day relative flex min-h-14 w-full flex-col items-center gap-1 bg-background px-0.5 pt-1.5 pb-1 text-left outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset data-[selected]:bg-accent data-[selected]:[outline:2px_solid_var(--ring)] data-[selected]:[outline-offset:-2px] sm:items-start sm:px-1.5 group-data-[labelled]/event-calendar:sm:min-h-(--event-calendar-cell) sm:group-data-[overflow]/event-calendar:min-h-(--event-calendar-cell-more)">
@@ -837,5 +876,23 @@
 </div>
 </div>
 </div>
+</div>
+<div style="display:contents" data-controller="shadcn--event-calendar-popover">
+<div data-slot="popover-content" role="dialog" tabindex="-1" data-state="closed" hidden="hidden" aria-label="Event details" data-shadcn--event-calendar-popover-target="content" class="z-50 origin-(--radix-popover-content-transform-origin) rounded-md border bg-popover text-popover-foreground shadow-md outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 w-80 overflow-hidden p-0">
+<turbo-frame target="_top" data-slot="event-calendar-popover-frame" data-shadcn--event-calendar-popover-target="frame">
+<span class="flex min-h-24 items-center justify-center text-muted-foreground">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="status" aria-label="Loading" class="lucide lucide-loader-circle size-4 animate-spin">
+<path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+</svg>
+</span>
+</turbo-frame>
+</div>
+<template data-shadcn--event-calendar-popover-target="loading">
+<span class="flex min-h-24 items-center justify-center text-muted-foreground">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="status" aria-label="Loading" class="lucide lucide-loader-circle size-4 animate-spin">
+<path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+</svg>
+</span>
+</template>
 </div>
 </div>
