@@ -3382,5 +3382,34 @@ RSpec.describe "Event calendar", :js do
       first("[data-slot=event-calendar-day-head]").hover
       expect(page).to have_no_css("[data-person-hover]")
     end
+
+    it "opens the one card on the chip under the pointer, filled with that person", :aggregate_failures do
+      visit "/lookbook/preview/shadcn/event_calendar/density?period=weekly&view=rows&group=assignees&most=12&show_all=true"
+      wait_for_stimulus
+      card = "[data-slot=event-calendar-day-assignee-jobs]"
+      expect(page).to have_css(card, count: 1, visible: :all)
+
+      chips = all("[data-slot=event-calendar-day-assignee][data-event-calendar-person-card]")
+      first_name, second_name = chips.map { |chip| chip["data-person"] }.uniq.first(2)
+      chips.find { |chip| chip["data-person"] == first_name }.hover
+      expect(page).to have_css("#{card}[data-state=open]", text: first_name)
+      expect(page).to have_css("#{card} li", minimum: 1)
+
+      chips.find { |chip| chip["data-person"] == second_name }.hover
+      expect(page).to have_css("#{card}[data-state=open]", text: second_name)
+      expect(page).to have_no_css("#{card}[data-state=open]", text: first_name)
+
+      first("[data-slot=event-calendar-day-head]").hover
+      expect(page).to have_no_css("#{card}[data-state=open]")
+    end
+
+    it "opens the card on the chip the keyboard reaches" do
+      visit "/lookbook/preview/shadcn/event_calendar/density?period=weekly&view=rows&group=assignees&most=12&show_all=true"
+      wait_for_stimulus
+
+      page.execute_script("document.querySelector('[data-event-calendar-person-card]').focus()")
+
+      expect(page).to have_css("[data-slot=event-calendar-day-assignee-jobs][data-state=open]")
+    end
   end
 end

@@ -477,39 +477,18 @@ module Shadcn
           chip = { "data-slot": "event-calendar-day-assignee", "data-person": assignee.name, class: ASSIGNEE_CLASS }
           return tag.span(body, **chip, title: "#{assignee.name}: #{count}") if jobs.empty? && !@person_url
 
-          person_card(assignee, chip, body) { jobs_list(jobs, day) }
+          person_card(assignee, chip, body, jobs: job_rows(jobs, day))
         end
 
-        # A person's chip as the trigger of their card, beside it with an
-        # arrow as the tooltips are drawn: the name over a rule, what the
-        # block gives (their jobs, or that they have none), and the link to
-        # their page when the host gives one (`person_url:`).
-        def person_card(assignee, chip, body)
-          render(HoverCard::Component.new(side: :right, side_offset: 8, open_delay: 200, close_delay: 200)) do |card|
-            card.with_trigger(as: :span, tabindex: 0, **chip) { body }
-            card.with_hover_card_content(class: JOBS_CARD_CLASS, "data-slot": "event-calendar-day-assignee-jobs") do
-              safe_join([ person_head(assignee), yield, person_link(assignee), jobs_arrow ].compact)
-            end
-          end
+        def person_card(assignee, chip, body, jobs: nil)
+          @person_cards = true
+          data = { name: assignee.name, phone: person_phone(assignee), url: @person_url&.call(assignee),
+                   jobs: jobs.to_a, free: jobs.nil? }.compact
+          tag.span(body, **chip, tabindex: 0, "data-state": "closed", "data-event-calendar-person-card": data.to_json)
         end
 
-        # The name over the rule, and the phone under it when the host has one.
-        def person_head(assignee)
-          phone = @person_phone&.call(assignee).to_s.strip.presence
-          tag.div(class: JOBS_HEAD_CLASS) do
-            safe_join([
-              tag.p(assignee.name, class: JOBS_TITLE_CLASS),
-              (link_to(phone, "tel:#{phone.delete('^+0-9')}", class: PHONE_LINK_CLASS) if phone)
-            ].compact)
-          end
-        end
-
-        def person_link(assignee)
-          href = @person_url&.call(assignee)
-          return unless href
-
-          tag.p(link_to(shadcn_t("event_calendar.person_link"), href, **@job_link, class: PERSON_LINK_CLASS),
-                class: "mt-2 border-t border-background/15 pt-2")
+        def person_phone(assignee)
+          @person_phone&.call(assignee).to_s.strip.presence
         end
 
         # The day's jobs of one person, in the order the day happens.
@@ -518,20 +497,65 @@ module Shadcn
                 .sort_by(&:starts_at)
         end
 
-        # The card's list: the time and what the job is called to whoever
-        # reads the calendar (`subtitle`, a client's name, before `title`).
-        def jobs_list(jobs, day)
-          items = jobs.map do |event|
-            label = safe_join([
-              (tag.span(I18n.l(event.starts_at, format: "%H:%M"), class: "shrink-0 text-xs tabular-nums text-background/70") unless event.all_day?),
-              tag.span(event.subtitle.presence || event.title, class: "min-w-0 truncate")
-            ].compact, " ")
-            href = @job_url ? @job_url.call(event, day) : event.url
-            tag.li(href ? link_to(label, href, **@job_link, class: JOB_LINK_CLASS) : tag.span(label, class: JOB_LINK_CLASS))
+        def job_rows(jobs, day)
+          jobs.map do |event|
+            [ (I18n.l(event.starts_at, format: "%H:%M") unless event.all_day?),
+              event.subtitle.presence || event.title,
+              (@job_url ? @job_url.call(event, day) : event.url).presence ]
           end
-          return if items.empty?
+        end
 
-          tag.ul(safe_join(items), class: "mt-2 flex flex-col gap-1")
+        def reading_layer = person_card_layer
+
+        def person_card_layer
+          return unless @person_cards
+
+          card = tag.div(class: HoverCard::Content::Component.new.css_classes(JOBS_CARD_CLASS),
+                         hidden: true, "data-state": "closed", "data-slot": "event-calendar-day-assignee-jobs",
+                         "data-shadcn--event-calendar-person-card-target": "card") do
+            safe_join([ person_head, person_jobs, person_free, person_link, job_templates, jobs_arrow ])
+          end
+          tag.div(card, style: "display:contents", "data-controller": "shadcn--event-calendar-person-card")
+        end
+
+        def person_head
+          tag.div(class: JOBS_HEAD_CLASS) do
+            safe_join([
+              tag.p(class: JOBS_TITLE_CLASS, "data-shadcn--event-calendar-person-card-target": "name"),
+              tag.a(class: PHONE_LINK_CLASS, hidden: true, tabindex: -1,
+                    "data-shadcn--event-calendar-person-card-target": "phone")
+            ])
+          end
+        end
+
+        def person_jobs
+          tag.ul(class: "mt-2 flex flex-col gap-1", hidden: true,
+                 "data-shadcn--event-calendar-person-card-target": "jobs")
+        end
+
+        def person_free
+          tag.p(shadcn_t("event_calendar.free_note"), class: "mt-2 text-sm leading-snug", hidden: true,
+                "data-shadcn--event-calendar-person-card-target": "free")
+        end
+
+        def person_link
+          tag.p(class: "mt-2 border-t border-background/15 pt-2", hidden: true,
+                "data-shadcn--event-calendar-person-card-target": "person") do
+            tag.a(shadcn_t("event_calendar.person_link"), **@job_link, class: PERSON_LINK_CLASS, tabindex: -1,
+                  "data-shadcn--event-calendar-person-card-target": "personLink")
+          end
+        end
+
+        def job_templates
+          time = tag.span(class: "shrink-0 text-xs tabular-nums text-background/70", "data-job": "time")
+          label = tag.span(class: "min-w-0 truncate", "data-job": "label")
+          safe_join([
+            tag.template(tag.li(tag.a(safe_join([ time, label ], " "), **@job_link, class: JOB_LINK_CLASS,
+                                                                               tabindex: -1)),
+                         "data-shadcn--event-calendar-person-card-target": "jobLink"),
+            tag.template(tag.li(tag.span(safe_join([ time, label ], " "), class: JOB_LINK_CLASS)),
+                         "data-shadcn--event-calendar-person-card-target": "jobText")
+          ])
         end
 
         # The tooltip's own arrow (`Tooltip::Content`), which the floating
@@ -573,9 +597,7 @@ module Shadcn
           ])
           chip = { "data-slot": "event-calendar-day-assignee", "data-free": "true", "data-person": assignee.name,
                    class: "#{ASSIGNEE_CLASS} #{FREE_CLASS}" }
-          person_card(assignee, chip, body) do
-            tag.p(shadcn_t("event_calendar.free_note"), class: "mt-2 text-sm leading-snug")
-          end
+          person_card(assignee, chip, body)
         end
 
         # One chip per intervention, in the order the day happens: the clock, who

@@ -1358,6 +1358,26 @@ the way to stop paying for it is to stop rendering it.** Every toolbar control
 in this reading is now state the caller owns, and a link when the caller can
 name the URL of the other state.
 
+**Every person's chip carried its own hover card**, trigger and content, so the
+cut by person paid for a card per chip whether anyone hovered or not. On a host
+month with 283 chips that was 965 KB of a 1255 KB page and about 56 ms of
+render. A chip now carries its card's data as JSON in
+`data-event-calendar-person-card` (name, phone, person URL, jobs as
+`[time, label, href]`, `free`), and the month draws one card after the grid,
+empty, with its pieces hidden and a `<template>` per kind of job row.
+`event-calendar-person-card` listens on the calendar root (`pointerover`,
+`pointerout`, `focusin`, `focusout`), fills the card from the chip and anchors
+it there with the same `FloatingLayer`, delays and arrow as before.
+
+The controller sits on a `display:contents` wrapper and not on the card:
+`FloatingLayer` moves the content into its positioning wrapper, and a
+controller on the moved element is disconnected by the move, whose
+`disconnect()` closes the card it has just opened.
+
+The card's markup is still HoverCard's content (its classes, `data-state`, the
+arrow); it exists once. The chip keeps `tabindex="0"` and `data-state`, so focus
+opens the card as hover does.
+
 ## The keyboard
 
 `role="grid"` on the weeks, `role="row"` on each, `role="gridcell"` and

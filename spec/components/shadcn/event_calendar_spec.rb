@@ -2619,6 +2619,12 @@ RSpec.describe Shadcn::EventCalendar::Component do
 
     def day_four = painted.at_css("[data-slot=event-calendar-day][data-day='2026-08-04']")
 
+    def card_of(chip) = JSON.parse(chip["data-event-calendar-person-card"])
+
+    def cards_on(date)
+      painted.css("[data-day='#{date}'] [data-event-calendar-person-card]").to_h { |chip| [ chip["data-person"], card_of(chip) ] }
+    end
+
     # The grid's cap counts the ones it leaves out: it used to count them all.
     it "counts only the operators the grid leaves out", :aggregate_failures do
       render_month(max_chips: 3)
@@ -2651,32 +2657,40 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(day_four.at_css("[data-slot=event-calendar-day-rest]")).to be_nil
     end
 
-    # A free chip opens the busy chips' card rather than the browser's own
-    # tooltip, saying it has no job; every card ends with the person's page
-    # when the host gives one.
     it "gives a free chip the card, and every card the person's link", :aggregate_failures do
       render_month(arrangement: :rows, roster: %w[Ada Zoe], person_url: ->(person) { "/people/#{person.name}" })
 
-      day = painted.at_css("[data-day='2026-08-04']")
-      zoe = day.at_css("[data-person=Zoe]")
-      expect(zoe["title"]).to be_nil
-      card = day.css("[data-slot=event-calendar-day-assignee-jobs]").find { |one| one.text.include?("Zoe") }
-      expect(card.text).to include("Not assigned to any job")
-      expect(card.css("a").map { |link| link["href"] }).to eq([ "/people/Zoe" ])
-      ada = day.css("[data-slot=event-calendar-day-assignee-jobs]").find { |one| one.text.include?("Ada") }
-      expect(ada.css("a").last["href"]).to eq("/people/Ada")
+      cards = cards_on("2026-08-04")
+      expect(painted.at_css("[data-day='2026-08-04'] [data-person=Zoe]")["title"]).to be_nil
+      expect(cards["Zoe"]).to eq("name" => "Zoe", "url" => "/people/Zoe", "jobs" => [], "free" => true)
+      expect(cards["Ada"]).to include("url" => "/people/Ada", "free" => false)
     end
 
-    # The phone under the name, a link to call; none for a person without.
-    it "shows a person's phone under the name as a link to call", :aggregate_failures do
+    it "gives a person's phone to their card; none for a person without", :aggregate_failures do
       render_month(arrangement: :rows, roster: %w[Ada Zoe],
                    person_phone: ->(person) { "+39 333 123 4567" if person.name == "Zoe" })
 
-      cards = painted.css("[data-day='2026-08-04'] [data-slot=event-calendar-day-assignee-jobs]")
-      zoe = cards.find { |card| card.text.include?("Zoe") }
-      expect(zoe.at_css("a[href='tel:+393331234567']").text).to eq("+39 333 123 4567")
-      ada = cards.find { |card| card.text.include?("Ada") }
-      expect(ada.css("a[href^='tel:']")).to be_empty
+      cards = cards_on("2026-08-04")
+      expect(cards["Zoe"]["phone"]).to eq("+39 333 123 4567")
+      expect(cards["Ada"]).not_to have_key("phone")
+    end
+
+    it "draws one card for the whole month, with the pieces the chips fill", :aggregate_failures do
+      render_month(arrangement: :rows, roster: %w[Ada Zoe], person_url: ->(person) { "/people/#{person.name}" })
+
+      card = painted.css("[data-slot=event-calendar-day-assignee-jobs]")
+      expect(card.size).to eq(1)
+      expect(card.first.parent["data-controller"]).to eq("shadcn--event-calendar-person-card")
+      expect(card.first["class"]).to include("bg-foreground")
+      expect(card.first.text).to include("Not assigned to any job", "Open profile")
+      expect(Nokogiri::HTML5.fragment(rendered_content.to_s)
+               .css("[data-slot=event-calendar-day-assignee-jobs] template").size).to eq(2)
+    end
+
+    it "draws no card when no chip opens one" do
+      render_inline(described_class.new(month: Date.new(2026, 8, 1), reading: :workload, events:))
+
+      expect(painted.at_css("[data-slot=event-calendar-day-assignee-jobs]")).to be_nil
     end
 
     # Every chip names its person for the hover that marks theirs across the
@@ -2699,11 +2713,9 @@ RSpec.describe Shadcn::EventCalendar::Component do
                      ])
       render_month(arrangement: :rows, job_url: ->(event, day) { "/calendar?date=#{day}&open=#{event.url}" })
 
-      card = painted.at_css("[data-day='2026-08-04'] [data-slot=event-calendar-day-assignee-jobs]")
-      expect(card["class"]).to include("bg-foreground")
-      expect(card.css("a").map { |link| [ link.text.squish, link["href"] ] }).to eq([
-        [ "08:00 Rossi", "/calendar?date=2026-08-04&open=/jobs/1" ],
-        [ "15:00 Bianchi", "/calendar?date=2026-08-04&open=/jobs/2" ]
+      expect(cards_on("2026-08-04")["Ada"]["jobs"]).to eq([
+        [ "08:00", "Rossi", "/calendar?date=2026-08-04&open=/jobs/1" ],
+        [ "15:00", "Bianchi", "/calendar?date=2026-08-04&open=/jobs/2" ]
       ])
     end
 

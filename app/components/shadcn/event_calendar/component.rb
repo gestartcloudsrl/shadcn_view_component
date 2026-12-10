@@ -1022,10 +1022,12 @@ module Shadcn
       def call
         render_element(body: safe_join([ header, grid, (agenda_drawer? ? agenda_drawer : agenda if agenda?),
                                         (drawer_hint if agenda_drawer?), (selection_announcer if agenda_drawer?),
-                                        announcer, (prototypes if client_drawn?) ].compact))
+                                        announcer, reading_layer, (prototypes if client_drawn?) ].compact))
       end
 
       private
+
+      def reading_layer = nil
 
       # Bars and a "+N" from `sm` up, or marks at every width. Decided per
       # calendar rather than per cell, because two cells in one grid made of
