@@ -2991,11 +2991,12 @@ RSpec.describe "Event calendar", :js do
 
   # A row reading's day is a strip that scrolls sideways with its bar hidden:
   # the trackpad reaches past its edge, a mouse wheel did not, and scrolled the
-  # page instead. Over a strip the wheel now scrolls the strip, always — even at
-  # the edge and even when everything fits — so the page holds still while the
-  # pointer stays on it. A real wheel, through WebDriver, because what is being
-  # proved is the page *not* scrolling, and only the browser's own default can
-  # fail to happen.
+  # page instead. Over a strip the wheel now scrolls the strip while the strip
+  # can move that way; when everything fits, or the strip is at the edge the
+  # wheel points to, the page scrolls, as a scrolling box hands the wheel on.
+  # A mouse can also drag the strip sideways. A real wheel and a real drag,
+  # through WebDriver, because what is being proved is which of page and
+  # strip moves, and only the browser's own default can fail to happen.
   describe "the wheel over a row reading's strip" do
     before do
       page.driver.browser.manage.window.resize_to(820, 700)
@@ -3078,18 +3079,18 @@ RSpec.describe "Event calendar", :js do
             expect(moved[:page]).to eq(0)
           end
 
-          it "holds the page still at the strip's right edge", :aggregate_failures do
+          it "hands the wheel to the page at the strip's right edge", :aggregate_failures do
             page.execute_script("const s = document.querySelector('[data-wheel=over]'); s.scrollLeft = s.scrollWidth")
 
             moved = wheel_over("over")
 
-            expect(moved[:prevented]).to all(be(true))
-            expect(moved[:page]).to eq(0)
+            expect(moved[:prevented]).to all(be(false))
+            expect(moved[:page]).to be_positive
           end
 
           # The overflowing strip cut down to its first chip, rather than
           # hoping the generator left a quiet day in this reading.
-          it "holds the page still over a strip with nothing past its edge", :aggregate_failures do
+          it "hands the wheel to the page over a strip with nothing past its edge", :aggregate_failures do
             fits = page.evaluate_script(<<~JS)
               (() => {
                 const strip = document.querySelector("[data-wheel=over]")
@@ -3099,7 +3100,21 @@ RSpec.describe "Event calendar", :js do
             JS
 
             expect(fits).to be(true)
-            expect(wheel_over("over")[:page]).to eq(0)
+            expect(wheel_over("over")[:page]).to be_positive
+          end
+
+          # A mouse holds the strip and drags it sideways; the strip follows
+          # and is left without the dragging mark.
+          it "scrolls the strip under a mouse drag", :aggregate_failures do
+            element = find("[data-wheel=over]")
+            page.execute_script("arguments[0].scrollIntoView({ block: 'center' })", element)
+            before = element.evaluate_script("this.scrollLeft")
+
+            page.driver.browser.action.move_to(element.native, (element.native.size.width / 2) - 10, 0)
+                .click_and_hold.move_by(-60, 0).move_by(-60, 0).release.perform
+
+            expect(element.evaluate_script("this.scrollLeft")).to be > before
+            expect(element.evaluate_script("this.dataset.dragging === undefined")).to be(true)
           end
 
           it "leaves Shift and Ctrl to the browser", :aggregate_failures do

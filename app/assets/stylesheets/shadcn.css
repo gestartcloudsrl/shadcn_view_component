@@ -898,6 +898,15 @@
    `tailwind_merge` cannot see inside a class name, so the contract that a
    caller beats a component default rests on the cascade here rather than on
    the postprocessor. */
+/* A row reading's day strip while a mouse drags it sideways
+   (`event_calendar_controller.js`, `stripDragStart`): the hand that holds
+   it, and no text selected as the pointer crosses the chips. */
+[data-slot="event-calendar-day-items"][data-dragging],
+[data-slot="event-calendar-day-assignees"][data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
 @layer components {
   .shadcn-event-calendar-chip {
     @apply flex w-full flex-col gap-[3px] overflow-hidden;

@@ -5,6 +5,13 @@ import { tabbable } from "shadcn/focus"
 // A line of wheel, in pixels, for a browser that reports the wheel in lines.
 const WHEEL_LINE = 16
 
+// How far a mouse press moves on a strip before it is a drag, in pixels:
+// less is a click on a chip, which opens its popover as before.
+const DRAG_THRESHOLD = 5
+
+// A row reading's day strips, the ones the wheel and a mouse drag scroll.
+const STRIP = "[data-slot='event-calendar-day-assignees'], [data-slot='event-calendar-day-items']"
+
 // Where the weekend (open or closed) and the density are remembered: one
 // answer per browser, whatever the month or the page.
 const WEEKEND_KEY = "shadcn-event-calendar-weekend"
@@ -190,6 +197,16 @@ export default class extends Controller {
     this.onWheel = this.stripWheel.bind(this)
     this.element.addEventListener("wheel", this.onWheel, { passive: false })
 
+    // A mouse drags a strip sideways too, delegated as the wheel is. The
+    // click that ends a drag is swallowed in the capture phase, before the
+    // event popover's own listener on the same root opens a chip.
+    this.onDragStart = this.stripDragStart.bind(this)
+    this.onDragMove = this.stripDragMove.bind(this)
+    this.onDragEnd = this.stripDragEnd.bind(this)
+    this.onDragClick = this.stripDragClick.bind(this)
+    this.element.addEventListener("pointerdown", this.onDragStart)
+    this.element.addEventListener("click", this.onDragClick, true)
+
     // Cut by person, the pointer on an operator's chip marks theirs on every
     // other day. Delegated as the wheel is, and on `pointerover`: the busy
     // chip is a hover card's trigger, whose own `data-action` a chip's would
@@ -203,6 +220,9 @@ export default class extends Controller {
   disconnect() {
     this.compactRoom?.removeEventListener("change", this.onCompactRoom)
     this.element.removeEventListener("wheel", this.onWheel, { passive: false })
+    this.element.removeEventListener("pointerdown", this.onDragStart)
+    this.element.removeEventListener("click", this.onDragClick, true)
+    this.stopDragListening()
     this.element.removeEventListener("pointerover", this.onPersonOver)
     this.element.removeEventListener("pointerout", this.onPersonOut)
   }
@@ -234,9 +254,11 @@ export default class extends Controller {
   // A row reading's day is a strip of chips that scrolls sideways with its
   // scrollbar hidden: a trackpad or a finger can reach past its edge, a mouse
   // wheel cannot, and there is no bar to drag. So over a strip the vertical
-  // wheel scrolls the strip — always, even at its edge and even when every
-  // chip fits, so the page never moves while the pointer stays on it. The page
-  // scrolls from the dates column or from outside the rows.
+  // wheel scrolls the strip, while the strip has room to go that way: when
+  // every chip fits, or the strip is already at the edge the wheel points
+  // to, the wheel is the page's, as a scrolling box hands it on in the
+  // browser. Before, the strip kept the wheel always, and a page read with a
+  // mouse stopped under the pointer at every day it crossed.
   //
   // A strip is one only while its overflow is not `visible`: that follows the
   // `rows` variant (below `lg`, or `data-arrangement="rows"`) without
@@ -247,14 +269,91 @@ export default class extends Controller {
     if (event.shiftKey || event.ctrlKey) return
     if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
 
-    const strip = event.target.closest?.(
-      "[data-slot='event-calendar-day-assignees'], [data-slot='event-calendar-day-items']"
-    )
-    if (!strip || !this.element.contains(strip)) return
-    if (getComputedStyle(strip).overflowX === "visible") return
+    const strip = this.stripOf(event.target)
+    if (!strip) return
+
+    const delta = this.wheelPixels(event, strip)
+    if (!this.canScroll(strip, delta)) return
 
     event.preventDefault()
-    strip.scrollLeft += this.wheelPixels(event, strip)
+    strip.scrollLeft += delta
+  }
+
+  // Whether the strip can move by `delta`: it overflows, and is not already
+  // at the edge `delta` points to (a pixel of slack for fractional widths).
+  canScroll(strip, delta) {
+    const room = strip.scrollWidth - strip.clientWidth
+    if (room <= 1) return false
+    if (delta < 0) return strip.scrollLeft > 1
+    return strip.scrollLeft < room - 1
+  }
+
+  // The strip under `target`, while it is one (see `stripWheel`).
+  stripOf(target) {
+    const strip = target?.closest?.(STRIP)
+    if (!strip || !this.element.contains(strip)) return null
+    if (getComputedStyle(strip).overflowX === "visible") return null
+    return strip
+  }
+
+  // **A mouse drags a strip sideways.** A finger and a trackpad already
+  // scroll it; a mouse had only the wheel. The press starts nothing: past
+  // `DRAG_THRESHOLD` pixels sideways it becomes a drag, the strip follows
+  // the pointer and the click that ends it opens no popover. A press that
+  // stays put is a click on a chip, as before. Only the main button, and only
+  // on a strip that overflows.
+  stripDragStart(event) {
+    if (event.pointerType !== "mouse" || event.button !== 0) return
+
+    const strip = this.stripOf(event.target)
+    if (!strip || strip.scrollWidth - strip.clientWidth <= 1) return
+
+    this.drag = { strip, pointerId: event.pointerId, x: event.clientX, left: strip.scrollLeft, moved: false }
+    window.addEventListener("pointermove", this.onDragMove)
+    window.addEventListener("pointerup", this.onDragEnd)
+    window.addEventListener("pointercancel", this.onDragEnd)
+  }
+
+  stripDragMove(event) {
+    const drag = this.drag
+    if (!drag || event.pointerId !== drag.pointerId) return
+
+    const dx = event.clientX - drag.x
+    if (!drag.moved) {
+      if (Math.abs(dx) < DRAG_THRESHOLD) return
+      drag.moved = true
+      drag.strip.dataset.dragging = ""
+      drag.strip.setPointerCapture?.(event.pointerId)
+    }
+    event.preventDefault()
+    drag.strip.scrollLeft = drag.left - dx
+  }
+
+  stripDragEnd(event) {
+    const drag = this.drag
+    if (!drag || event.pointerId !== drag.pointerId) return
+
+    if (drag.moved) {
+      delete drag.strip.dataset.dragging
+      // The click that follows this release is the drag's, not a chip's.
+      this.dragJustEnded = true
+      setTimeout(() => { this.dragJustEnded = false }, 0)
+    }
+    this.drag = null
+    this.stopDragListening()
+  }
+
+  stripDragClick(event) {
+    if (!this.dragJustEnded) return
+    this.dragJustEnded = false
+    event.preventDefault()
+    event.stopPropagation()
+  }
+
+  stopDragListening() {
+    window.removeEventListener("pointermove", this.onDragMove)
+    window.removeEventListener("pointerup", this.onDragEnd)
+    window.removeEventListener("pointercancel", this.onDragEnd)
   }
 
   // `deltaMode` 1 is lines (Firefox's mouse wheel) and 2 is pages.
