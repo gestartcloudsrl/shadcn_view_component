@@ -1,0 +1,12 @@
+<%# The working week open and the weekend closed: Saturday and Sunday shrink to
+    a strip with the day number and a dot where there is something on, and the
+    button in the header opens them. The design library's "Calendario grid
+    compact". The workload reading, since that is where a host lays out a month
+    of jobs, and with a job on a weekend so the dot has something to say. %>
+<%= render(Shadcn::EventCalendar::Component.new(
+      month: Date.new(2026, 8, 1),
+      selected: Date.new(2026, 8, 20),
+      reading: :workload,
+      weekend: :closed,
+      events: Shadcn::EventCalendar::Preview.workload_events(per_day: 0..3, crew: 1..4, colored: true, all_day: 1, spanning: 2)
+    )) %>

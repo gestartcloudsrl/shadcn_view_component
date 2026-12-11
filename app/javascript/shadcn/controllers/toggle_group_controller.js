@@ -2,7 +2,8 @@ import { Controller } from "@hotwired/stimulus"
 import { directionAwareKey, readDirection } from "shadcn/direction"
 
 // Radix's ToggleGroup, in both `single` and `multiple` modes, with the roving
-// tabindex its items use.
+// tabindex its items use. In `single` mode the items are radios
+// (`aria-checked`), in `multiple` toggles (`aria-pressed`), as Radix's.
 export default class extends Controller {
   static targets = [ "item", "input" ]
   static values = { type: { type: String, default: "single" }, value: String }
@@ -64,7 +65,7 @@ export default class extends Controller {
     this.itemTargets.forEach((item) => {
       const on = selected.includes(item.dataset.value || "")
       item.dataset.state = on ? "on" : "off"
-      item.setAttribute("aria-pressed", String(on))
+      item.setAttribute(this.multiple ? "aria-pressed" : "aria-checked", String(on))
       item.setAttribute("tabindex", item === (enabled.find((i) => selected.includes(i.dataset.value)) || enabled[0]) ? "0" : "-1")
     })
 

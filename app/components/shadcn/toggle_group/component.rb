@@ -9,7 +9,7 @@ module Shadcn
     class Component < ApplicationViewComponent
       include Concerns::SubmitsValue
       renders_many :items, ->(**kwargs, &block) {
-        Item::Component.new(variant:, size:, spacing:, **kwargs, &block)
+        Item::Component.new(variant:, size:, spacing:, type:, **kwargs, &block)
       }
 
       slot_name :"toggle-group"
@@ -36,6 +36,7 @@ module Shadcn
 
       def element_attributes(**defaults)
         super(**{
+          role: "group",
           "data-variant" => variant,
           "data-size" => size,
           "data-spacing" => spacing,

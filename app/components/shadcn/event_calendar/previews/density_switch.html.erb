@@ -1,0 +1,20 @@
+<%# How much of a job a chip shows, under `density:`: the toolbar's "View"
+    switch moves the calendar between one line a job (Mini), the whole chip two
+    to a row (Compact) and one to a row (Extended), and the browser keeps the
+    choice. Every job stays on its day in all three.
+
+    With the two options that go with a month of jobs: `default_icon:`, the
+    icon a chip starts with when its event names none, and an event placed in
+    the day's head (`placement: :head`) — who is away, as a face beside the
+    day's number rather than a chip among the jobs. %>
+<%= render(Shadcn::EventCalendar::Component.new(
+      month: Date.new(2026, 8, 1),
+      selected: Date.new(2026, 8, 20),
+      reading: :workload,
+      density: :compact,
+      default_icon: "check",
+      events: Shadcn::EventCalendar::Preview.workload_events(per_day: 0..3, crew: 1..4, colored: true, spanning: 2) + [
+        { title: "Holiday - Grace Hopper", assignees: [ "Grace Hopper" ], placement: :head, color: :violet,
+          starts_at: Date.new(2026, 8, 19), ends_at: Date.new(2026, 8, 21) }
+      ]
+    )) %>

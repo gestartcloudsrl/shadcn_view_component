@@ -15,10 +15,15 @@ module Shadcn
         default_tag :button
         slot_name :"toggle-group-item"
 
-        attr_reader :value, :variant, :size, :spacing, :pressed, :disabled
+        attr_reader :value, :variant, :size, :spacing, :pressed, :disabled, :type
 
+        # `type:` comes from the group, as Radix's context hands it down. A
+        # `single` group is a choice of one, and Radix says so: each item is a
+        # `radio` with `aria-checked`, and `aria-pressed` goes. A `multiple`
+        # group keeps the toggles' `aria-pressed`.
         def initialize(value:, variant: :default, size: :default, spacing: 0,
-                       pressed: false, disabled: false, **attributes)
+                       pressed: false, disabled: false, type: :multiple, **attributes)
+          @type = type&.to_sym || :multiple
           @value = value.to_s
           @variant = variant&.to_sym || :default
           @size = size&.to_sym || :default
@@ -33,7 +38,7 @@ module Shadcn
             type: "button",
             disabled: (true if disabled),
             tabindex: "-1",
-            "aria-pressed" => pressed.to_s,
+            **state_attributes,
             "data-state" => (pressed ? "on" : "off"),
             "data-value" => value,
             "data-variant" => variant,
@@ -44,6 +49,12 @@ module Shadcn
             "data-action" => "click->shadcn--toggle-group#toggle " \
                              "keydown->shadcn--toggle-group#keydown"
           }.merge(defaults))
+        end
+
+        def state_attributes
+          return { "aria-pressed" => pressed.to_s } unless type == :single
+
+          { role: "radio", "aria-checked" => pressed.to_s }
         end
 
         def css_classes(extra = nil)

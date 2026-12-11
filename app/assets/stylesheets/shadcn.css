@@ -11,6 +11,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The event calendar's workload reading lays a month out as one row per day
+ * below `lg` and as a seven-column grid above it. Its toolbar can force the
+ * rows at any width, and a media query is not something a button can reach —
+ * so the breakpoint and the override are two rules behind one variant name,
+ * and `EventCalendar::Component::ROWS_TOKENS` writes each rule once.
+ *
+ * Order matters: the unconditional rule comes second, so above `lg` the
+ * forced arrangement wins. `:where()` keeps both at zero specificity, which
+ * is what leaves source order in charge. */
+@custom-variant rows {
+  @media (width < 64rem) { &:where([data-rows]) { @slot } }
+  &:where([data-rows][data-arrangement="rows"]) { @slot }
+}
+
+/* The complement, for the rules that must not apply in a row rather than apply
+ * and be undone there. A reset cannot do that job: `:where()` above keeps `rows`
+ * at zero specificity, so a `rows:` reset loses to any rule carrying one more
+ * attribute, whatever order the two are written in.
+ *
+ * Written out rather than derived — a media query has no negation — so the two
+ * agree only because they are edited together. That is why this is here and not
+ * spelled `lg:` at the call site: five lines apart it is a pairing someone can
+ * see, and 64rem appears twice on one screen instead of twice in two files. */
+@custom-variant not-rows {
+  @media (width >= 64rem) { &:where([data-rows]:not([data-arrangement="rows"])) { @slot } }
+}
+
 /* --------------------------------------------------------------------------
  * Design tokens
  * ------------------------------------------------------------------------ */
@@ -850,4 +877,107 @@
   font-size: var(--shadcn-input-otp-height, 2.25rem);
   font-family: monospace;
   font-variant-numeric: tabular-nums;
+}
+
+/* The one component class in this stylesheet, and the exception needs its
+   reason. Everything else here is a token, a variant or an animation utility,
+   because the port is 1:1 on *classes* and not merely on appearance: an
+   inspector on a host's button has to show what ui.shadcn.com shows, and
+   `parity_spec` proves it by reading upstream's TSX and demanding every class
+   React emits be present in the Ruby. A rule moved in here is invisible to
+   that, so nothing upstream owns may move.
+
+   The workload chip has no upstream. Its rules were 390 bytes repeated on
+   every chip — 24 KB of a 246 KB month for something that never varies — and
+   the alternative measured against this one was carrying them on the root
+   behind `[&_:is([data-slot=…],[data-slot=…])]:`, eighteen times. Within
+   0.4 KB of each other and not close on reading.
+
+   A caller's utility still wins: `rounded-none` beside this class computes to
+   `0px`, in either order in the attribute. That matters because
+   `tailwind_merge` cannot see inside a class name, so the contract that a
+   caller beats a component default rests on the cascade here rather than on
+   the postprocessor. */
+/* A row reading's day strip while a mouse drags it sideways
+   (`event_calendar_controller.js`, `stripDragStart`): the hand that holds
+   it, and no text selected as the pointer crosses the chips. */
+[data-slot="event-calendar-day-items"][data-dragging],
+[data-slot="event-calendar-day-assignees"][data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+@layer components {
+  .shadcn-event-calendar-chip {
+    @apply flex w-full flex-col gap-[3px] overflow-hidden;
+    @apply border-t-[3px] border-t-[var(--event-color)] bg-[color-mix(in_oklab,var(--event-color)_var(--event-calendar-chip-tint,12%),transparent)] px-1.5 pt-1.5 pb-[5px];
+    @apply text-(--event-ink);
+    @apply data-[continues-before]:rounded-s-none data-[continues-after]:rounded-e-none;
+    @apply data-[continues-before]:border-s-2 data-[continues-before]:border-s-[var(--event-color)];
+    @apply data-[continues-after]:border-e-2 data-[continues-after]:border-e-[var(--event-color)];
+  }
+
+  /* While a chip's popover is open (`event_popover:`), every other chip on the
+     calendar fades to 30%, so the one being read stands out; closing the
+     popover turns `aria-expanded` back and the rest return. A rule rather than
+     a class on the root: it reads a state across the whole calendar, which no
+     single element's class can. On the slot, not the class, so the hours'
+     chips, which do not carry the class, fade too. */
+  [data-slot="event-calendar"]:has([data-slot="event-calendar-day-item"][aria-expanded="true"])
+    [data-slot="event-calendar-day-item"]:not([aria-expanded="true"]) {
+    @apply opacity-30 transition-opacity;
+  }
+
+  /* A done job steps back so the day's open work reads first, and comes
+     back to full under the pointer, under keyboard focus and while its own
+     popover is open. Its ground and its rail fade, never its text: at 50%
+     opacity the title fell to 3.2:1, under the 4.5 a 12px label needs. The
+     ground takes `--event-calendar-done-tint` (6% unless the host says),
+     the rail 40% of its colour. The popover's fade above still takes a done
+     chip down to 30% when another chip is being read. */
+  [data-slot="event-calendar-day-item"][data-done] {
+    @apply transition-colors;
+  }
+  [data-slot="event-calendar-day-item"][data-done]:not(:hover, :focus-visible, [aria-expanded="true"]) {
+    --event-calendar-chip-tint: var(--event-calendar-done-tint, 6%);
+    border-color: color-mix(in oklab, var(--event-color) 40%, transparent) !important;
+  }
+
+  /* A lit face in a day's head (`event-calendar-strip`) stretches across
+     its day, out to the cell's edges and over the grid's line, at its own
+     height and in its own tint, centred on the head's line as it sat. The
+     day's number stays readable above it (its label is `display:
+     contents`, so the number itself is lifted), and the initials stay where
+     they sat, beside the count, at `--strip-end` from the head's end.
+     Its Tooltip's trigger fills the strip, so the pointer stays on it as the
+     face grows and the Tooltip, centred on the day, stays open. Every face
+     of the same event lights together, so its days join into one band. */
+  [data-slot="event-calendar-day-head"]:has(> [data-slot="event-calendar-day-faces"] [data-lit]) {
+    position: relative;
+  }
+  [data-slot="event-calendar-day-head"]:has(> [data-slot="event-calendar-day-faces"] [data-lit])
+    [data-slot="event-calendar-day-number"],
+  [data-slot="event-calendar-day-head"]:has(> [data-slot="event-calendar-day-faces"] [data-lit])
+    > :not([data-slot="event-calendar-day-faces"], [data-slot="event-calendar-day-label"]) {
+    position: relative;
+    z-index: 30;
+  }
+  [data-slot="event-calendar-day-face"][data-lit] {
+    position: absolute;
+    z-index: 20;
+    inset-inline: calc(var(--spacing) * -1.5 - 1px);
+    top: 50%;
+    translate: 0 -50%;
+    height: calc(var(--spacing) * 4);
+    background: color-mix(in oklab, var(--event-color) var(--event-calendar-head-tint, 16%), var(--background));
+  }
+  [data-slot="event-calendar-day-face"][data-lit] [data-slot="tooltip-trigger"] {
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline-end: calc(var(--spacing) * 1.5 + 1px + var(--strip-end, 0px));
+  }
+  [data-slot="event-calendar-day-face"][data-lit] [data-slot="avatar"] {
+    background: transparent !important;
+  }
 }

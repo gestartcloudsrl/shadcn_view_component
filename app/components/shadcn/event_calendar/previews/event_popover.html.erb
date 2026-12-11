@@ -1,0 +1,28 @@
+<%# A press on a chip opens the event in a Popover (`event_popover:`), and the
+    other chips fade while it is open. The first and the last job name a
+    `turbo_frame` in their `attributes`, so their chips open the calendar's
+    one popover, whose `<turbo-frame>` loads the pressed chip's `url`; the
+    second has a `url` alone and is a plain link; the third has neither and
+    stays a `span`.
+
+    With days a press does nothing to (`selectable: false`): a chip that is a
+    button cannot sit inside a day that is a link or a button itself. %>
+<%= render(Shadcn::EventCalendar::Component.new(
+      month: Date.new(2026, 8, 1),
+      selected: Date.new(2026, 8, 20),
+      reading: :workload,
+      selectable: false,
+      agenda: false,
+      event_popover: true,
+      events: [
+        { id: 1, title: "Boiler service", starts_at: Time.zone.local(2026, 8, 5, 9), color: "--chart-2",
+          assignees: [ "Marco Rossi" ], url: "/calendar/events/1",
+          attributes: { data: { turbo_frame: "event" } } },
+        { id: 2, title: "Flue inspection", starts_at: Time.zone.local(2026, 8, 5, 13), color: :green,
+          assignees: [ "Luca Verdi" ], url: "/calendar/events/2" },
+        { id: 3, title: "Stock take", starts_at: Time.zone.local(2026, 8, 6, 8) },
+        { id: 4, title: "Valve swap", starts_at: Time.zone.local(2026, 8, 19, 10), color: "--chart-4",
+          assignees: [ "Marco Rossi" ], url: "/calendar/events/4",
+          attributes: { data: { turbo_frame: "event" } } }
+      ]
+    )) %>

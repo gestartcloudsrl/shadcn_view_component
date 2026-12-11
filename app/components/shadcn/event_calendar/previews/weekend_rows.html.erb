@@ -1,0 +1,14 @@
+<%# The closed weekend in rows: Saturday and Sunday are short grey rows with
+    the date alone, and the button at the end of Saturday's opens them — the
+    design library's "Calendario rows extended". With days a press does nothing
+    to (`selectable: false`), which is where the button can sit in the row. %>
+<%= render(Shadcn::EventCalendar::Component.new(
+      month: Date.new(2026, 8, 1),
+      selected: Date.new(2026, 8, 20),
+      reading: :workload,
+      arrangement: :rows,
+      selectable: false,
+      agenda: false,
+      weekend: :closed,
+      events: Shadcn::EventCalendar::Preview.workload_events(per_day: 0..3, crew: 1..4, colored: true, all_day: 1, spanning: 2)
+    )) %>
