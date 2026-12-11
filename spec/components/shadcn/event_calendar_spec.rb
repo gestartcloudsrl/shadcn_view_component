@@ -430,7 +430,7 @@ RSpec.describe Shadcn::EventCalendar::Component do
 
       expect(root["data-density"]).to eq("compact")
       expect(items.map { |item| item["data-value"] }).to eq(%w[mini compact extended])
-      expect(items.map { |item| item["aria-pressed"] }).to eq(%w[false true false])
+      expect(items.map { |item| item["aria-checked"] }).to eq(%w[false true false])
       expect(switch.at_css("[data-slot=toggle-group]")["data-action"])
         .to include("shadcn--toggle-group:change->shadcn--event-calendar#density")
     end

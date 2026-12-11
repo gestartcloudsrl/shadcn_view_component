@@ -3222,7 +3222,7 @@ RSpec.describe "Event calendar", :js do
       click_button "Mini"
 
       expect(page).to have_css("#{calendar}[data-density=mini]")
-      expect(page).to have_css("button[aria-pressed=true]", text: "Mini")
+      expect(page).to have_css("button[aria-checked=true]", text: "Mini")
       expect(chips_on("2026-08-20")).to eq(before_switch)
     end
 
@@ -3230,7 +3230,7 @@ RSpec.describe "Event calendar", :js do
       click_button "Compact"
 
       expect(page).to have_css("#{calendar}[data-density=compact]")
-      expect(page).to have_css("button[aria-pressed=true]", text: "Compact")
+      expect(page).to have_css("button[aria-checked=true]", text: "Compact")
     end
 
     it "remembers the choice for the next calendar" do
@@ -3238,7 +3238,7 @@ RSpec.describe "Event calendar", :js do
       visit_preview("event_calendar", :density_switch)
 
       expect(page).to have_css("#{calendar}[data-density=extended]")
-      expect(page).to have_css("button[aria-pressed=true]", text: "Extended")
+      expect(page).to have_css("button[aria-checked=true]", text: "Extended")
     end
 
     # Below 1200px a compact month draws as extended and the switch says so;
@@ -3251,14 +3251,14 @@ RSpec.describe "Event calendar", :js do
 
       page.driver.browser.manage.window.resize_to(1100, 1000)
 
-      expect(page).to have_css("button[aria-pressed=true]", text: "Extended")
+      expect(page).to have_css("button[aria-checked=true]", text: "Extended")
       expect(page).to have_button("Compact", disabled: true)
       expect(page).to have_css("#{calendar}[data-density=compact]")
       expect(pairs.call).not_to eq("grid")
 
       page.driver.browser.manage.window.resize_to(1400, 1000)
 
-      expect(page).to have_css("button[aria-pressed=true]", text: "Compact")
+      expect(page).to have_css("button[aria-checked=true]", text: "Compact")
       expect(pairs.call).to eq("grid")
     end
   end
