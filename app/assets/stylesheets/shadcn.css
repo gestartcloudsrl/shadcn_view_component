@@ -928,19 +928,19 @@
     @apply opacity-30 transition-opacity;
   }
 
-  /* A done job steps back so the day's open work reads first, and comes
-     back to full under the pointer, under keyboard focus and while its own
-     popover is open. Its ground and its rail fade, never its text: at 50%
-     opacity the title fell to 3.2:1, under the 4.5 a 12px label needs. The
-     ground takes `--event-calendar-done-tint` (6% unless the host says),
-     the rail 40% of its colour. The popover's fade above still takes a done
-     chip down to 30% when another chip is being read. */
+  /* A done job steps back to 40%, card and text together, so the day's
+     open work reads first, and comes back whole under the pointer, under
+     keyboard focus and while its own popover is open. It used to fade only
+     its ground and rail and keep its text whole, for contrast: at 50% the
+     title was already about 3.2:1, under the 4.5 a 12px label needs, and at
+     40% it is lower still. The host chose it (Gestart, 17/12/2026): a done job is read by hovering
+     it. The popover's fade above still takes a done chip down to 30% when
+     another chip is being read. */
   [data-slot="event-calendar-day-item"][data-done] {
-    @apply transition-colors;
+    @apply transition-opacity;
   }
   [data-slot="event-calendar-day-item"][data-done]:not(:hover, :focus-visible, [aria-expanded="true"]) {
-    --event-calendar-chip-tint: var(--event-calendar-done-tint, 6%);
-    border-color: color-mix(in oklab, var(--event-color) 40%, transparent) !important;
+    @apply opacity-40;
   }
 
   /* A lit face in a day's head (`event-calendar-strip`) stretches across

@@ -1468,6 +1468,28 @@ RSpec.describe "Event calendar", :js do
   # puts every bar and mark through the clone, and choosing the day puts the
   # rows through it — so what is asserted here is the controller's copy of the
   # row, never the server's.
+  # At 40%, card and text together, until the pointer comes to it: the
+  # rule is CSS (`shadcn.css`), so only a browser can say it holds.
+  describe "a done job's chip" do
+    before do
+      visit_preview("event_calendar", :event_links)
+      wait_for_stimulus
+    end
+
+    let(:done) { first("[data-slot=event-calendar-day-item][data-done]") }
+
+    def opacity(node) = page.evaluate_script("getComputedStyle(arguments[0]).opacity", node).to_f
+
+    it "steps back to 40% and comes back whole under the pointer", :aggregate_failures do
+      expect(opacity(done)).to be_within(0.001).of(0.4)
+
+      done.hover
+      expect(page).to have_css("[data-slot=event-calendar-day-item][data-done]:hover")
+      sleep 0.3 # the opacity's transition
+      expect(opacity(done)).to eq(1.0)
+    end
+  end
+
   describe "a row the browser built" do
     before do
       page.driver.browser.manage.window.resize_to(1300, 900)

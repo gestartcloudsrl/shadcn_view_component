@@ -25,6 +25,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- A done job's chip (`data-done`) goes to 40% opacity, card and text
+  together, and back to full under the pointer, keyboard focus or its open
+  popover. It used to fade only its ground (`--event-calendar-done-tint`,
+  no longer read) and its rail, keeping the text whole.
 - `EventCalendar`'s chips draw their people as `Assignee::Crew`, fitted to
   the foot. Its controller replaces `shadcn--event-calendar-people`, and the
   "+n" and its roll are now `assignee-crew-more` and `assignee-crew-roll`.
