@@ -77,7 +77,14 @@ module Shadcn
         renders_one :eyebrow
         renders_one :title
         renders_one :description
-        renders_one :footer
+        # The footer takes attributes of its own, merged onto its element:
+        # `class: "md:hidden"` keeps a phone-only action out of the desk's
+        # drawer. They go on the footer itself because the panel leaves the
+        # root for the popover's content, out of reach of the root's classes.
+        renders_one :footer, lambda { |**attributes, &block|
+          @footer_attributes = attributes
+          capture(&block)
+        }
 
         slot_name :"popover-tray-root"
 
@@ -108,9 +115,14 @@ module Shadcn
 
         def title_id = "#{panel_id}-title"
 
+        def footer_attributes
+          merge_attributes({ class: FOOTER_CLASS, "data-slot": "popover-tray-footer" },
+                           @footer_attributes || {}).symbolize_keys
+        end
+
         def panel
           tag.section(safe_join([ header, tag.div(content, class: BODY_CLASS, "data-slot": "popover-tray-body"),
-                                  (tag.footer(footer, class: FOOTER_CLASS, "data-slot": "popover-tray-footer") if footer?) ].compact),
+                                  (tag.footer(footer, **footer_attributes) if footer?) ].compact),
                       id: panel_id, class: PANEL_CLASS, role: "region", inert: true,
                       "aria-labelledby": (title_id if title?),
                       "data-slot": "popover-tray", "data-state": "closed", "data-side": "right",

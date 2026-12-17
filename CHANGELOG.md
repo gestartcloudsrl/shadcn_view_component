@@ -13,7 +13,8 @@ All notable changes to this project are documented here. The format follows
   popover's edge on the side with room (`side: :auto`, or `:left` /
   `:right`), a step lower than the popover (12px shorter at each end, on the
   muted surface, the popover's shadow across the seam), and back in. It has
-  an eyebrow, a title, a description, a scrolling body and a footer. Below
+  an eyebrow, a title, a description, a scrolling body and a footer, which
+  takes attributes of its own (`with_footer(class: "md:hidden")`). Below
   `md` it covers the popover as a second sheet, with a back chevron at 44px.
   Escape and a press outside the popover close it first; closing the
   popover puts it away. The panel is moved to the end of the popover's
