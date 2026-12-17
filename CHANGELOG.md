@@ -38,6 +38,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The event calendar's chip whose popover is open takes a grey line on
+  its left, bottom and right (inset shadows, so the chip keeps its size), to
+  lift it off the calendar's ground; the top keeps the event's rail. So
+  does any element with `shadcn-event-calendar-chip` whose popover is open.
 - The event calendar's popover no longer clips (`overflow-hidden` moved from
   the content to its frame, which takes the content's radius) and is
   positioned without a stacking context (`relative z-auto`), so a

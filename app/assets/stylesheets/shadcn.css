@@ -928,6 +928,18 @@
     @apply opacity-30 transition-opacity;
   }
 
+  /* The chip whose popover is open is lifted off the calendar's ground by a
+     grey line on its left, bottom and right; the top keeps the
+     event's rail. Inset shadows rather than borders, so the chip keeps its
+     size and its text does not move. The class too, not only the slot: a
+     host's card built from the chip (Gestart's "oggi" column) opens the
+     same popover and takes the same line. */
+  [data-slot="event-calendar-day-item"][aria-expanded="true"],
+  .shadcn-event-calendar-chip[aria-expanded="true"] {
+    --chip-edge: color-mix(in oklab, var(--foreground) 25%, transparent);
+    box-shadow: inset 1px 0 0 var(--chip-edge), inset -1px 0 0 var(--chip-edge), inset 0 -1px 0 var(--chip-edge);
+  }
+
   /* A done job steps back to 40%, card and text together, so the day's
      open work reads first, and comes back whole under the pointer, under
      keyboard focus and while its own popover is open. It used to fade only
