@@ -166,7 +166,12 @@ module Shadcn
       # look like the `span` beside it, and the left alignment it does not
       # have by default.
       CHIP_TRIGGER_CLASS = "cursor-pointer text-left"
-      POPOVER_CONTENT_CLASS = "w-80 overflow-hidden p-0"
+      # The popover is positioned without a stacking context of its own
+      # (`relative z-auto`) and does not clip: a `Popover::Tray` in the
+      # event's preview is drawn from under its edge. The corners are cut by
+      # the frame inside it instead (`POPOVER_FRAME_CLASS`).
+      POPOVER_CONTENT_CLASS = "relative z-auto w-80 p-0"
+      POPOVER_FRAME_CLASS = "block overflow-hidden rounded-[inherit]"
       POPOVER_LOADING_CLASS = "flex min-h-24 items-center justify-center text-muted-foreground"
       # The chip reads in two lines, variant A of the design's "Card varianti
       # layout": the head (kind, client), then the foot (the marks, the clock,
@@ -316,7 +321,7 @@ module Shadcn
         content = render(Popover::Content::Component.new(**popover_content_attributes, "data-shadcn--popover-target": nil,
                                                                                          target => "content")) do
           content_tag("turbo-frame", popover_loading, target: "_top", "data-slot": "event-calendar-popover-frame",
-                                                      target => "frame")
+                                                      class: POPOVER_FRAME_CLASS, target => "frame")
         end
         tag.div(safe_join([ content, tag.template(popover_loading, target => "loading") ]),
                 style: "display:contents", "data-controller": "shadcn--event-calendar-popover")

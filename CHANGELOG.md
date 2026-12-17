@@ -8,6 +8,19 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `Popover::Tray`: a popover's drawer, kept in a pocket under it. Its
+  trigger sits in the popover's body; the panel slides out from beneath the
+  popover's edge on the side with room (`side: :auto`, or `:left` /
+  `:right`), a step lower than the popover (12px shorter at each end, on the
+  muted surface, the popover's shadow across the seam), and back in. It has
+  an eyebrow, a title, a description, a scrolling body and a footer. Below
+  `md` it covers the popover as a second sheet, with a back chevron at 44px.
+  Escape and a press outside the popover close it first; closing the
+  popover puts it away. The panel is moved to the end of the popover's
+  content, which has to be positioned without a stacking context and must
+  not clip. Its controller is `shadcn--popover-tray`; preview
+  `popover/tray`.
+
 - `Assignee::Crew`: a row of `Assignee` tags for the people on a job, the one
   row a host uses wherever it shows more than one person. Red while pending,
   green when done; past `cap` (3), "+n", and only "+n" opens a Tooltip naming
@@ -24,6 +37,11 @@ All notable changes to this project are documented here. The format follows
   Its controller is `shadcn--assignee-crew`; preview `assignee/crew`.
 
 ### Changed
+
+- The event calendar's popover no longer clips (`overflow-hidden` moved from
+  the content to its frame, which takes the content's radius) and is
+  positioned without a stacking context (`relative z-auto`), so a
+  `Popover::Tray` in the event's preview can slide out from under it.
 
 - A done job's chip (`data-done`) goes to 40% opacity, card and text
   together, and back to full under the pointer, keyboard focus or its open

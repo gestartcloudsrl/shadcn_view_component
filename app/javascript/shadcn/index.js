@@ -33,6 +33,7 @@ import MenubarController from "shadcn/controllers/menubar_controller"
 import MessageScrollerController from "shadcn/controllers/message_scroller_controller"
 import NavigationMenuController from "shadcn/controllers/navigation_menu_controller"
 import PopoverController from "shadcn/controllers/popover_controller"
+import PopoverTrayController from "shadcn/controllers/popover_tray_controller"
 import RadioGroupController from "shadcn/controllers/radio_group_controller"
 import ResizableController from "shadcn/controllers/resizable_controller"
 import ScrollAreaController from "shadcn/controllers/scroll_area_controller"
@@ -72,6 +73,7 @@ const CONTROLLERS = {
   "message-scroller": MessageScrollerController,
   "navigation-menu": NavigationMenuController,
   popover: PopoverController,
+  "popover-tray": PopoverTrayController,
   "radio-group": RadioGroupController,
   resizable: ResizableController,
   "scroll-area": ScrollAreaController,
