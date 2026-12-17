@@ -424,6 +424,14 @@ RSpec.describe "Select", :js do
         expect(page).to have_no_css("[data-slot=select-separator]")
       end
     end
+
+    it "shows the chosen option's icon in the trigger, not only its words", :aggregate_failures do
+      within(preview) do
+        find("[data-slot=select-item][data-value=anything]").click
+        expect(page).to have_css("[data-slot=select-value] svg")
+        expect(find("[data-slot=select-value]").text).to eq("Anything")
+      end
+    end
   end
 
   context "when searchable" do

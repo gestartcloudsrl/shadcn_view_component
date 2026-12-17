@@ -312,11 +312,16 @@ export default class extends Controller {
       if (indicator) indicator.hidden = !isSelected
     })
 
+    // The chosen item's text is copied whole, icon included, as Radix's
+    // SelectValue shows the ItemText's children: copying only its words left
+    // an icon picker's trigger saying a name where the list showed a picture.
     if (this.hasValueTarget) {
-      this.valueTarget.textContent = selected
-        ? selected.querySelector("[data-slot='select-item-text']")?.textContent.trim() ||
-          selected.textContent.trim()
-        : this.placeholderValue
+      const text = selected?.querySelector("[data-slot='select-item-text']")
+      if (text) {
+        this.valueTarget.replaceChildren(...text.cloneNode(true).childNodes)
+      } else {
+        this.valueTarget.textContent = selected ? selected.textContent.trim() : this.placeholderValue
+      }
     }
 
     if (selected) {

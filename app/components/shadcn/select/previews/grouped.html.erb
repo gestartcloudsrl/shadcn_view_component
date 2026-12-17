@@ -4,7 +4,9 @@
     <% tr.with_value(placeholder: "Select a food") %>
   <% end %>
   <% s.with_select_content do %>
-    <%= render(Shadcn::Select::Item::Component.new(value: "anything")) { "Anything" } %>
+    <%= render(Shadcn::Select::Item::Component.new(value: "anything")) do %>
+      <%= render(Shadcn::Icon::Component.new("check", "aria-hidden": "true")) %>Anything
+    <% end %>
     <% { "Fruits" => %w[Apple Banana Grapes], "Vegetables" => %w[Carrot Leek Spinach] }.each_with_index do |(group, foods), index| %>
       <%= render(Shadcn::Select::Separator::Component.new) %>
       <%= render(Shadcn::Select::Group::Component.new("aria-labelledby": "food-group-#{index}")) do %>
