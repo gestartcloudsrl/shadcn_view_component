@@ -166,6 +166,16 @@ export default class extends Controller {
       item.hidden = query !== "" && !item.textContent.trim().toLowerCase().includes(query)
     })
 
+    // A group goes with its last option, heading and all, and the rules
+    // between groups only stand while nothing is typed: otherwise a search
+    // leaves headings over nothing and rules stacked on one another.
+    this.contentTarget.querySelectorAll("[data-slot='select-group']").forEach((group) => {
+      group.hidden = query !== "" && !group.querySelector("[data-slot='select-item']:not([hidden])")
+    })
+    this.contentTarget.querySelectorAll("[data-slot='select-separator']").forEach((rule) => {
+      rule.hidden = query !== ""
+    })
+
     const matches = this.enabledItems
     if (this.hasListTarget) this.listTarget.hidden = matches.length === 0
     if (this.hasEmptyTarget) this.emptyTarget.hidden = matches.length > 0

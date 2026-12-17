@@ -402,6 +402,30 @@ RSpec.describe "Select", :js do
   # shape, and the shape is the thing worth asserting: a text field and a
   # listbox cannot share an element, so the popover is a dialog holding both.
   # See decisions/01-architecture.md.
+  context "with groups" do
+    before do
+      visit_preview(:select, :grouped)
+      wait_for_stimulus
+      within(preview) { find(trigger).click }
+      expect(page).to have_css(content)
+    end
+
+    it "heads each group and rules them apart until a search is typed", :aggregate_failures do
+      within(preview) do
+        expect(page).to have_css("[data-slot=select-label]", text: "Fruits")
+        expect(page).to have_css("[data-slot=select-separator]", count: 2)
+      end
+
+      fill_in_search("ca")
+
+      within(preview) do
+        expect(page).to have_css("[data-slot=select-label]", text: "Vegetables")
+        expect(page).to have_no_css("[data-slot=select-label]", text: "Fruits")
+        expect(page).to have_no_css("[data-slot=select-separator]")
+      end
+    end
+  end
+
   context "when searchable" do
     before do
       visit_preview(:select, :searchable)
