@@ -41,10 +41,11 @@ RSpec.describe "the gallery boots" do
                 )
 
   # Controllers with no gallery page of their own, and the page that draws
-  # them: the event calendar's chips and day heads. `density_switch` has both
-  # a crew on its chips and an absence of several days in its heads;
-  # `workload_by_assignee` the person card, `event_popover` the chips' popover.
-  pages = { "event_calendar_people" => %w[event_calendar density_switch],
+  # them: the event calendar's day heads (`density_switch` has an absence of
+  # several days in its heads), `workload_by_assignee` the person card,
+  # `event_popover` the chips' popover. `assignee_crew` is a family's
+  # sub-component, so its page is under `assignee`.
+  pages = { "assignee_crew" => %w[assignee crew],
             "event_calendar_strip" => %w[event_calendar density_switch],
             "event_calendar_person_card" => %w[event_calendar workload_by_assignee],
             "event_calendar_popover" => %w[event_calendar event_popover] }
