@@ -10,6 +10,7 @@
 // components emit: `data-controller="shadcn--accordion"`.
 
 import AccordionController from "shadcn/controllers/accordion_controller"
+import AssigneeCrewController from "shadcn/controllers/assignee_crew_controller"
 import AvatarController from "shadcn/controllers/avatar_controller"
 import CalendarController from "shadcn/controllers/calendar_controller"
 import CarouselController from "shadcn/controllers/carousel_controller"
@@ -22,7 +23,6 @@ import DialogController from "shadcn/controllers/dialog_controller"
 import DrawerController from "shadcn/controllers/drawer_controller"
 import DropdownMenuController from "shadcn/controllers/dropdown_menu_controller"
 import EventCalendarController from "shadcn/controllers/event_calendar_controller"
-import EventCalendarPeopleController from "shadcn/controllers/event_calendar_people_controller"
 import EventCalendarPersonCardController from "shadcn/controllers/event_calendar_person_card_controller"
 import EventCalendarPopoverController from "shadcn/controllers/event_calendar_popover_controller"
 import EventCalendarStripController from "shadcn/controllers/event_calendar_strip_controller"
@@ -49,6 +49,7 @@ import TooltipController from "shadcn/controllers/tooltip_controller"
 
 const CONTROLLERS = {
   accordion: AccordionController,
+  "assignee-crew": AssigneeCrewController,
   avatar: AvatarController,
   calendar: CalendarController,
   carousel: CarouselController,
@@ -61,7 +62,6 @@ const CONTROLLERS = {
   drawer: DrawerController,
   "dropdown-menu": DropdownMenuController,
   "event-calendar": EventCalendarController,
-  "event-calendar-people": EventCalendarPeopleController,
   "event-calendar-person-card": EventCalendarPersonCardController,
   "event-calendar-popover": EventCalendarPopoverController,
   "event-calendar-strip": EventCalendarStripController,

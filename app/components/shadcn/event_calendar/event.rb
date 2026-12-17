@@ -38,7 +38,9 @@ module Shadcn
       # `label` is what a screen reader hears for that status instead of the
       # gem's generic word — "Mario signed", say. Kept only beside a status,
       # since without one there is no badge to say it on.
-      Assignee = Struct.new(:name, :image, :status, :label) do
+      # `icon` is a host's own markup, drawn before the initials (its icon
+      # set: the gem cannot know it).
+      Assignee = Struct.new(:name, :image, :status, :label, :icon) do
         const_set(:STATUSES, %i[done pending].freeze)
 
         def initials = name.to_s.split(/\s+/).first(2).filter_map { |part| part[0] }.join.upcase
@@ -59,12 +61,12 @@ module Shadcn
           when nil, self then value
           when String then new(value.to_s, nil, nil)
           else
-            name, image, status, label = value.to_h.symbolize_keys.values_at(:name, :image, :status, :label)
+            name, image, status, label, icon = value.to_h.symbolize_keys.values_at(:name, :image, :status, :label, :icon)
             raise ArgumentError, "an assignee needs a :name, got #{value.inspect}" if name.blank? && Rails.env.local?
 
             status = status.to_s.to_sym
             status = nil unless self::STATUSES.include?(status)
-            new(name.to_s, image, status, (label.to_s.strip.presence if status))
+            new(name.to_s, image, status, (label.to_s.strip.presence if status), icon.presence)
           end
         end
       end

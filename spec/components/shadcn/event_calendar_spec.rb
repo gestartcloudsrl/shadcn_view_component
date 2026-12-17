@@ -2433,6 +2433,14 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(painted.at_css("[aria-label='Go to the Next Week']")["href"]).to eq("/m/2026-08-12")
     end
 
+    # A native tooltip on the whole chip opened over the faces' names and the
+    # "+n" Tooltip, saying a title the popover says anyway.
+    it "puts no native tooltip on a chip", :aggregate_failures do
+      render_with
+      expect(parts("event-calendar-day-item")).not_to be_empty
+      expect(painted.css("[data-slot=event-calendar-day-item][title]")).to be_empty
+    end
+
     it "keeps the day list under the week, with the event's link", :aggregate_failures do
       render_with(day_url: ->(day) { "/d/#{day}" }, events: [ fit_out.merge(url: "/e/1") ])
 
@@ -3063,10 +3071,38 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(painted.css("[data-slot=event-calendar-day-item] [data-slot=avatar-badge]")).to be_empty
     end
 
-    it "puts no Tooltip on a single face: the row has one, around them all", :aggregate_failures do
+    it "puts no Tooltip on a face: each names itself to a resting mouse", :aggregate_failures do
       people = painted.css("[data-slot=event-calendar-day-item] [data-slot=event-calendar-day-people]").first
-      expect(people.css("[data-slot=tooltip-trigger]").size).to eq(1)
-      expect(people.css("[data-slot=tooltip-trigger] [data-assignee]").size).to eq(3)
+      faces = people.css("[data-reveal-name]")
+      expect(faces.map { |face| face["data-reveal-name"] }).to all(be_present)
+      expect(faces.map { |face| face.at_css("[data-assignee]") }).to all(be_present)
+      expect(people.css("[data-slot=tooltip-trigger] [data-assignee]")).to be_empty
+    end
+
+    it "draws the crew as Assignee::Crew, fitted to the foot, names inside the chip", :aggregate_failures do
+      people = painted.at_css("[data-slot=event-calendar-day-item] [data-slot=event-calendar-day-people]")
+      expect(people["data-controller"]).to eq("shadcn--assignee-crew")
+      expect(people["data-shadcn--assignee-crew-fit-value"]).to eq("true")
+      expect(people["data-shadcn--assignee-crew-bounds-value"]).to eq("[data-slot=event-calendar-day-item]")
+    end
+
+    # A host's icon set, handed over as markup on the person: the chip draws
+    # it before the initials, as `Assignee::Crew` does anywhere.
+    context "with a person who has an icon" do
+      let(:options) do
+        { reading: :weekly, selected: Date.new(2026, 8, 5), window: (7..19),
+          events: [ { title: "Service", starts_at: Time.zone.local(2026, 8, 5, 9),
+                      assignees: [ { name: "Grace Hopper", status: :done,
+                                     icon: ActiveSupport::SafeBuffer.new('<svg data-host-icon="gem"></svg>') },
+                                   "Alan Turing" ] } ] }
+      end
+
+      it "draws the icon before the initials, on that face alone", :aggregate_failures do
+        faces = painted.css("[data-slot=event-calendar-day-people] [data-assignee]")
+        expect(faces.first.at_css("[data-slot=avatar-fallback] svg[data-host-icon=gem]")).to be_present
+        expect(faces.first.at_css("[data-slot=avatar-fallback]").text.strip).to eq("GH")
+        expect(faces.last.at_css("svg")).to be_nil
+      end
     end
 
     context "with a crew past the cap" do
@@ -3081,21 +3117,22 @@ RSpec.describe Shadcn::EventCalendar::Component do
       end
 
       it "names the whole crew in the +n Tooltip, pending first, then done", :aggregate_failures do
-        roll = painted.at_css("[data-slot=event-calendar-day-people-roll]")
+        roll = painted.at_css("[data-slot=assignee-crew-roll]")
         groups = roll.element_children.map { |group| group.element_children.map(&:text) }
         expect(groups).to eq([ [ "Pending", "Alan Turing", "Ada Lovelace" ],
                                [ "Done", "Grace Hopper", "Marie Curie", "Emmy Noether" ] ])
         expect(roll["aria-hidden"]).to eq("true")
       end
 
-      it "makes the whole row of faces the Tooltip's trigger", :aggregate_failures do
+      it "makes the +n alone the Tooltip's trigger", :aggregate_failures do
         trigger = painted.at_css("[data-slot=event-calendar-day-people] [data-slot=tooltip-trigger]")
-        expect(trigger.css("[data-assignee]").size).to eq(5)
+        expect(trigger.css("[data-assignee]")).to be_empty
+        expect(trigger.at_css("[data-slot=assignee-crew-more]").text).to eq("+2")
         expect(trigger["data-action"]).to include("mouseenter->shadcn--tooltip#show")
       end
 
       it "names only the hidden ones on the count, for a screen reader" do
-        count = painted.at_css("[data-slot=event-calendar-day-people-more]")
+        count = painted.at_css("[data-slot=assignee-crew-more]")
         expect([ count.text, count["aria-label"] ]).to eq([ "+2", "Marie Curie, Done, Emmy Noether, Done" ])
       end
     end

@@ -40,13 +40,11 @@ module Shadcn
       # and past three the faces stop being read individually anyway.
       AVATARS_CAP = 3
 
-      # A person on the calendar, on a chip or in a day's head: `Assignee`'s
-      # tag a step smaller, 16px high with the initials at the micro size
-      # (10px), on the same variants the tag sets them. `data-[size=sm]:` and
-      # not a bare size: the Avatar's own `sm` is written that way and
-      # outranks a plain utility.
-      FACE_TAG_CLASS = "rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4"
-      FACE_TAG_INITIALS_CLASS = "rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]"
+      # A person on the calendar, on a chip or in a day's head: the tag
+      # `Assignee::Crew` draws, so a face in a day's head and one in a crew
+      # are the same.
+      FACE_TAG_CLASS = Assignee::Crew::Component::FACE_CLASS
+      FACE_TAG_INITIALS_CLASS = Assignee::Crew::Component::FACE_INITIALS_CLASS
 
       # The faces in a day's head (`placement: :head`): pushed to the end of
       # the head, beside the count when there is one, and tinted in the

@@ -153,7 +153,7 @@ module Shadcn
 
         def agenda_chip(event, heading:)
           attributes = { "data-slot": "event-calendar-day-item", class: AGENDA_CHIP_CLASS,
-                         title: event.title, "data-color": event.color,
+                         "data-color": event.color,
                          style: color_style(event).presence, **crossing_attributes(event, selected) }
           body = chip_body(event, selected)
           return chip_shell(event, selected, body, **attributes) unless heading

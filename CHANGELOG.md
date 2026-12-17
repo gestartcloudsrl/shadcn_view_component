@@ -6,6 +6,44 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `Assignee::Crew`: a row of `Assignee` tags for the people on a job, the one
+  row a host uses wherever it shows more than one person. Red while pending,
+  green when done; past `cap` (3), "+n", and only "+n" opens a Tooltip naming
+  the whole crew, pending first. A face held under the mouse for 350 ms grows
+  to say the person's name, over the row, which does not move: a copy of the
+  face in a layer of its own, 2px larger and lifted by a shadow, the longest
+  form of the name that fits. `bounds:` keeps the name inside the face's box
+  (a chip) while it fits there, else centres it on the box. `fit: true`
+  moves the split to what the row's parent has room for, each face as wide
+  as it was last seen, so one face with an icon does not crowd out the rest.
+  A person's `icon:` is the host's own markup, drawn before the initials and
+  kept when the face grows to the name. Mouse only; the
+  copy takes no pointer events, so a press still reaches what is under it.
+  Its controller is `shadcn--assignee-crew`; preview `assignee/crew`.
+
+### Changed
+
+- `EventCalendar`'s chips draw their people as `Assignee::Crew`, fitted to
+  the foot. Its controller replaces `shadcn--event-calendar-people`, and the
+  "+n" and its roll are now `assignee-crew-more` and `assignee-crew-roll`.
+- `EventCalendar::Event::Assignee` takes an `icon:` (the host's markup), so a
+  calendar event's people carry their icon to the chip as `Assignee::Crew`
+  draws it anywhere.
+  The crew Tooltip opens on the "+n" alone, no longer on the whole row of
+  faces, each face naming itself.
+- No `title` on an `EventCalendar` chip, in the rows and in the day's
+  agenda: the browser's own tooltip opened over the faces and the "+n",
+  saying a title the popover says anyway.
+
+### Removed
+
+- `EventCalendar::Chips` constants `CHIP_PEOPLE_FACE_CLASS`,
+  `CHIP_PEOPLE_TRIGGER_CLASS`, `CHIP_PEOPLE_CAP`, `CHIP_PEOPLE_MORE_CLASS` and
+  `CHIP_ROLL_DONE_DOT_CLASS`: the crew's classes are `Assignee::Crew`'s. A
+  host drawing a crew of its own renders the component instead.
+
 ### Fixed
 
 - A `ToggleGroup` in `single` mode says it is a choice of one, as Radix's

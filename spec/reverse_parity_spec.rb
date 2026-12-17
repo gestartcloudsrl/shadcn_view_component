@@ -479,9 +479,12 @@ RSpec.describe "reverse parity" do
     # stays on the right when it wraps under the title.
     "event-calendar-header" => %w[@container/calendar-header],
     "event-calendar-nav" => %w[ms-auto justify-end],
-    # A chip's "+n" Tooltip: the whole crew, as the day's "+n" names the
-    # absent, a full name to a line up to 16rem.
-    "event-calendar-day-people-roll" => %w[max-w-64],
+    # `Assignee::Crew`'s "+n" Tooltip: the whole crew, as the day's "+n"
+    # names the absent, a full name to a line up to 16rem. The "+n" in the
+    # chip's 9px bold, its trigger widened so it is not a 9px target.
+    "assignee-crew-roll" => %w[max-w-64],
+    "assignee-crew-more" => %w[ps-px text-[0.5625rem] font-bold],
+    "tooltip-trigger" => %w[px-0.5],
     # `placement: :head`: the faces at the end of the day's head.
     "event-calendar-day-faces" => %w[justify-end ms-auto],
     # A host's `default_icon:`, here the preview's.
@@ -632,8 +635,10 @@ RSpec.describe "reverse parity" do
     # `--success` is the host's token; `--primary` stands in where it is absent.
     # `Assignee`'s two tones: the host's `--signed` / `--unsigned` where it
     # defines them, a tint of `--primary` / `--destructive` where it does not.
+    # `Assignee::Crew` takes a host's icon a step under `Assignee`'s, at 12px
+    # beside the 10px initials.
     "avatar-fallback" => %w[
-      text-[0.5rem] font-bold w-auto! [&_svg]:size-3.5
+      text-[0.5rem] font-bold w-auto! [&_svg]:size-3.5 [&_svg]:size-3
       group-data-[size=sm]/avatar:text-[0.625rem]
       bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))]
       text-[var(--signed-foreground,var(--primary))]
@@ -702,7 +707,8 @@ RSpec.describe "reverse parity" do
       [&>svg]:stroke-[3] text-[var(--signed-foreground,var(--success,var(--primary)))]
     ],
     "event-calendar-day-people" => %w[ms-auto],
-    "event-calendar-day-people-more" => %w[ps-px text-[0.5625rem] font-bold],
+    # The crew in a card of the `crew` preview, at the far end of its foot.
+    "assignee-crew" => %w[ms-auto],
     # The cap is a rule about the fourth chip onwards, scoped by slot so it
     # cannot also catch the "+N" chip sitting last in the column — and the two
     # groupings hide each other, because both are rendered and the menu picks.

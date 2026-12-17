@@ -210,7 +210,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Kite Studio" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Kite Studio
 </span>
@@ -222,34 +222,32 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">7:00 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marie Curie">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marie Curie" data-reveal-name="Marie Curie">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -280,7 +278,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Bellini SpA" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Bellini SpA
 </span>
@@ -292,34 +290,32 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">7:33 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marie Curie">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marie Curie" data-reveal-name="Marie Curie">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -350,7 +346,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Kite Studio" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Kite Studio
 </span>
@@ -362,34 +358,32 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">7:55 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marie Curie">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marie Curie" data-reveal-name="Marie Curie">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -436,7 +430,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Fabbri Srl" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Fabbri Srl
 </span>
@@ -448,28 +442,26 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">8:46 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Alan Turing">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Alan Turing" data-reveal-name="Alan Turing">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AT
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marie Curie">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marie Curie" data-reveal-name="Marie Curie">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -494,7 +486,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Fabbri Srl" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Fabbri Srl
 </span>
@@ -506,22 +498,20 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">9:05 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marie Curie">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marie Curie" data-reveal-name="Marie Curie">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -540,7 +530,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Delta Clinic" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Delta Clinic
 </span>
@@ -552,28 +542,26 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">9:11 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marie Curie">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marie Curie" data-reveal-name="Marie Curie">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Alan Turing">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Alan Turing" data-reveal-name="Alan Turing">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AT
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -614,7 +602,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Kite Studio" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Kite Studio
 </span>
@@ -626,22 +614,20 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">7:08 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -660,7 +646,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Vega Logistics" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Vega Logistics
 </span>
@@ -672,28 +658,26 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">7:52 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -718,7 +702,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Bellini SpA" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Bellini SpA
 </span>
@@ -730,34 +714,32 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">7:58 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Alan Turing">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Alan Turing" data-reveal-name="Alan Turing">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AT
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -804,7 +786,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Bellini SpA" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Bellini SpA
 </span>
@@ -816,22 +798,20 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">9:31 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -850,7 +830,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Bellini SpA" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Bellini SpA
 </span>
@@ -862,22 +842,20 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">10:33 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Linus Pauling">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Linus Pauling" data-reveal-name="Linus Pauling">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Linus Pauling" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">LP
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -896,7 +874,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Northwind" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Northwind
 </span>
@@ -908,22 +886,20 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">11:29 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marie Curie">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marie Curie" data-reveal-name="Marie Curie">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -968,7 +944,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Vega Logistics" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Vega Logistics
 </span>
@@ -980,34 +956,32 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">7:52 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Grace Hopper">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Grace Hopper" data-reveal-name="Grace Hopper">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">GH
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -1038,7 +1012,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Kite Studio" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Kite Studio
 </span>
@@ -1050,34 +1024,32 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">10:27 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Grace Hopper">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Grace Hopper" data-reveal-name="Grace Hopper">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">GH
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -1108,7 +1080,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Orsini &amp; Co" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Orsini &amp; Co
 </span>
@@ -1120,34 +1092,32 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">12:17 PM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Grace Hopper">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Grace Hopper" data-reveal-name="Grace Hopper">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">GH
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -1194,7 +1164,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Bellini SpA" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Bellini SpA
 </span>
@@ -1206,46 +1176,44 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">12:44 PM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Grace Hopper">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Grace Hopper" data-reveal-name="Grace Hopper">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">GH
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marie Curie">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marie Curie" data-reveal-name="Marie Curie">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="face" data-label="Alan Turing">
+<span class="flex shrink-0" hidden="hidden" data-shadcn--assignee-crew-target="face" data-label="Alan Turing" data-reveal-name="Alan Turing">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AT
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span class="flex shrink-0" hidden="hidden" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="Alan Turing, Katherine Johnson" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+2
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="Alan Turing, Katherine Johnson" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+2
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -1288,7 +1256,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Fabbri Srl" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Fabbri Srl
 </span>
@@ -1300,46 +1268,44 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">2:30 PM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marie Curie">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marie Curie" data-reveal-name="Marie Curie">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Katherine Johnson">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Katherine Johnson" data-reveal-name="Katherine Johnson">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Katherine Johnson" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">KJ
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Alan Turing">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Alan Turing" data-reveal-name="Alan Turing">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AT
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="face" data-label="Grace Hopper">
+<span class="flex shrink-0" hidden="hidden" data-shadcn--assignee-crew-target="face" data-label="Grace Hopper" data-reveal-name="Grace Hopper">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">GH
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span class="flex shrink-0" hidden="hidden" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="Grace Hopper, Ada Lovelace" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+2
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="Grace Hopper, Ada Lovelace" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+2
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -1382,7 +1348,7 @@
 </span>
 </span>
 </span>
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Fabbri Srl" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Fabbri Srl
 </span>
@@ -1394,40 +1360,38 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">2:41 PM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Ada Lovelace">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Ada Lovelace" data-reveal-name="Ada Lovelace">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Ada Lovelace" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AL
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Alan Turing">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Alan Turing" data-reveal-name="Alan Turing">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Alan Turing" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">AT
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Grace Hopper">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Grace Hopper" data-reveal-name="Grace Hopper">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Grace Hopper" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">GH
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="face" data-label="Marie Curie">
+<span class="flex shrink-0" hidden="hidden" data-shadcn--assignee-crew-target="face" data-label="Marie Curie" data-reveal-name="Marie Curie">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marie Curie" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MC
 </span>
 </span>
 </span>
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="Marie Curie" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+1
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="Marie Curie" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+1
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">

@@ -363,7 +363,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
-<button data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip cursor-pointer text-left" title="Boiler service" data-color="host" style="--event-color:var(--chart-2);--event-ink:var(--foreground);" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-event-calendar-popover-src="/calendar/events/1" data-event-calendar-popover-frame="event-calendar-popover-1-2026-08-05">
+<button data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip cursor-pointer text-left" data-color="host" style="--event-color:var(--chart-2);--event-ink:var(--foreground);" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-event-calendar-popover-src="/calendar/events/1" data-event-calendar-popover-frame="event-calendar-popover-1-2026-08-05">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Boiler service
 </span>
@@ -375,22 +375,20 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">9:00 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marco Rossi">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marco Rossi" data-reveal-name="Marco Rossi">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marco Rossi" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MR
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -409,7 +407,7 @@
 </span>
 </span>
 </button>
-<a href="/calendar/events/2" data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Flue inspection" data-color="green">
+<a href="/calendar/events/2" data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="green">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Flue inspection
 </span>
@@ -421,22 +419,20 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">1:00 PM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Luca Verdi">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Luca Verdi" data-reveal-name="Luca Verdi">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Luca Verdi" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">LV
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
@@ -469,7 +465,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
-<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" title="Stock take" data-color="default">
+<span data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip" data-color="default">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Stock take
 </span>
@@ -481,7 +477,7 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">8:00 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden">
+<span data-slot="event-calendar-day-people" class="ms-auto shrink-0 overflow-hidden">
 </span>
 </span>
 </span>
@@ -631,7 +627,7 @@
 </span>
 </span>
 <span data-slot="event-calendar-day-items" class="flex w-full flex-col gap-1">
-<button data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip cursor-pointer text-left" title="Valve swap" data-color="host" style="--event-color:var(--chart-4);--event-ink:var(--foreground);" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-event-calendar-popover-src="/calendar/events/4" data-event-calendar-popover-frame="event-calendar-popover-4-2026-08-19">
+<button data-slot="event-calendar-day-item" class="shadcn-event-calendar-chip cursor-pointer text-left" data-color="host" style="--event-color:var(--chart-4);--event-ink:var(--foreground);" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed" data-event-calendar-popover-src="/calendar/events/4" data-event-calendar-popover-frame="event-calendar-popover-4-2026-08-19">
 <span data-slot="event-calendar-day-chip-head" class="flex min-h-4 items-center gap-1">
 <span data-slot="event-calendar-day-text" class="min-w-0 flex-1 truncate text-left text-xs leading-tight font-bold">Valve swap
 </span>
@@ -643,22 +639,20 @@
 <span data-slot="event-calendar-day-time" class="shrink-0 whitespace-nowrap text-[0.625rem] leading-4 font-bold tabular-nums">10:00 AM
 </span>
 </span>
-<span data-slot="event-calendar-day-people" class="ms-auto flex min-w-0 shrink-0 items-center gap-0.5 overflow-hidden" data-controller="shadcn--event-calendar-people">
-<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
-<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" data-shadcn--event-calendar-people-target="trigger" class="flex min-w-0 items-center gap-0.5">
-<span class="flex shrink-0" data-shadcn--event-calendar-people-target="face" data-label="Marco Rossi">
+<span data-slot="event-calendar-day-people" data-controller="shadcn--assignee-crew" data-shadcn--assignee-crew-fit-value="true" data-shadcn--assignee-crew-bounds-value="[data-slot=event-calendar-day-item]" class="flex min-w-0 items-center gap-0.5 ms-auto shrink-0 overflow-hidden">
+<span class="flex shrink-0" data-shadcn--assignee-crew-target="face" data-label="Marco Rossi" data-reveal-name="Marco Rossi">
 <span data-slot="avatar" data-size="sm" role="img" aria-label="Marco Rossi" data-variant="default" data-assignee="" class="group/avatar relative flex size-8 shrink-0 overflow-hidden select-none data-[size=lg]:size-10 rounded-xs data-[size=sm]:size-auto data-[size=sm]:h-4 data-[size=sm]:min-w-4">
 <span data-slot="avatar-fallback" data-shadcn--avatar-target="fallback" aria-hidden="true" class="flex size-full items-center justify-center text-sm font-bold bg-[var(--signed,color-mix(in_oklab,var(--primary)_12%,transparent))] text-[var(--signed-foreground,var(--primary))] rounded-xs px-1 leading-none group-data-[size=sm]/avatar:text-[0.625rem]">MR
 </span>
 </span>
 </span>
-<span class="flex shrink-0" hidden="hidden" data-shadcn--event-calendar-people-target="more">
-<span role="img" aria-label="" data-shadcn--event-calendar-people-target="count" data-slot="event-calendar-day-people-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
-</span>
+<span data-slot="tooltip" style="display:contents" data-controller="shadcn--tooltip" data-shadcn--tooltip-side-value="top" data-shadcn--tooltip-align-value="center" data-shadcn--tooltip-side-offset-value="0" data-shadcn--tooltip-delay-value="0">
+<span data-slot="tooltip-trigger" data-state="closed" data-shadcn--tooltip-target="trigger" data-action="mouseenter-&gt;shadcn--tooltip#show mouseleave-&gt;shadcn--tooltip#hide focusin-&gt;shadcn--tooltip#show focusout-&gt;shadcn--tooltip#hide" hidden="hidden" data-shadcn--assignee-crew-target="more" class="flex shrink-0 items-center self-stretch px-0.5">
+<span role="img" aria-label="" data-shadcn--assignee-crew-target="count" data-slot="assignee-crew-more" class="ps-px text-[0.5625rem] font-bold text-foreground">+0
 </span>
 </span>
 <span data-slot="tooltip-content" role="tooltip" data-state="closed" hidden="hidden" data-shadcn--tooltip-target="content" class="z-50 w-fit origin-(--radix-tooltip-content-transform-origin) animate-in rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 block">
-<span aria-hidden="true" data-slot="event-calendar-day-people-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
+<span aria-hidden="true" data-slot="assignee-crew-roll" class="flex w-max max-w-64 flex-col gap-2.5 py-0.5 text-left">
 <span class="flex flex-col gap-1">
 <span class="flex items-center gap-1.5 text-sm leading-snug">
 <span class="size-1.5 shrink-0 rounded-full bg-[var(--success,var(--primary))]">
