@@ -39,6 +39,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `EventCalendar`: a chip that shows the client reads the event's title
+  after it to a screen reader (` · <title>`, `sr-only`). Without the
+  native `title` the chip was named by the client alone.
+
 - The event calendar's chip whose popover is open takes a grey line on
   its left, bottom and right (inset shadows, so the chip keeps its size), to
   lift it off the calendar's ground; the top keeps the event's rail. So

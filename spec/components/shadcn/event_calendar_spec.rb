@@ -3051,8 +3051,10 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(parts("event-calendar-day-attachment").first.text).to include("Has an attachment")
     end
 
-    it "reads the subtitle, the client, as the chip's line" do
-      expect(parts("event-calendar-day-text").first.text).to eq("Rossi")
+    it "reads the subtitle, the client, as the chip's line, and the title to a screen reader only", :aggregate_failures do
+      line = parts("event-calendar-day-text").first
+      expect(line.children.first.text).to eq("Rossi")
+      expect(line.at_css(".sr-only").text).to eq(" · Service")
     end
 
     it "keeps the description off the chip" do

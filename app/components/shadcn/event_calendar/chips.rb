@@ -363,9 +363,13 @@ module Shadcn
       end
 
       # The client, where the host gave one, else the title: the line a
-      # dispatcher looks for. The whole of it is in the chip's `title`.
+      # dispatcher looks for. With a client, the title follows for a screen
+      # reader only: the chip has no native `title` (its tooltip covered the
+      # "+n"'s), and without it the chip would be named by the client alone.
       def chip_text(item)
-        tag.span(item.subtitle || item.title,
+        line = item.subtitle || item.title
+        hidden_title = tag.span(" · #{item.title}", class: "sr-only") if item.subtitle && item.title.present?
+        tag.span(safe_join([ line, hidden_title ].compact),
                  "data-slot": "event-calendar-day-text",
                  class: CHIP_TEXT_CLASS)
       end
