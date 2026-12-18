@@ -6,6 +6,10 @@ module Shadcn
     #
     # React passes variant/size/spacing down through context; here the group
     # exposes them to its items through the slot, which is the same idea.
+    #
+    # `required: true`, in `single` mode, keeps one item on: pressing the one
+    # that is on leaves it on, as in a group of radios. Radix has no such
+    # prop; its docs do the same by ignoring an empty `onValueChange`.
     class Component < ApplicationViewComponent
       include Concerns::SubmitsValue
       renders_many :items, ->(**kwargs, &block) {
@@ -21,16 +25,17 @@ module Shadcn
         }
       end
 
-      attr_reader :type, :variant, :size, :spacing, :value, :name
+      attr_reader :type, :variant, :size, :spacing, :value, :name, :required
 
       def initialize(type: :single, variant: :default, size: :default, spacing: 0,
-                     value: nil, name: nil, **attributes)
+                     value: nil, name: nil, required: false, **attributes)
         @type = type&.to_sym || :single
         @variant = variant&.to_sym || :default
         @size = size&.to_sym || :default
         @spacing = spacing
         @value = Array(value).compact.join(",")
         @name = name
+        @required = required
         super(**attributes)
       end
 
@@ -43,8 +48,9 @@ module Shadcn
           style: [ attributes[:style], "--gap: #{spacing}" ].compact.join(";"),
           "data-controller" => "shadcn--toggle-group",
           "data-shadcn--toggle-group-type-value" => type,
-          "data-shadcn--toggle-group-value-value" => value
-        }.merge(defaults))
+          "data-shadcn--toggle-group-value-value" => value,
+          "data-shadcn--toggle-group-required-value" => (true if required)
+        }.compact.merge(defaults))
       end
 
       def call

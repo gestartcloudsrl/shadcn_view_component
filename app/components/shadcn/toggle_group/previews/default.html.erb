@@ -9,4 +9,10 @@
       <% g.with_item(value: label.downcase, pressed: label == "Center") { label } %>
     <% end %>
   <% end %>
+  <%# `required`: one item stays on; pressing it again leaves it on. %>
+  <%= render(Shadcn::ToggleGroup::Component.new(type: :single, variant: :outline, spacing: 2, value: "active", required: true)) do |g| %>
+    <% [%w[Active active], %w[Archived archived]].each do |label, value| %>
+      <% g.with_item(value: value, pressed: value == "active") { label } %>
+    <% end %>
+  <% end %>
 </div>

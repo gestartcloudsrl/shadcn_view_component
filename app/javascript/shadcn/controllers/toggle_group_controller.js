@@ -6,7 +6,11 @@ import { directionAwareKey, readDirection } from "shadcn/direction"
 // (`aria-checked`), in `multiple` toggles (`aria-pressed`), as Radix's.
 export default class extends Controller {
   static targets = [ "item", "input" ]
-  static values = { type: { type: String, default: "single" }, value: String }
+  static values = {
+    type: { type: String, default: "single" },
+    value: String,
+    required: Boolean
+  }
 
   connect() {
     this.render()
@@ -36,8 +40,12 @@ export default class extends Controller {
       this.selected = current.includes(value)
         ? current.filter((v) => v !== value)
         : current.concat(value)
+    } else if (current.includes(value)) {
+      // `required`: the item that is on stays on, as a radio does.
+      if (this.requiredValue) return
+      this.selected = []
     } else {
-      this.selected = current.includes(value) ? [] : [ value ]
+      this.selected = [ value ]
     }
 
     this.render()

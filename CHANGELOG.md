@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `ToggleGroup`: `required: true`, in `single` mode, keeps one item on:
+  pressing the item that is on leaves it on, as in a group of radios. For a
+  choice that always has a value, such as a filter with a default. Preview
+  `toggle_group/default`, its third group.
+
 - `Popover::Tray`: a popover's drawer, kept in a pocket under it. Its
   trigger sits in the popover's body; the panel slides out from beneath the
   popover's edge on the side with room (`side: :auto`, or `:left` /
