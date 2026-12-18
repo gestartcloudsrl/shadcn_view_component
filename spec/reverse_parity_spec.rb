@@ -95,7 +95,31 @@ RSpec.describe "reverse parity" do
     # wide its contents want to be.
     # `w-80` is the event calendar's popover (`event_popover:`), the width of
     # an event's detail.
-    "popover-content" => %w[w-56 w-80],
+    # `z-auto` is the content when it holds a Popover::Tray: positioned, so
+    # the panel can hang from it, without a stacking context of its own, so
+    # the panel can slide out from under it.
+    "popover-content" => %w[w-56 w-80 z-auto],
+    # Popover::Tray has no upstream counterpart: a panel that slides out from
+    # under a popover's edge on the desk (a step lower, shorter by 12px at
+    # each end, the popover's shadow across the seam) and covers it as a
+    # second sheet on a phone, with a back button and the home bar's room.
+    "popover-tray" => %w[
+      -z-10 data-[state=closed]:invisible ease-[cubic-bezier(0.22,1,0.36,1)] group/tray
+      max-md:bg-popover max-md:data-[state=closed]:translate-x-full max-md:inset-0
+      max-md:rounded-t-[inherit] max-md:w-auto max-md:z-10
+      md:border md:bottom-3 md:top-3 md:min-h-72 md:shadow-md
+      md:data-[side=left]:data-[state=closed]:translate-x-full md:data-[side=left]:right-[calc(100%-1px)]
+      md:data-[side=left]:rounded-l-lg
+      md:data-[side=left]:shadow-[inset_-12px_0_12px_-12px_rgb(0_0_0/0.18),0_4px_12px_-2px_rgb(0_0_0/0.08)]
+      md:data-[side=right]:data-[state=closed]:-translate-x-full md:data-[side=right]:left-[calc(100%-1px)]
+      md:data-[side=right]:rounded-r-lg
+      md:data-[side=right]:shadow-[inset_12px_0_12px_-12px_rgb(0_0_0/0.18),0_4px_12px_-2px_rgb(0_0_0/0.08)]
+      motion-reduce:transition-none transition-[translate,visibility] w-80
+    ],
+    "popover-tray-header" => %w[max-md:ps-2],
+    "popover-tray-eyebrow" => %w[font-bold],
+    "popover-tray-title" => %w[font-bold font-heading max-md:text-lg],
+    "popover-tray-footer" => %w[max-md:pb-[max(--spacing(2.5),env(safe-area-inset-bottom))] py-2.5],
     "hover-card-content" => %w[w-56],
     # A vertical slider is as long as the caller makes it — the component sets
     # no length on either axis, which is what lets the same one lie down.
@@ -468,10 +492,13 @@ RSpec.describe "reverse parity" do
     # Its two Buttons, each in a Tooltip and so not a ButtonGroup's direct
     # children: they join themselves, and the current one reads as pressed,
     # in `primary` (`accent` was a shade off white). Narrower once the
-    # header has no room for their words.
+    # header has no room for their words. The rest is Popover::Tray's head:
+    # the close button on the desk, and on a phone the back button, a 44px
+    # target, each hidden where the other is.
     "button" => %w[aria-[current=true]:bg-primary/10 aria-[current=true]:text-primary
                    aria-pressed:bg-primary/10 aria-pressed:text-primary
-                   border-l-0 rounded-l-none rounded-r-none @max-[50rem]/calendar-header:px-2],
+                   border-l-0 rounded-l-none rounded-r-none @max-[50rem]/calendar-header:px-2
+                   -me-2 -my-1 max-md:hidden md:hidden size-11],
     # The density's items, pressed as the switches' are.
     "toggle-group-item" => %w[data-[state=on]:bg-primary/10 data-[state=on]:text-primary
                               @max-[50rem]/calendar-header:px-2],
