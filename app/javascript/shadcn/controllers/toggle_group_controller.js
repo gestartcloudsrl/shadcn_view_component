@@ -2,10 +2,15 @@ import { Controller } from "@hotwired/stimulus"
 import { directionAwareKey, readDirection } from "shadcn/direction"
 
 // Radix's ToggleGroup, in both `single` and `multiple` modes, with the roving
-// tabindex its items use.
+// tabindex its items use. In `single` mode the items are radios
+// (`aria-checked`), in `multiple` toggles (`aria-pressed`), as Radix's.
 export default class extends Controller {
   static targets = [ "item", "input" ]
-  static values = { type: { type: String, default: "single" }, value: String }
+  static values = {
+    type: { type: String, default: "single" },
+    value: String,
+    required: Boolean
+  }
 
   connect() {
     this.render()
@@ -35,8 +40,12 @@ export default class extends Controller {
       this.selected = current.includes(value)
         ? current.filter((v) => v !== value)
         : current.concat(value)
+    } else if (current.includes(value)) {
+      // `required`: the item that is on stays on, as a radio does.
+      if (this.requiredValue) return
+      this.selected = []
     } else {
-      this.selected = current.includes(value) ? [] : [ value ]
+      this.selected = [ value ]
     }
 
     this.render()
@@ -64,7 +73,7 @@ export default class extends Controller {
     this.itemTargets.forEach((item) => {
       const on = selected.includes(item.dataset.value || "")
       item.dataset.state = on ? "on" : "off"
-      item.setAttribute("aria-pressed", String(on))
+      item.setAttribute(this.multiple ? "aria-pressed" : "aria-checked", String(on))
       item.setAttribute("tabindex", item === (enabled.find((i) => selected.includes(i.dataset.value)) || enabled[0]) ? "0" : "-1")
     })
 

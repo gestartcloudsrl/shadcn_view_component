@@ -19,6 +19,12 @@ module Shadcn
         render_with_template
       end
 
+      # A drawer in a pocket under the popover (`Popover::Tray`), not
+      # upstream's: a panel that slides out from beneath its edge.
+      def tray
+        render_with_template
+      end
+
       # Upstream's "Align".
       def align
         render_with_template

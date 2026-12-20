@@ -1,0 +1,20 @@
+<%# A control in each day, shown while the day is under the pointer: the "+" a
+    host puts there to start a job on that day. The workload reading with days a
+    press does nothing to (`selectable: false`), since a link cannot sit inside
+    a day that is itself a button; the weekend closed, where the control goes
+    with the rest of the cell. In the grid it is over the day's number, in rows
+    at the end of the row (`?arrangement=rows`). The control is out of the Tab
+    order (`tabindex: "-1"`): the month keeps its one stop. %>
+<%= render(Shadcn::EventCalendar::Component.new(
+      month: Date.new(2026, 8, 1),
+      selected: Date.new(2026, 8, 20),
+      reading: :workload,
+      arrangement: local_assigns.fetch(:arrangement, :auto),
+      selectable: false,
+      agenda: false,
+      weekend: :closed,
+      events: Shadcn::EventCalendar::Preview.workload_events(per_day: 0..3, crew: 1..4, colored: true, all_day: 1, spanning: 2),
+      day_action: ->(day) {
+        render(Shadcn::Button::Component.new(as: :a, href: "#new-#{day.iso8601}", variant: :ghost, size: :"icon-xs", tabindex: "-1", "aria-label": "New job on #{I18n.l(day, format: :long)}")) { render(Shadcn::Icon::Component.new("plus")) }
+      }
+    )) %>

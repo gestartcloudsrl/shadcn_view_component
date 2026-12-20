@@ -240,6 +240,25 @@ RSpec.describe "Tooltip", :js do
         expect(measured["past"]).to be > 0
       end
     end
+
+    # On the left or right the room beside the trigger is a width. Published as
+    # the available height, it cut a menu opened beside a button near the
+    # screen's edge to a couple of items.
+    %w[Right Left].each do |label|
+      it "may be as tall as the viewport when opened on the #{label.downcase}" do
+        find("[data-slot=tooltip-trigger]", text: label).hover
+        expect(page).to have_css(content)
+
+        available, viewport = page.evaluate_script(<<~JS)
+          (() => {
+            const c = [...document.querySelectorAll("[data-slot=tooltip-content]")].find(e => !e.hidden)
+            return [ parseFloat(getComputedStyle(c).getPropertyValue("--radix-tooltip-content-available-height")), window.innerHeight ]
+          })()
+        JS
+
+        expect(available).to eq(viewport - 16) # collisionPadding: 8, at each end
+      end
+    end
   end
 
   context "when focused from the keyboard" do

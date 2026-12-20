@@ -166,6 +166,16 @@ export default class extends Controller {
       item.hidden = query !== "" && !item.textContent.trim().toLowerCase().includes(query)
     })
 
+    // A group goes with its last option, heading and all, and the rules
+    // between groups only stand while nothing is typed: otherwise a search
+    // leaves headings over nothing and rules stacked on one another.
+    this.contentTarget.querySelectorAll("[data-slot='select-group']").forEach((group) => {
+      group.hidden = query !== "" && !group.querySelector("[data-slot='select-item']:not([hidden])")
+    })
+    this.contentTarget.querySelectorAll("[data-slot='select-separator']").forEach((rule) => {
+      rule.hidden = query !== ""
+    })
+
     const matches = this.enabledItems
     if (this.hasListTarget) this.listTarget.hidden = matches.length === 0
     if (this.hasEmptyTarget) this.emptyTarget.hidden = matches.length > 0
@@ -302,11 +312,16 @@ export default class extends Controller {
       if (indicator) indicator.hidden = !isSelected
     })
 
+    // The chosen item's text is copied whole, icon included, as Radix's
+    // SelectValue shows the ItemText's children: copying only its words left
+    // an icon picker's trigger saying a name where the list showed a picture.
     if (this.hasValueTarget) {
-      this.valueTarget.textContent = selected
-        ? selected.querySelector("[data-slot='select-item-text']")?.textContent.trim() ||
-          selected.textContent.trim()
-        : this.placeholderValue
+      const text = selected?.querySelector("[data-slot='select-item-text']")
+      if (text) {
+        this.valueTarget.replaceChildren(...text.cloneNode(true).childNodes)
+      } else {
+        this.valueTarget.textContent = selected ? selected.textContent.trim() : this.placeholderValue
+      }
     }
 
     if (selected) {

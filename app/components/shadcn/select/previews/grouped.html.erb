@@ -1,0 +1,20 @@
+<%= render(Shadcn::Label::Component.new(id: "food-label")) { "Favourite food" } %>
+<%= render(Shadcn::Select::Component.new(name: "food", placeholder: "Select a food", searchable: true)) do |s| %>
+  <% s.with_trigger(class: "w-[220px]", id: "food-trigger", "aria-labelledby": "food-label food-trigger") do |tr| %>
+    <% tr.with_value(placeholder: "Select a food") %>
+  <% end %>
+  <% s.with_select_content do %>
+    <%= render(Shadcn::Select::Item::Component.new(value: "anything")) do %>
+      <%= render(Shadcn::Icon::Component.new("check", "aria-hidden": "true")) %>Anything
+    <% end %>
+    <% { "Fruits" => %w[Apple Banana Grapes], "Vegetables" => %w[Carrot Leek Spinach] }.each_with_index do |(group, foods), index| %>
+      <%= render(Shadcn::Select::Separator::Component.new) %>
+      <%= render(Shadcn::Select::Group::Component.new("aria-labelledby": "food-group-#{index}")) do %>
+        <%= render(Shadcn::Select::Label::Component.new(id: "food-group-#{index}")) { group } %>
+        <% foods.each do |food| %>
+          <%= render(Shadcn::Select::Item::Component.new(value: food.downcase)) { food } %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

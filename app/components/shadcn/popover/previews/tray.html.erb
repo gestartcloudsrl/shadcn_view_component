@@ -1,0 +1,25 @@
+<%# A popover with a drawer: "Tools" slides a panel out from under its edge,
+    on the side with room. The content is positioned without a stacking
+    context of its own and does not clip, as `Popover::Tray` asks. %>
+<%= render(Shadcn::Popover::Component.new) do |p| %>
+  <% p.with_trigger(class: Shadcn::Button::Component.variant_classes(variant: :outline)) { "Open the job" } %>
+  <% p.with_popover_content(class: "relative z-auto w-80") do |c| %>
+    <% c.with_header do |h| %>
+      <%= render(Shadcn::Popover::Title::Component.new) { "Replace the main board" } %>
+      <%= render(Shadcn::Popover::Description::Component.new) { "Wednesday 4 March, 08:00" } %>
+    <% end %>
+    <div class="mt-3 flex flex-col items-start gap-2 text-sm">
+      <p>Giulia Rinaldi, Stefano Conti</p>
+      <%= render(Shadcn::Popover::Tray::Component.new) do |tray| %>
+        <% tray.with_trigger { "Tools and vehicles · 3" } %>
+        <% tray.with_eyebrow { "Tools and vehicles · 3" } %>
+        <% tray.with_title { "Replace the main board" } %>
+        <% tray.with_footer { "2 people · 2 tools · 1 vehicle" } %>
+        <ul class="flex flex-col gap-3 text-sm">
+          <li><strong>Giulia Rinaldi</strong><br>Hammer drill · Clamp meter</li>
+          <li><strong>Stefano Conti</strong><br>Fiat Doblò</li>
+        </ul>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

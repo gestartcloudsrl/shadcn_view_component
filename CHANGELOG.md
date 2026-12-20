@@ -4,6 +4,96 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `ToggleGroup`: `required: true`, in `single` mode, keeps one item on:
+  pressing the item that is on leaves it on, as in a group of radios. For a
+  choice that always has a value, such as a filter with a default. Preview
+  `toggle_group/default`, its third group.
+
+- `Popover::Tray`: a popover's drawer, kept in a pocket under it. Its
+  trigger sits in the popover's body; the panel slides out from beneath the
+  popover's edge on the side with room (`side: :auto`, or `:left` /
+  `:right`), a step lower than the popover (12px shorter at each end, on the
+  muted surface, the popover's shadow across the seam), and back in. It has
+  an eyebrow, a title, a description, a scrolling body and a footer, which
+  takes attributes of its own (`with_footer(class: "md:hidden")`). Below
+  `md` it covers the popover as a second sheet, with a back chevron at 44px.
+  Escape and a press outside the popover close it first; closing the
+  popover puts it away. The panel is moved to the end of the popover's
+  content, which has to be positioned without a stacking context and must
+  not clip. Its controller is `shadcn--popover-tray`; preview
+  `popover/tray`.
+
+- `Assignee::Crew`: a row of `Assignee` tags for the people on a job, the one
+  row a host uses wherever it shows more than one person. Red while pending,
+  green when done; past `cap` (3), "+n", and only "+n" opens a Tooltip naming
+  the whole crew, pending first. A face held under the mouse for 350 ms grows
+  to say the person's name, over the row, which does not move: a copy of the
+  face in a layer of its own, 2px larger and lifted by a shadow, the longest
+  form of the name that fits. `bounds:` keeps the name inside the face's box
+  (a chip) while it fits there, else centres it on the box. `fit: true`
+  moves the split to what the row's parent has room for, each face as wide
+  as it was last seen, so one face with an icon does not crowd out the rest.
+  A person's `icon:` is the host's own markup, drawn before the initials and
+  kept when the face grows to the name. Mouse only; the
+  copy takes no pointer events, so a press still reaches what is under it.
+  Its controller is `shadcn--assignee-crew`; preview `assignee/crew`.
+
+### Changed
+
+- `EventCalendar`: a chip that shows the client reads the event's title
+  after it to a screen reader (` · <title>`, `sr-only`). Without the
+  native `title` the chip was named by the client alone.
+
+- The event calendar's chip whose popover is open takes a grey line on
+  its left, bottom and right (inset shadows, so the chip keeps its size), to
+  lift it off the calendar's ground; the top keeps the event's rail. So
+  does any element with `shadcn-event-calendar-chip` whose popover is open.
+- The event calendar's popover no longer clips (`overflow-hidden` moved from
+  the content to its frame, which takes the content's radius) and is
+  positioned without a stacking context (`relative z-auto`), so a
+  `Popover::Tray` in the event's preview can slide out from under it.
+
+- A done job's chip (`data-done`) goes to 40% opacity, card and text
+  together, and back to full under the pointer, keyboard focus or its open
+  popover. It used to fade only its ground (`--event-calendar-done-tint`,
+  no longer read) and its rail, keeping the text whole.
+- `EventCalendar`'s chips draw their people as `Assignee::Crew`, fitted to
+  the foot. Its controller replaces `shadcn--event-calendar-people`, and the
+  "+n" and its roll are now `assignee-crew-more` and `assignee-crew-roll`.
+- `EventCalendar::Event::Assignee` takes an `icon:` (the host's markup), so a
+  calendar event's people carry their icon to the chip as `Assignee::Crew`
+  draws it anywhere.
+  The crew Tooltip opens on the "+n" alone, no longer on the whole row of
+  faces, each face naming itself.
+- No `title` on an `EventCalendar` chip, in the rows and in the day's
+  agenda: the browser's own tooltip opened over the faces and the "+n",
+  saying a title the popover says anyway.
+
+### Removed
+
+- `EventCalendar::Chips` constants `CHIP_PEOPLE_FACE_CLASS`,
+  `CHIP_PEOPLE_TRIGGER_CLASS`, `CHIP_PEOPLE_CAP`, `CHIP_PEOPLE_MORE_CLASS` and
+  `CHIP_ROLL_DONE_DOT_CLASS`: the crew's classes are `Assignee::Crew`'s. A
+  host drawing a crew of its own renders the component instead.
+
+### Fixed
+
+- A floating layer opened on the left or right (`side: :left` / `:right`:
+  `DropdownMenu`, `Popover`, `Tooltip`) may be as tall as the viewport, less
+  the collision padding, as in Radix. Its available height was the room
+  *beside* the anchor, a width: a menu opened beside a button near the
+  screen's edge, such as a sidebar's user menu on a phone, was cut to a
+  couple of items and scrolled.
+
+- A `ToggleGroup` in `single` mode says it is a choice of one, as Radix's
+  does: the group is `role="group"` and each item a `radio` with
+  `aria-checked`, where they were toggles with `aria-pressed`, which a screen
+  reader announced as independent switches. `multiple` keeps `aria-pressed`.
+
 ## [0.3.6] — 2026-11-02
 
 ### Fixed

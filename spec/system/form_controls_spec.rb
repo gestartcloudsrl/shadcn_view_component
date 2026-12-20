@@ -208,5 +208,41 @@ RSpec.describe "ToggleGroup", :js do
 
       expect(items.map { |item| item["data-state"] }).to eq(%w[off off on])
     end
+
+    it "is a choice of one for assistive technology, as Radix's" do
+      items = group(1).all("[data-slot=toggle-group-item]")
+      items[2].click
+
+      expect(group(1)["role"]).to eq("group")
+      expect(items.map { |item| item["role"] }).to eq(%w[radio radio radio])
+      expect(items.map { |item| item["aria-checked"] }).to eq(%w[false false true])
+      expect(items.map { |item| item["aria-pressed"] }).to all(be_nil)
+    end
+
+    it "turns the item that is on off when pressed again" do
+      items = group(1).all("[data-slot=toggle-group-item]")
+
+      items[1].click
+
+      expect(items.map { |item| item["data-state"] }).to eq(%w[off off off])
+    end
+  end
+
+  context "when the group is required" do
+    it "keeps the item that is on when pressed again" do
+      items = group(2).all("[data-slot=toggle-group-item]")
+
+      items[0].click
+
+      expect(items.map { |item| item["data-state"] }).to eq(%w[on off])
+    end
+
+    it "moves to another item" do
+      items = group(2).all("[data-slot=toggle-group-item]")
+
+      items[1].click
+
+      expect(items.map { |item| item["data-state"] }).to eq(%w[off on])
+    end
   end
 end
