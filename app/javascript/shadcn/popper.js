@@ -214,7 +214,18 @@ export function position(anchor, content, options = {}) {
 
   wrapper.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`
 
-  const available = availableSpace(resolvedSide, anchorRect, offset, collisionPadding, viewport)
+  // The room along the content's own height. On top or bottom it is the
+  // space on that side of the anchor; on the left or right it is the
+  // viewport's height, as in Radix's `size` middleware, which takes the
+  // whole height for a horizontal side and shifts the content into it.
+  // It used to be `availableSpace` for every side, which on the left or
+  // right is a *width*: a menu opened beside a button at a phone's edge,
+  // a sidebar's user menu, was capped at the few dozen pixels to the
+  // screen's right and showed two items of eight.
+  const vertical = resolvedSide === "top" || resolvedSide === "bottom"
+  const available = vertical
+    ? availableSpace(resolvedSide, anchorRect, offset, collisionPadding, viewport)
+    : viewport.height - collisionPadding * 2
   const originX = resolvedSide === "left" ? "100%" : resolvedSide === "right" ? "0%" : "50%"
   const originY = resolvedSide === "top" ? "100%" : resolvedSide === "bottom" ? "0%" : "50%"
   const transformOrigin = `${originX} ${originY}`

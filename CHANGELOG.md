@@ -82,6 +82,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- A floating layer opened on the left or right (`side: :left` / `:right`:
+  `DropdownMenu`, `Popover`, `Tooltip`) may be as tall as the viewport, less
+  the collision padding, as in Radix. Its available height was the room
+  *beside* the anchor, a width: a menu opened beside a button near the
+  screen's edge, such as a sidebar's user menu on a phone, was cut to a
+  couple of items and scrolled.
+
 - A `ToggleGroup` in `single` mode says it is a choice of one, as Radix's
   does: the group is `role="group"` and each item a `radio` with
   `aria-checked`, where they were toggles with `aria-pressed`, which a screen
