@@ -346,20 +346,32 @@ module Shadcn
 
       # The event's own icon, or the host's `default_icon:` for one that has
       # none: always the first thing on the chip's head when there is either.
+      #
+      # Kept for the rest of the render, as `chip_mark` is: a month draws the
+      # same few icons on a hundred chips, and each is the same markup every
+      # time it is asked for with the same arguments.
       def chip_kind(item)
         icon = item.icon || default_icon
         return unless icon
 
-        render(Icon::Component.new(icon, class: CHIP_KIND_CLASS, "aria-hidden": "true",
-                                         "data-slot": "event-calendar-day-kind"))
+        chip_drawn(:kind, icon) do
+          render(Icon::Component.new(icon, class: CHIP_KIND_CLASS, "aria-hidden": "true",
+                                           "data-slot": "event-calendar-day-kind"))
+        end
       end
 
       def chip_mark(icon, name, tone, label, variant: :default)
-        render(Badge::Component.new(variant:, class: "#{CHIP_MARK_CLASS} #{tone}",
-                                    "data-slot": "event-calendar-day-#{name}")) do
-          safe_join([ render(Icon::Component.new(icon, "aria-hidden": "true")),
-                      tag.span(label || shadcn_t("event_calendar.#{name}"), class: "sr-only") ])
+        chip_drawn(:mark, icon, name, tone, label, variant) do
+          render(Badge::Component.new(variant:, class: "#{CHIP_MARK_CLASS} #{tone}",
+                                      "data-slot": "event-calendar-day-#{name}")) do
+            safe_join([ render(Icon::Component.new(icon, "aria-hidden": "true")),
+                        tag.span(label || shadcn_t("event_calendar.#{name}"), class: "sr-only") ])
+          end
         end
+      end
+
+      def chip_drawn(*key)
+        (@chip_drawn ||= {})[key] ||= yield
       end
 
       # The client, where the host gave one, else the title: the line a
