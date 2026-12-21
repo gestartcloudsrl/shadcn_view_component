@@ -4,6 +4,23 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `EventCalendar`: the chips' crews share one "+n" roll. Each chip used to
+  carry a Tooltip naming its whole crew, hidden in the markup: about 1.8 KB
+  a crew, some 200 KB of a month with a hundred jobs. The calendar now
+  renders one `Assignee::Crew::Roll`, only when a chip draws a crew, and the
+  crew's controller fills it from the faces on hover, pending first, and
+  closes it when the pointer leaves or a fit hides the "+n".
+
+### Added
+
+- `Assignee::Crew`: `roll: :shared` draws the "+n" without its own Tooltip,
+  for a host that renders one `Assignee::Crew::Roll` for all its crews.
+  Without it the crew is as before.
+
 ## [0.4.0] — 2026-12-20
 
 ### Added

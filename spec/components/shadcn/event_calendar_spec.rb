@@ -2040,7 +2040,7 @@ RSpec.describe Shadcn::EventCalendar::Component do
       # 34 KB of a workload page that its own controller returned before
       # reading — and the strongest version of what this example was checking.
       it "hands the controller nothing to draw with", :aggregate_failures do
-        expect(fragment.at_css("template")).to be_nil
+        expect(fragment.at_css("template[data-shadcn--event-calendar-target=prototypes]")).to be_nil
         expect(root["data-shadcn--event-calendar-events-value"]).to be_nil
       end
 
@@ -3118,19 +3118,20 @@ RSpec.describe Shadcn::EventCalendar::Component do
                                    { name: "Emmy Noether", status: :done } ] } ] }
       end
 
-      it "names the whole crew in the +n Tooltip, pending first, then done", :aggregate_failures do
-        roll = painted.at_css("[data-slot=assignee-crew-roll]")
-        groups = roll.element_children.map { |group| group.element_children.map(&:text) }
-        expect(groups).to eq([ [ "Pending", "Alan Turing", "Ada Lovelace" ],
-                               [ "Done", "Grace Hopper", "Marie Curie", "Emmy Noether" ] ])
-        expect(roll["aria-hidden"]).to eq("true")
+      # A Tooltip per chip, each naming its crew in the markup, was a third
+      # of a full month's page: the chips share one, filled on hover.
+      it "draws one shared roll for the month, and no Tooltip on a chip", :aggregate_failures do
+        expect(painted.css("[data-slot=assignee-crew-shared-roll]").size).to eq(1)
+        expect(painted.css("[data-slot=event-calendar-day-people] [data-slot=tooltip-content]")).to be_empty
+        expect(painted.at_css("[data-slot=assignee-crew-shared-roll] [data-slot=assignee-crew-roll]")["aria-hidden"])
+          .to eq("true")
       end
 
-      it "makes the +n alone the Tooltip's trigger", :aggregate_failures do
-        trigger = painted.at_css("[data-slot=event-calendar-day-people] [data-slot=tooltip-trigger]")
+      it "makes the +n alone the shared roll's trigger", :aggregate_failures do
+        trigger = painted.at_css("[data-slot=event-calendar-day-people] [data-slot=assignee-crew-more-trigger]")
         expect(trigger.css("[data-assignee]")).to be_empty
         expect(trigger.at_css("[data-slot=assignee-crew-more]").text).to eq("+2")
-        expect(trigger["data-action"]).to include("mouseenter->shadcn--tooltip#show")
+        expect(trigger["data-shadcn--assignee-crew-target"]).to eq("more")
       end
 
       it "names only the hidden ones on the count, for a screen reader" do

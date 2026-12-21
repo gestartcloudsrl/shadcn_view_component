@@ -19,6 +19,10 @@ module Shadcn
       # selector for the box a face sits in (a chip); the name stays inside it
       # while it fits there.
       #
+      # `roll: :shared` draws the "+n" without its Tooltip: the host renders
+      # one `Assignee::Crew::Roll` for all its crews, and the controller fills
+      # it on hover. A calendar month draws a crew per chip.
+      #
       #   render Shadcn::Assignee::Crew::Component.new(people: [
       #     { name: "Francesca Rossi", status: :pending },
       #     { name: "Nicola Conti", status: :done, label: "Nicola Conti, signed" }
@@ -69,11 +73,12 @@ module Shadcn
 
         attr_reader :people, :cap
 
-        def initialize(people:, cap: CAP, fit: false, bounds: nil, **attributes)
+        def initialize(people:, cap: CAP, fit: false, bounds: nil, roll: :own, **attributes)
           @people = Array(people).filter_map { |person| EventCalendar::Event::Assignee.wrap(person) }
           @cap = [ cap.to_i, 1 ].max
           @fit = fit
           @bounds = bounds
+          @shared_roll = roll == :shared
           super(**attributes)
         end
 
@@ -133,6 +138,11 @@ module Shadcn
           rest = people.drop(cap).map { |person| label_for(person) }
           count = tag.span("+#{rest.size}", role: "img", "aria-label": rest.join(", "), TARGET => "count",
                                             "data-slot": "assignee-crew-more", class: MORE_CLASS)
+          if @shared_roll
+            return tag.span(count, class: MORE_TRIGGER_CLASS, hidden: rest.empty?, TARGET => "more",
+                                   "data-slot": "assignee-crew-more-trigger")
+          end
+
           render(Tooltip::Component.new(as: :span)) do |tooltip|
             tooltip.with_trigger(as: :span, type: nil, class: MORE_TRIGGER_CLASS, hidden: rest.empty?,
                                  TARGET => "more") { count }

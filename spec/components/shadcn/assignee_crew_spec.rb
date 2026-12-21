@@ -54,6 +54,25 @@ RSpec.describe Shadcn::Assignee::Crew::Component do
                            [ "Mario Rossi" ] ])
   end
 
+  it "draws the +n bare with roll: :shared, for the host's one roll to name the crew", :aggregate_failures do
+    render_inline(described_class.new(people: crew, roll: :shared))
+
+    expect(page).to have_no_css("[data-slot=tooltip-trigger], [data-slot=tooltip-content]", visible: :all)
+    trigger = page.find("[data-slot=assignee-crew-more-trigger]")
+    expect(trigger.find("[data-slot=assignee-crew-more]").text).to eq("+2")
+    expect(trigger["data-shadcn--assignee-crew-target"]).to eq("more")
+  end
+
+  it "draws the shared roll's groups to clone, pending, done and no status", :aggregate_failures do
+    render_inline(Shadcn::Assignee::Crew::Roll::Component.new)
+
+    groups = Nokogiri::HTML.fragment(rendered_content).css("template [data-roll-status]")
+    expect(groups.map { |group| group["data-roll-status"] }).to eq([ "pending", "done", "" ])
+    expect(groups.map { |group| group.text.strip }).to eq([ "Pending", "Done", "" ])
+    expect(groups.map { |group| group.css("[data-roll-row] [data-roll-name]").size }).to all(eq(1))
+    expect(page.find("[data-slot=tooltip-content] [data-slot=assignee-crew-roll]", visible: :all)).to be_present
+  end
+
   it "hides the +n while everyone shows" do
     render_inline(described_class.new(people: crew.first(3)))
     expect(page.find("[data-slot=tooltip-trigger]", visible: :all)[:hidden]).to be_present

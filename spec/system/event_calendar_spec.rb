@@ -3464,4 +3464,76 @@ RSpec.describe "Event calendar", :js do
       expect(page).to have_css("[data-slot=event-calendar-day-assignee-jobs][data-state=open]")
     end
   end
+
+  # The chips share one "+n" roll, filled from the crew under the pointer: a
+  # roll naming another chip's crew, or none at all, is what a shared layer
+  # risks and the markup cannot show.
+  describe "the shared crew roll" do
+    # Two chips with a "+n", asked of the crews' own controller and kept
+    # there: the previews' crews fit their chips, and the fit is not what is
+    # under test.
+    before do
+      visit "/lookbook/preview/shadcn/event_calendar/density?period=weekly&month=2026-08-05&most=6"
+      wait_for_stimulus
+      page.execute_script(<<~JS)
+        [ ...document.querySelectorAll("[data-slot=event-calendar-day-item] [data-controller~=shadcn--assignee-crew]") ]
+          .filter((crew) => crew.querySelectorAll("[data-reveal-name]").length > 1 && crew.checkVisibility())
+          .slice(0, 2)
+          .forEach((crew) => {
+            const controller = window.Stimulus.getControllerForElementAndIdentifier(crew, "shadcn--assignee-crew")
+            controller.measure = () => null
+            controller.show(1)
+          })
+      JS
+    end
+
+    let(:more) { "#{calendar} [data-slot=assignee-crew-more-trigger]:not([hidden])" }
+
+    def crew_of(trigger)
+      page.evaluate_script(<<~JS, trigger)
+        (arguments[0].closest("[data-controller~=shadcn--assignee-crew]") ? [ ...arguments[0].closest("[data-controller~=shadcn--assignee-crew]")
+          .querySelectorAll("[data-reveal-name]") ].map((face) => face.dataset.revealName) : [])
+      JS
+    end
+
+    def names_in_roll
+      find("[data-slot=assignee-crew-shared-roll] [data-slot=tooltip-content]", visible: :visible)
+        .all("[data-roll-name]").map(&:text)
+    end
+
+    it "names the hovered chip's whole crew, and the next chip's when the pointer moves", :aggregate_failures do
+      triggers = all(more, minimum: 2).first(2)
+
+      triggers.first.hover
+      expect(names_in_roll).to match_array(crew_of(triggers.first))
+
+      triggers.last.hover
+      expect(names_in_roll).to match_array(crew_of(triggers.last))
+      expect(page.all("[data-slot=assignee-crew-shared-roll] [data-slot=tooltip-content]", visible: :visible).size)
+        .to eq(1)
+    end
+
+    it "closes when a fit hides the +n under the pointer" do
+      trigger = first(more)
+      trigger.hover
+      expect(page).to have_css("[data-slot=assignee-crew-shared-roll] [data-slot=tooltip-content]", visible: :visible)
+
+      page.execute_script(<<~JS, trigger)
+        const crew = arguments[0].closest("[data-controller~=shadcn--assignee-crew]")
+        const controller = window.Stimulus.getControllerForElementAndIdentifier(crew, "shadcn--assignee-crew")
+        controller.show(crew.querySelectorAll("[data-reveal-name]").length)
+      JS
+      expect(page).to have_no_css("[data-slot=assignee-crew-shared-roll] [data-slot=tooltip-content]",
+                                  visible: :visible)
+    end
+
+    it "closes when the pointer leaves the +n" do
+      first(more).hover
+      expect(page).to have_css("[data-slot=assignee-crew-shared-roll] [data-slot=tooltip-content]", visible: :visible)
+
+      find(title).hover
+      expect(page).to have_no_css("[data-slot=assignee-crew-shared-roll] [data-slot=tooltip-content]",
+                                  visible: :visible)
+    end
+  end
 end

@@ -512,6 +512,8 @@ RSpec.describe "reverse parity" do
     "assignee-crew-roll" => %w[max-w-64],
     "assignee-crew-more" => %w[ps-px text-[0.5625rem] font-bold],
     "tooltip-trigger" => %w[px-0.5],
+    # The same "+n" with `roll: :shared`, bare: the host's one roll names it.
+    "assignee-crew-more-trigger" => %w[px-0.5],
     # `placement: :head`: the faces at the end of the day's head.
     "event-calendar-day-faces" => %w[justify-end ms-auto],
     # A host's `default_icon:`, here the preview's.

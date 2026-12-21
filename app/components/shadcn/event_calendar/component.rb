@@ -1019,10 +1019,16 @@ module Shadcn
         }.compact.merge(defaults))
       end
 
+      # After the grid, which is what says whether a chip drew a crew.
+      def shared_roll
+        render(Assignee::Crew::Roll::Component.new) if @shared_roll
+      end
+
       def call
         render_element(body: safe_join([ header, grid, (agenda_drawer? ? agenda_drawer : agenda if agenda?),
                                         (drawer_hint if agenda_drawer?), (selection_announcer if agenda_drawer?),
-                                        announcer, reading_layer, (prototypes if client_drawn?) ].compact))
+                                        announcer, reading_layer, (prototypes if client_drawn?),
+                                        shared_roll ].compact))
       end
 
       private

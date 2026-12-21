@@ -1,4 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
+import { uniqueId } from "shadcn/id"
+import { FloatingLayer } from "shadcn/floating"
 
 // `Assignee::Crew`: a row of faces that behaves the same wherever it is.
 //
@@ -36,6 +38,11 @@ import { Controller } from "@hotwired/stimulus"
 // changed is not refitted, and one whose split has not changed is not
 // written, so a fit cannot set off the observer that asked for it. For the
 // same reason the window's scroll is listened to only while a name is open.
+//
+// The shared roll (`roll: :shared`). The "+n" has no Tooltip of its own: the
+// host drew one `Assignee::Crew::Roll` for all its crews. Hovering a "+n"
+// fills it from this crew's faces, pending first, and anchors it there; one
+// layer at a time, moved from a "+n" to the next.
 
 const observed = new WeakMap()
 const pending = new Set()
@@ -96,6 +103,63 @@ const GROW = 2
 const LIFT = 2
 
 
+const SHARED_MORE = "[data-slot=assignee-crew-more-trigger]"
+const ROLL_STATUSES = [ "pending", "done", "" ]
+let roll = null
+
+function openRoll(trigger, people) {
+  const host = document.querySelector("[data-slot=assignee-crew-shared-roll]")
+  const content = host?.querySelector("[data-slot=tooltip-content]")
+  if (!content) return
+
+  if (roll?.trigger === trigger) return roll.layer.show()
+  closeRoll(null, { now: true })
+
+  fillRoll(content, host.querySelector("template").content, people)
+  content.id ||= uniqueId("shadcn-tooltip")
+  const layer = new FloatingLayer({
+    trigger,
+    content,
+    prefix: "tooltip",
+    side: "top",
+    align: "center",
+    onOpen: () => trigger.setAttribute("aria-describedby", content.id),
+    onClose: () => trigger.removeAttribute("aria-describedby")
+  })
+  roll = { trigger, layer }
+  layer.show()
+}
+
+function closeRoll(trigger, { now = false } = {}) {
+  if (!roll || (trigger && roll.trigger !== trigger)) return
+
+  if (now) {
+    roll.layer.destroy()
+    roll = null
+  } else {
+    roll.layer.hide()
+  }
+}
+
+function fillRoll(content, prototypes, people) {
+  const groups = ROLL_STATUSES.flatMap(status => {
+    const names = people.filter(person => person.status === status).map(person => person.name)
+    const prototype = prototypes.querySelector(`[data-roll-status="${status}"]`)
+    if (names.length === 0 || !prototype) return []
+
+    const group = prototype.cloneNode(true)
+    const row = group.querySelector("[data-roll-row]")
+    row.remove()
+    names.forEach(name => {
+      const line = row.cloneNode(true)
+      line.querySelector("[data-roll-name]").textContent = name
+      group.append(line)
+    })
+    return [ group ]
+  })
+  content.querySelector("[data-slot=assignee-crew-roll]").replaceChildren(...groups)
+}
+
 export default class extends Controller {
   static targets = [ "face", "more", "count" ]
   static values = { fit: Boolean, delay: { type: Number, default: 350 }, bounds: String }
@@ -120,6 +184,7 @@ export default class extends Controller {
   }
 
   disconnect() {
+    if (roll && this.element.contains(roll.trigger)) closeRoll(roll.trigger, { now: true })
     this.element.removeEventListener("pointerover", this.enter)
     this.element.removeEventListener("pointerout", this.leave)
     this.element.removeEventListener("pointerdown", this.close)
@@ -204,14 +269,28 @@ export default class extends Controller {
     if (!this.hasMoreTarget) return
 
     this.moreTarget.hidden = rest === 0
+    if (rest === 0) closeRoll(this.moreTarget, { now: true })
     this.countTarget.textContent = `+${rest}`
     this.countTarget.setAttribute("aria-label",
                                   this.faceTargets.slice(shown).map(face => face.dataset.label).join(", "))
   }
 
+  // Who is on the crew, in the order the server drew them, hidden faces too.
+  people() {
+    return this.faceTargets.map(item => ({
+      name: item.dataset.revealName,
+      status: item.querySelector("[data-assignee]")?.dataset.status || ""
+    }))
+  }
+
   // ---- the name -----------------------------------------------------------
 
   enter(event) {
+    const more = event.target.closest(SHARED_MORE)
+    if (more) {
+      if (!more.contains(event.relatedTarget)) openRoll(more, this.people())
+      return
+    }
     if (event.pointerType !== "mouse") return
 
     const item = event.target.closest(FACE)
@@ -225,6 +304,11 @@ export default class extends Controller {
   }
 
   leave(event) {
+    const more = event.target.closest(SHARED_MORE)
+    if (more) {
+      if (!more.contains(event.relatedTarget)) closeRoll(more)
+      return
+    }
     const item = event.target.closest(FACE)
     if (!item || item.contains(event.relatedTarget)) return
 

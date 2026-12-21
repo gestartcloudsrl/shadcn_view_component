@@ -381,7 +381,8 @@ module Shadcn
       def chip_people(item)
         return tag.span("data-slot": "event-calendar-day-people", class: CHIP_PEOPLE_CLASS) if item.assignees.empty?
 
-        render(Assignee::Crew::Component.new(people: item.assignees, fit: true,
+        @shared_roll = true
+        render(Assignee::Crew::Component.new(people: item.assignees, fit: true, roll: :shared,
                                              bounds: "[data-slot=event-calendar-day-item]",
                                              "data-slot": "event-calendar-day-people", class: CHIP_PEOPLE_CLASS))
       end
