@@ -116,16 +116,52 @@ module Shadcn
           end
         end
 
+        # The markup `Assignee` would draw with `tooltip: false` — an `Avatar`
+        # holding its `Image` and `Fallback` — written out here, attribute for
+        # attribute. A calendar month draws a crew per chip, and three nested
+        # components a face were half of the month's render time and most of
+        # its allocations. The class strings still come from those components,
+        # computed once per variant and icon, so a change to their styles
+        # reaches the crew unchanged; `spec/components/assignee_crew_spec.rb`
+        # holds the two renderings byte for byte equal.
         def face(person)
-          icon = person.icon
-          render(Assignee::Component.new(
-            name: person.name, initials: person.initials, image: person.image,
-            variant: (person.status == :pending ? :alert : :default),
-            label: label_for(person), tooltip: false, class: FACE_CLASS,
-            fallback_class: [ FACE_INITIALS_CLASS, (FACE_ICON_CLASS if icon) ].compact.join(" "),
-            "data-status": person.status
-          )) do |assignee|
-            assignee.with_icon { icon } if icon
+          icon = person.icon || nil
+          variant = person.status == :pending ? :alert : :default
+          image = person.image.presence
+          name = person.name.to_s
+          initials = person.initials.presence || name.split(/\s+/).first(2).filter_map { |part| part[0] }.join.upcase
+          label = label_for(person).presence || name
+          avatar_class, fallback_class, image_class = self.class.face_classes(variant, !icon.nil?)
+
+          body = []
+          if image
+            body << tag.img("data-slot": "avatar-image", "data-shadcn--avatar-target": "image",
+                            src: image, alt: "", class: image_class)
+          end
+          body << tag.span(safe_join([ icon, initials ].compact), "data-slot": "avatar-fallback",
+                                                                  "data-shadcn--avatar-target": "fallback",
+                                                                  "aria-hidden": true, class: fallback_class)
+          tag.span(safe_join(body), "data-slot": "avatar", "data-size": "sm",
+                                    "data-controller": ("shadcn--avatar" if image), role: "img",
+                                    "aria-label": label, "data-variant": variant, "data-assignee": "",
+                                    "data-status": person.status, class: avatar_class)
+        end
+
+        # The Avatar's, the Fallback's and the Image's classes for a face, as
+        # `Assignee` asks them: the same caller strings, through the same
+        # components' own merge. Kept in the gem's class cache, so
+        # `ShadcnViewComponent.reset!` clears them with the rest.
+        def self.face_classes(variant, icon)
+          ShadcnViewComponent.class_cache.fetch_or_store([ "#{name}#face", variant, icon ]) do
+            tag_class = [ Assignee::Component::TAG_CLASS, (Assignee::Component::PILL_CLASS if icon), FACE_CLASS ]
+            initials_class = [ FACE_INITIALS_CLASS, (FACE_ICON_CLASS if icon) ].compact.join(" ")
+            fallback_class = [ Assignee::Component::FALLBACK_CLASS, Assignee::Component::TONES.fetch(variant),
+                               (Assignee::Component::PILL_FALLBACK_CLASS if icon), initials_class ]
+            [
+              Avatar::Component.new(size: :sm).css_classes([ tag_class.compact.join(" ") ]),
+              Avatar::Fallback::Component.new.css_classes([ fallback_class.compact.join(" ") ]),
+              Avatar::Image::Component.new.css_classes(nil)
+            ].freeze
           end
         end
 

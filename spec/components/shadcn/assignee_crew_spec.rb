@@ -104,4 +104,66 @@ RSpec.describe Shadcn::Assignee::Crew::Component do
     expect(row["data-shadcn--assignee-crew-fit-value"]).to eq("true")
     expect(row["data-shadcn--assignee-crew-bounds-value"]).to eq("[data-slot=card]")
   end
+
+  # The crew writes its faces out instead of rendering `Assignee`, for the
+  # calendar's render time. What it writes has to be what `Assignee` draws,
+  # to the byte: the reference below is the crew as it was, a face through
+  # `Assignee::Component` with `tooltip: false`.
+  describe "faces written out" do
+    let(:through_assignee) do
+      Class.new(described_class) do
+        def self.name = "Shadcn::Assignee::Crew::Component"
+
+        private
+
+        def face(person)
+          icon = person.icon
+          render(Shadcn::Assignee::Component.new(
+            name: person.name, initials: person.initials, image: person.image,
+            variant: (person.status == :pending ? :alert : :default),
+            label: label_for(person), tooltip: false, class: self.class::FACE_CLASS,
+            fallback_class: [ self.class::FACE_INITIALS_CLASS, (self.class::FACE_ICON_CLASS if icon) ].compact.join(" "),
+            "data-status": person.status
+          )) do |assignee|
+            assignee.with_icon { icon } if icon
+          end
+        end
+      end
+    end
+
+    let(:svg) { ActiveSupport::SafeBuffer.new('<svg viewBox="0 0 8 8"><path d="M0 0h8"></path></svg>') }
+
+    let(:people) do
+      [ { name: "Francesca Rossi", status: :pending },
+        { name: "Mario Mancini", status: :pending, label: "Mario Mancini, not signed" },
+        { name: "Nicola Conti", status: :done, icon: svg },
+        { name: "Anna D'Amico & <Figli>", status: "pending", icon: "<b>not markup</b>" },
+        { name: "Zoë Öberg", image: "/people/zoe.png" },
+        { name: "Luca Bianchi", status: :done, image: "/people/luca.png?v=1&size=2", icon: svg },
+        { name: "Cher", status: :unknown, label: "ignored without a status" },
+        { name: "  Spaced   Out  Name  ", status: :done, label: "   " },
+        "Mario Rossi" ]
+    end
+
+    it "draws every face as Assignee does", :aggregate_failures do
+      [ {}, { cap: 1 }, { cap: 9 }, { fit: true, bounds: "[data-chip]" }, { roll: :shared } ].each do |options|
+        people.each_index do |from|
+          crew = people.rotate(from)
+          expected = render_inline(through_assignee.new(people: crew, **options)).to_html
+          actual = render_inline(described_class.new(people: crew, **options)).to_html
+
+          expect(actual).to eq(expected), "#{options.inspect}, starting at #{crew.first.inspect}"
+        end
+      end
+    end
+
+    it "draws a lone face, of each kind, as Assignee does", :aggregate_failures do
+      people.each do |person|
+        expected = render_inline(through_assignee.new(people: [ person ])).to_html
+        actual = render_inline(described_class.new(people: [ person ])).to_html
+
+        expect(actual).to eq(expected), person.inspect
+      end
+    end
+  end
 end

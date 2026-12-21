@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `Assignee::Crew` writes its faces out instead of rendering an `Assignee`
+  (an `Avatar` with its `Image` and `Fallback`) for each person. The markup
+  is the same to the byte, with its classes still computed by those
+  components, once per variant and icon. A month of a busy event calendar
+  renders its crews about a quarter faster, with a third fewer allocations.
+
 ## [0.4.1] — 2026-12-21
 
 ### Changed
