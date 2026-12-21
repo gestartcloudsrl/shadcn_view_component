@@ -44,4 +44,26 @@ RSpec.describe "Assignee crew", :js do
     expect(at["width"]).to be > at["card"]["width"]
     expect(at["left"] + (at["width"] / 2)).to be_within(1).of(at["card"]["left"] + (at["card"]["width"] / 2))
   end
+
+  # The "+n" is rewritten in the text node it was drawn with: a replaced text
+  # node is what made Chrome restyle a host's whole page for each crew.
+  it "counts the hidden faces in the text node it was drawn with", :aggregate_failures do
+    result = page.evaluate_script(<<~JS)
+      (() => {
+        const crew = [ ...document.querySelectorAll("[data-slot=assignee-crew]") ]
+          .find((item) => item.querySelectorAll("[data-reveal-name]").length > 2 && item.querySelector("[data-shadcn--assignee-crew-target~=count]"))
+        const controller = window.Stimulus.getControllerForElementAndIdentifier(crew, "shadcn--assignee-crew")
+        const count = crew.querySelector("[data-shadcn--assignee-crew-target~=count]")
+        const node = count.firstChild
+        const total = crew.querySelectorAll("[data-reveal-name]").length
+        controller.show(1)
+        const one = { text: count.textContent, same: count.firstChild === node, nodes: count.childNodes.length }
+        controller.show(2)
+        return { total, one, two: { text: count.textContent, same: count.firstChild === node, nodes: count.childNodes.length } }
+      })()
+    JS
+
+    expect(result["one"]).to eq("text" => "+#{result['total'] - 1}", "same" => true, "nodes" => 1)
+    expect(result["two"]).to eq("text" => "+#{result['total'] - 2}", "same" => true, "nodes" => 1)
+  end
 end

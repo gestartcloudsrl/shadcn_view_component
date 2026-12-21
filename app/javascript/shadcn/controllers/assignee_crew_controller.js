@@ -83,6 +83,17 @@ function unwatch(foot) {
   observer?.unobserve(foot)
 }
 
+// The "+n" changes in the text node it already has. `textContent =` swaps the
+// node for a new one, and with any `:has(…) *` rule in the host's stylesheet
+// — shadcn's own groups have a dozen — Chrome answers a swapped text node by
+// restyling the whole document: 30ms a crew on a month of ten thousand
+// elements, measured in a trace of Gestart's dashboard (2026-12-21).
+function writeText(element, text) {
+  const node = element.firstChild
+  if (node?.nodeType === Node.TEXT_NODE && !node.nextSibling) node.data = text
+  else element.textContent = text
+}
+
 // "+n" in the chip's 9px bold, when there is none drawn yet to measure.
 const MORE_WIDTH = 14
 const DURATION = 180
@@ -270,7 +281,7 @@ export default class extends Controller {
 
     this.moreTarget.hidden = rest === 0
     if (rest === 0) closeRoll(this.moreTarget, { now: true })
-    this.countTarget.textContent = `+${rest}`
+    writeText(this.countTarget, `+${rest}`)
     this.countTarget.setAttribute("aria-label",
                                   this.faceTargets.slice(shown).map(face => face.dataset.label).join(", "))
   }
