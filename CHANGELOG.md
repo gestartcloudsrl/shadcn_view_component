@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.5] — 2026-12-21
+
+### Changed
+
+- `Assignee::Crew` rewrites its "+n" in the text node it was drawn with
+  rather than replacing it. Chrome answers a replaced text node, with any
+  `:has(…) *` rule in the stylesheet, by restyling the whole page: about
+  30ms for each crew that fits a new number of faces, on a month of ten
+  thousand elements.
+
 ## [0.4.4] — 2026-12-21
 
 ### Changed
