@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- No state inside `:has()`. With one rule whose `:has()` asks for `:focus`,
+  `:focus-visible`, `:disabled` or `:last-child` anywhere in a page's
+  stylesheet, Chrome restyles the whole document for every element added or
+  removed: about 30ms on a page of ten thousand elements, at each tooltip,
+  badge or row that comes or goes. The look is unchanged, screenshot for
+  screenshot:
+  - `InputGroup` draws its focus ring from `data-control-focus-visible`,
+    which its controller writes while the control has a visible focus.
+  - The `Calendar`'s caption dropdowns use `focus-within:` in place of
+    `has-focus:`.
+  - `Combobox` chips, `InputOTP` and `NativeSelect` dim on the `disabled`
+    attribute (`has-[[disabled]]`, `has-[select[disabled]]`).
+  - `ButtonGroup` drops upstream's rounding for a Select trigger followed by
+    Radix's hidden `<select>`, which this port does not render.
+
 ## [0.4.3] — 2026-12-21
 
 ### Changed

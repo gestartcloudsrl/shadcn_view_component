@@ -32,4 +32,29 @@ RSpec.describe "InputGroup", :js do
       expect(focused_placeholder).not_to eq("Search")
     end
   end
+
+  # The ring is upstream's `has-[[data-slot=input-group-control]:focus-visible]`,
+  # read off an attribute the controller writes: on while the control has a
+  # visible focus, off when the focus leaves it, and off for an addon's button.
+  context "when the focus moves through a group with the keyboard" do
+    let(:marked) do
+      page.evaluate_script(
+        "[...document.querySelectorAll('[data-slot=input-group]')]" \
+        ".map(g => g.hasAttribute('data-control-focus-visible'))"
+      )
+    end
+
+    it "marks only the group whose control holds the focus" do
+      page.execute_script("document.querySelectorAll('[data-slot=input-group-control]')[1].focus()")
+
+      expect(marked).to eq([ false, true ] + [ false ] * (marked.size - 2))
+    end
+
+    it "takes the mark off when the focus moves to the group's button" do
+      page.execute_script("document.querySelectorAll('[data-slot=input-group-control]')[1].focus()")
+      page.driver.browser.action.send_keys(:tab).perform
+
+      expect(marked).to all(be(false))
+    end
+  end
 end

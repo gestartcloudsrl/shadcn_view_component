@@ -43,8 +43,11 @@ module Shadcn
       CAPTION_LABEL_DROPDOWN_CLASS = "flex h-8 items-center gap-1 rounded-md pr-1 pl-2 text-sm " \
                                      "[&>svg]:size-3.5 [&>svg]:text-muted-foreground"
       DROPDOWNS_CLASS = "flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium"
-      DROPDOWN_ROOT_CLASS = "relative rounded-md border border-input shadow-xs has-focus:border-ring " \
-                            "has-focus:ring-[3px] has-focus:ring-ring/50"
+      # Upstream's `has-focus:`, as `focus-within:`: the root is a box around the
+      # select and is never focused itself, so the two match the same moments,
+      # and this one Chrome can scope (`Shadcn::InputGroup::Component`).
+      DROPDOWN_ROOT_CLASS = "relative rounded-md border border-input shadow-xs focus-within:border-ring " \
+                            "focus-within:ring-[3px] focus-within:ring-ring/50"
       DROPDOWN_CLASS = "absolute inset-0 bg-popover opacity-0"
       # What a screen reader is left with once the caption is two dropdowns: the
       # month has to be announced when it changes, and the dropdowns announce

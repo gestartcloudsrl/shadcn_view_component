@@ -7,6 +7,20 @@ module Shadcn
     # `group/input-group` is a named Tailwind group the addon's classes reach
     # back into (`group-has-[>input]/input-group:…`), so the two halves only
     # work as a pair.
+    #
+    # The ring is upstream's `has-[[data-slot=input-group-control]:focus-visible]`,
+    # read off `data-control-focus-visible`, which the group's controller writes
+    # while its control has a visible focus.
+    #
+    # No state inside `:has()`. A rule whose `:has()` asks for a state — `:focus`,
+    # `:focus-visible`, `:disabled`, `:checked`, `:first-child` — is one Chrome
+    # cannot scope: with one of them anywhere in the host's stylesheet, any
+    # element added to or taken from the page restyles the whole document. On a
+    # Gestart dashboard of ten thousand elements that was 30ms for every badge,
+    # tooltip or row that came or went, measured in the browser (2026-12-21). So
+    # the state is read where Chrome can follow it: on the element itself
+    # (`focus-within:`), on an attribute (`has-[[disabled]]`), or on an attribute
+    # a controller writes. The look is the same as upstream's.
     class Component < ApplicationViewComponent
       slot_name :"input-group"
 
@@ -23,9 +37,9 @@ module Shadcn
           "has-[>[data-align=block-end]]:h-auto " \
           "has-[>[data-align=block-end]]:flex-col " \
           "has-[>[data-align=block-end]]:[&>input]:pt-3 " \
-          "has-[[data-slot=input-group-control]:focus-visible]:border-ring " \
-          "has-[[data-slot=input-group-control]:focus-visible]:ring-[3px] " \
-          "has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 " \
+          "data-[control-focus-visible]:border-ring " \
+          "data-[control-focus-visible]:ring-[3px] " \
+          "data-[control-focus-visible]:ring-ring/50 " \
           "has-[[data-slot][aria-invalid=true]]:border-destructive " \
           "has-[[data-slot][aria-invalid=true]]:ring-destructive/20 " \
           "dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40"

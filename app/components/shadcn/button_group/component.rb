@@ -3,6 +3,13 @@
 module Shadcn
   module ButtonGroup
     # Port of registry/new-york-v4/ui/button-group.tsx
+    #
+    # Without upstream's
+    # `has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md`:
+    # it rounds a Select trigger followed by the hidden `<select>` Radix puts
+    # after it, and this port's Select renders no such element, so the rule
+    # matched nothing here. A state inside `:has()` costs the host's every page
+    # all the same (`Shadcn::InputGroup::Component` says why).
     class Component < ApplicationViewComponent
       slot_name :"button-group"
 
@@ -10,7 +17,6 @@ module Shadcn
         base {
           "flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2 " \
           "[&>*]:focus-visible:relative [&>*]:focus-visible:z-10 " \
-          "has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md " \
           "[&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1"
         }
 

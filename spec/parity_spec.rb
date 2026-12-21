@@ -133,6 +133,20 @@ RSpec.describe "shadcn/ui parity" do
   # the tokenizer picks out of an inline style, not a utility.
   allowed_missing = {
     "toggle-group" => %w[--gap],
+    # Upstream's states inside `:has()`, read here where Chrome can follow
+    # them: one such rule anywhere in a host's stylesheet makes every element
+    # that comes or goes restyle the whole page (`Shadcn::InputGroup::Component`
+    # has the measure). The replacements render the same look; each component
+    # says what stands in for its class.
+    "calendar" => %w[has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50],
+    "input-group" => %w[
+      has-[[data-slot=input-group-control]:focus-visible]:border-ring
+      has-[[data-slot=input-group-control]:focus-visible]:ring-[3px]
+      has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50
+    ],
+    "input-otp" => %w[has-disabled:opacity-50],
+    "native-select" => %w[has-[select:disabled]:opacity-50],
+    "button-group" => %w[has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md],
     # `chart.tsx` is a frame around `recharts`, and two kinds of token in it
     # belong to the library rather than to any markup this port renders.
     #
@@ -157,7 +171,8 @@ RSpec.describe "shadcn/ui parity" do
     # `combobox-collection` is Base UI's render-prop helper: it takes an array
     # and renders an item per entry. In ERB that is a loop, and a loop has no
     # element to put a slot on.
-    "combobox" => %w[combobox-trigger combobox-collection],
+    "combobox" => %w[combobox-trigger combobox-collection
+                     has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50],
     "chart" => %w[
       --color-bg --color-border
       [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground

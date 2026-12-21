@@ -24,7 +24,8 @@ module Shadcn
       slot_name :"input-otp-container"
 
       style do
-        base { "flex items-center gap-2 has-disabled:opacity-50" }
+        # Upstream's `has-disabled:`, read off the attribute (`Shadcn::InputGroup::Component` says why).
+        base { "flex items-center gap-2 has-[[disabled]]:opacity-50" }
       end
 
       # Everything the input needs to be a real one. `disabled:cursor-not-allowed`

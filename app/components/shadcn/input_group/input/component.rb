@@ -7,9 +7,11 @@ module Shadcn
       # ring so the group's box provides both.
       #
       # Its `data-slot` is `input-group-control`, which it shares with
-      # InputGroupTextarea. That is deliberate upstream: the group's
-      # `has-[[data-slot=input-group-control]:focus-visible]:…` classes have to
-      # match either one, so disambiguating them would break the focus ring.
+      # InputGroupTextarea. That is deliberate upstream: the group's focus ring
+      # has to answer either one (upstream's
+      # `has-[[data-slot=input-group-control]:focus-visible]:…`, here the
+      # controller's `data-control-focus-visible`), so disambiguating them would
+      # break it.
       class Component < Shadcn::Input::Component
         slot_name :"input-group-control"
 

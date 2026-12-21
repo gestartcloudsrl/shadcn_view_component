@@ -765,7 +765,16 @@ RSpec.describe "reverse parity" do
                                     data-person-hover:border-primary data-person-hover:border-solid],
     # The card of a person's jobs, cut by person, dressed as a tooltip: the
     # tooltip's `px-3` and a taller padding for a title over a list.
-    "event-calendar-day-assignee-jobs" => %w[py-2.5]
+    "event-calendar-day-assignee-jobs" => %w[py-2.5],
+    # Upstream's states inside `:has()`, read where Chrome can follow them
+    # (`Shadcn::InputGroup::Component` says why): the group's ring on the
+    # attribute its controller writes, and `disabled` as an attribute.
+    "input-group" => %w[data-[control-focus-visible]:border-ring data-[control-focus-visible]:ring-[3px]
+                        data-[control-focus-visible]:ring-ring/50],
+    "combobox-chip" => %w[has-[[disabled]]:pointer-events-none has-[[disabled]]:cursor-not-allowed
+                          has-[[disabled]]:opacity-50],
+    "input-otp-container" => %w[has-[[disabled]]:opacity-50],
+    "native-select-wrapper" => %w[has-[select[disabled]]:opacity-50]
   }.freeze
 
   it "renders no class that has disappeared from every vendored source", :aggregate_failures do
