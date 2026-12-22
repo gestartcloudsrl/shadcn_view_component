@@ -29,7 +29,8 @@ All notable changes to this project are documented here. The format follows
     `[data-slot=tooltip-trigger]`, but in
     `[data-slot=event-calendar-day-faces-more-trigger]`.
   - `[data-slot=event-calendar-day-faces-roll]` is one per calendar that draws a
-    count, at the calendar's end, outside the day, and empty in the server's HTML. A day's names live only in
+    count, at the calendar's end, outside the day, and empty in the server's
+    HTML. A day's names live only in
     `template[data-slot=event-calendar-day-faces-roll-template]`, so a test
     that reads names from the server's HTML must read the template.
   - The reason heading has no `data-slot`, and no other hook: it is a bare

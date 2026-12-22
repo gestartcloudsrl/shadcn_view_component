@@ -15,8 +15,9 @@ import { FloatingLayer } from "shadcn/floating"
 // hover the trigger copies its day's template into that content, then shows
 // it, so the content is filled before it is measured. One layer at a time: the
 // next count destroys the previous layer at once, and the content is refilled
-// only when it holds another day's roll, so moving along a day's two counts
-// writes nothing.
+// only when it holds another day's roll or none (a Turbo morph replaces it
+// with the server's empty one), so moving along a day's two counts writes
+// nothing.
 //
 // The copy holds spans only: no id, controller, `data-slot`, `role` or
 // `aria-expanded`, the attributes the host's `:has()` rules look for, so
@@ -30,7 +31,8 @@ const ROLL = "[data-slot=event-calendar-day-faces-roll]"
 const FACES = "[data-slot=event-calendar-day-faces]"
 
 // Which template filled a content: the content is the shared one, so this is
-// what says whether it already holds the roll about to be shown.
+// what says whether it already holds the roll about to be shown. A morph
+// replaces the content, so the entry goes with it and the refill follows.
 const filled = new WeakMap()
 let current = null
 
@@ -42,6 +44,7 @@ function release() {
 }
 
 function fill(content, template) {
+  content.id ||= uniqueId("shadcn-tooltip")
   const roll = content.querySelector(ROLL)
   if (filled.get(content) === template && roll.firstElementChild) return
 
@@ -62,7 +65,6 @@ function open(trigger) {
   if (!content || !template) return
 
   fill(content, template)
-  content.id ||= uniqueId("shadcn-tooltip")
   const layer = new FloatingLayer({
     trigger,
     content,

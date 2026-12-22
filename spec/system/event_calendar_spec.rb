@@ -3481,9 +3481,9 @@ RSpec.describe "Event calendar", :js do
       expect(count.find(:xpath, "..")["aria-describedby"]).to eq(content["id"])
     end
 
-    # Idiomorph keeps the shared content and the templates but writes the
-    # server's empty roll back, so a refill keyed on the template alone would
-    # show an empty tooltip.
+    # Idiomorph replaces the shared content (a soft match: it carries an id)
+    # and keeps the trigger, so the roll comes back empty from the server and
+    # a refill keyed on the template alone would show an empty tooltip.
     it "fills the roll again after a Turbo morph", :aggregate_failures do
       count = -> { day(20).find("[data-slot=event-calendar-day-faces-more]") }
       hover(count.call)
