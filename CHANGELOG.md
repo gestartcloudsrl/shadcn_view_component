@@ -12,9 +12,9 @@ All notable changes to this project are documented here. The format follows
   roll naming everyone who marks the day, grouped by reason, is drawn once a
   day in a `<template>` that both counts share, the folded "+n" and the
   normal one, and `shadcn--event-calendar-head-roll` copies it into the one
-  Tooltip the calendar draws when the pointer reaches a count. The golden of
-  the day action preview goes from 20 `tooltip-content` and 439,944 bytes to
-  16 and 432,800.
+  Tooltip the calendar draws when the pointer reaches a count. The day action
+  preview, with its new absences past three, goes from 20 `tooltip-content`
+  and 439,944 bytes to 16 and 432,800.
 - The fold rule hides the normal count by its trigger
   (`[&>[data-slot=event-calendar-day-faces-more-trigger]]:hidden`), a direct
   child of the faces, instead of a `:has()` through the Tooltip's wrapper.
@@ -28,8 +28,8 @@ All notable changes to this project are documented here. The format follows
   - The counts no longer sit in `[data-slot=tooltip]` and
     `[data-slot=tooltip-trigger]`, but in
     `[data-slot=event-calendar-day-faces-more-trigger]`.
-  - `[data-slot=event-calendar-day-faces-roll]` is one per calendar and
-    empty in the server's HTML. A day's names live only in
+  - `[data-slot=event-calendar-day-faces-roll]` is one per calendar that draws a
+    count, at the calendar's end, outside the day, and empty in the server's HTML. A day's names live only in
     `template[data-slot=event-calendar-day-faces-roll-template]`, so a test
     that reads names from the server's HTML must read the template.
   - The reason heading has no `data-slot`, and no other hook: it is a bare
