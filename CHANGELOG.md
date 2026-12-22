@@ -8,8 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- `Select` skips each write the DOM already holds, at connect and in
-  `render()`: the trigger's value, `data-placeholder`, and each item's
+- `Select` skips each write the DOM already holds. At connect: the content's
+  `hidden`, the trigger's `data-state`, and the `aria-controls` of the trigger
+  and of the search input once a reconnect finds them already pointing at
+  their content and list. In `render()`: the trigger's value,
+  `data-placeholder`, the hidden input's value, and each item's
   `aria-selected`, `data-state` and indicator `hidden`. The value is compared
   whole and the DOM is read live, so a Select the server drew in its current
   state is left untouched.
