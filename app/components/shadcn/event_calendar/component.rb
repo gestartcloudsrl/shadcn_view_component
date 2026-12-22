@@ -1028,7 +1028,7 @@ module Shadcn
         render_element(body: safe_join([ header, grid, (agenda_drawer? ? agenda_drawer : agenda if agenda?),
                                         (drawer_hint if agenda_drawer?), (selection_announcer if agenda_drawer?),
                                         announcer, reading_layer, (prototypes if client_drawn?),
-                                        shared_roll ].compact))
+                                        shared_roll, shared_head_roll ].compact))
       end
 
       private

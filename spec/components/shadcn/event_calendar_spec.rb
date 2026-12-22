@@ -517,6 +517,11 @@ RSpec.describe Shadcn::EventCalendar::Component do
 
     def faces = day("2026-08-20").at_css("[data-slot=event-calendar-day-faces]")
 
+    # `painted` drops templates; the roll lives in one.
+    def faces_with_template
+      Nokogiri::HTML5.fragment(rendered_content.to_s).at_css("[data-day='2026-08-20'] [data-slot=event-calendar-day-faces]")
+    end
+
     it "draws three faces and a count of the rest in the fourth slot", :aggregate_failures do
       more = faces.at_css("[data-slot=event-calendar-day-faces-more]")
 
@@ -525,14 +530,45 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(more["aria-label"]).to eq("Dario Neri, Elio Gialli")
     end
 
-    it "names everyone in the count's tooltip, grouped under each reason", :aggregate_failures do
-      roll = faces.at_css("[data-slot=event-calendar-day-faces-roll]")
-      groups = roll.element_children.map { |group| group.element_children.map(&:text) }
+    it "names everyone in the day's one roll template, grouped under each reason", :aggregate_failures do
+      whole = faces_with_template
+      templates = whole.css("> template")
+      groups = templates.first.children.select(&:element?).map { |group| group.element_children.map(&:text) }
 
+      expect(templates.size).to eq(1)
       expect(groups).to eq([ [ "Ferie", "Anna Rossi", "Carla Bianchi" ],
                              [ "Malattia", "Bruno Verdi", "Elio Gialli" ],
                              [ "Dario Neri" ] ])
+      expect(whole.css("[data-slot=tooltip-content]").size).to eq(whole.css("[data-slot=tooltip]").size)
+      expect(faces.css("[data-slot=event-calendar-day-faces-roll]")).to be_empty
+    end
+
+    it "draws the one shared roll, empty and hidden from a reader, after the grid", :aggregate_failures do
+      shared = painted.css("[data-slot=event-calendar-day-faces-shared-roll]")
+      expect(painted.at_css("[data-slot=event-calendar]").element_children.last).to eq(shared.first)
+      roll = shared.first.at_css("[data-slot=tooltip-content] [data-slot=event-calendar-day-faces-roll]")
+
+      expect(shared.size).to eq(1)
+      expect(shared.first["style"]).to eq("display:contents")
       expect(roll["aria-hidden"]).to eq("true")
+      expect(roll.children).to be_empty
+    end
+
+    # The readings a host draws a "+n" in. Whichever draws faces gets one
+    # roll, shared by its calendar, and the page is no heavier for a day.
+    it "draws one shared roll in each reading that draws faces, and none without a count", :aggregate_failures do
+      { auto: {}, workload: {}, weekly: { arrangement: :rows }, hours: {}, daily: { showing: :rows } }.each do |reading, extra|
+        doc = repainted(reading:, selected: Date.new(2026, 8, 20), **extra)
+        label = "#{reading} #{extra}"
+
+        expect(doc.css("[data-slot=event-calendar-day-faces-shared-roll]").size).to eq(1), label
+        expect(doc.css("[data-slot=event-calendar-day-faces-more]").size).to be >= 1, label
+        expect(doc.css("[data-slot=event-calendar-day-faces-roll]").size).to eq(1), label
+      end
+
+      three = repainted(events: options[:events].first(3))
+      expect(three.css("[data-slot=event-calendar-day-faces-shared-roll], [data-slot=event-calendar-day-faces-roll]"))
+        .to be_empty
     end
 
     it "draws no count with three or fewer" do
@@ -1300,17 +1336,27 @@ RSpec.describe Shadcn::EventCalendar::Component do
     it "lets a head of several faces fold to one and a count where the day has a +", :aggregate_failures do
       away = ->(name) { { title: "Ferie - #{name}", assignees: [ name ], placement: :head, color: "violet",
                           starts_at: Date.new(2026, 8, 20), ends_at: Date.new(2026, 8, 20) } }
-      events = [ away.call("Carla Bianchi"), away.call("Marco Neri"), away.call("Luca Verdi") ]
+      events = [ "Carla Bianchi", "Marco Neri", "Luca Verdi", "Elena Gallo" ].map { |name| away.call(name) }
       cell = ->(doc, date) { doc.at_css("[data-slot=event-calendar-day][data-day='#{date}']") }
 
       doc = draw(reading: :workload, selectable: false, day_action: link, events: events)
-      fold = cell.call(doc, "2026-08-20").at_css("[data-slot=event-calendar-day-faces] > [data-slot=event-calendar-day-faces-fold]")
+      faces = cell.call(doc, "2026-08-20").at_css("[data-slot=event-calendar-day-faces]")
+      fold = faces.at_css("> [data-slot=event-calendar-day-faces-fold]")
+      triggers = faces.css("[data-slot=event-calendar-day-faces-more-trigger]")
 
       expect(cell.call(doc, "2026-08-20")["class"].split).to include("@container/day")
       expect([ fold["class"], fold["aria-hidden"] ]).to eq(%w[hidden true])
-      expect(fold.at_css("[data-slot=event-calendar-day-faces-fold-more]").text.strip).to eq("+2")
-      expect(cell.call(doc, "2026-08-20").at_css("[data-slot=event-calendar-day-faces]")["class"].split)
-        .to include(*described_class::HEAD_FOLD_CLASS.split)
+      expect(fold.at_css("[data-slot=event-calendar-day-faces-fold-more]").text.strip).to eq("+3")
+      expect(faces.at_css("> [data-slot=event-calendar-day-faces-more-trigger] [data-slot=event-calendar-day-faces-more]").text.strip)
+        .to eq("+1")
+      expect(faces.css("> template").size).to eq(1)
+      expect(triggers.size).to eq(2)
+      expect(triggers.map { |trigger| trigger["data-controller"] }.uniq).to eq([ "shadcn--event-calendar-head-roll" ])
+      expect(triggers.map { |trigger| trigger["style"] }).to eq([ nil, nil ])
+      expect(faces.css("[data-slot=tooltip-content]").size).to eq(faces.css("[data-slot=tooltip]").size)
+      expect(faces.at_css("> template").children.css("[data-slot], [role], [data-role], [aria-expanded]")).to be_empty
+      expect(faces["class"].split).to include(*described_class::HEAD_FOLD_CLASS.split)
+      expect(described_class::HEAD_FOLD_CLASS).not_to include(":has(")
 
       plain = draw(reading: :workload, selectable: false, events: events)
       expect(plain.at_css("[data-slot=event-calendar-day-faces-fold]")).to be_nil

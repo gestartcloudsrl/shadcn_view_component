@@ -3415,6 +3415,137 @@ RSpec.describe "Event calendar", :js do
     end
   end
 
+  # The "+n" of a day with more than three absences opens one roll naming all
+  # of them, grouped by reason. The examples read the roll as arrays of texts
+  # and the trigger as the count's parent, so they hold however the roll is
+  # mounted.
+  describe "the day's head roll" do
+    let(:roll_20) do
+      [ [ "Holiday", "Barbara Liskov", "Ken Thompson" ],
+        [ "Sick leave", "Dennis Ritchie", "Tim Berners-Lee" ],
+        [ "Radia Perlman" ] ]
+    end
+
+    def hover(node) = page.driver.browser.action.move_to(node.native).perform
+
+    def day(number)
+      find("[data-slot=event-calendar-day]:not([data-outside]) [data-slot=event-calendar-day-number]", text: /\A#{number}\z/, visible: :all)
+        .ancestor("[data-slot=event-calendar-day]", visible: :all)
+    end
+
+    def visible_contents
+      page.evaluate_script(<<~JS)
+        [...document.querySelectorAll("[data-slot=event-calendar] [data-slot=tooltip-content]")]
+          .filter((el) => !el.closest("[hidden]") && el.getClientRects().length > 0)
+          .map((el) => ({
+            id: el.id,
+            groups: [...el.querySelectorAll("[data-slot=event-calendar-day-faces-roll] > span")]
+              .map((group) => [...group.children].map((child) => child.textContent.trim())),
+            rollHidden: el.querySelector("[data-slot=event-calendar-day-faces-roll]")?.getAttribute("aria-hidden")
+          }))
+      JS
+    end
+
+    def roll
+      expect(page).to have_css("[data-slot=event-calendar] [data-slot=tooltip-content]", visible: :visible, count: 1)
+      contents = visible_contents
+      expect(contents.size).to eq(1)
+      contents.first
+    end
+
+    def day_width(number)
+      page.evaluate_script(<<~JS)
+        [...document.querySelectorAll("[data-slot=event-calendar-day]:not([data-outside])")]
+          .find((el) => el.querySelector("[data-slot=event-calendar-day-number]")?.textContent.trim() === "#{number}").clientWidth
+      JS
+    end
+
+    before do
+      page.driver.browser.manage.window.resize_to(1400, 1000)
+      visit_preview("event_calendar", :day_action)
+      page.execute_script("localStorage.removeItem('shadcn-event-calendar-weekend')")
+      visit "/lookbook/preview/shadcn/event_calendar/day_action"
+      expect(page).to have_css("[data-slot=event-calendar-day-action]", visible: :all)
+    end
+
+    after { page.execute_script("localStorage.removeItem('shadcn-event-calendar-weekend')") }
+
+    it "lists the names under their reasons, those with none last, and describes the trigger", :aggregate_failures do
+      count = day(20).find("[data-slot=event-calendar-day-faces-more]")
+      hover(count)
+
+      content = roll
+      expect(content["groups"]).to eq(roll_20)
+      expect(content["rollHidden"]).to eq("true")
+      expect(content["id"]).to be_present
+      expect(count.find(:xpath, "..")["aria-describedby"]).to eq(content["id"])
+    end
+
+    # Idiomorph keeps the shared content and the templates but writes the
+    # server's empty roll back, so a refill keyed on the template alone would
+    # show an empty tooltip.
+    it "fills the roll again after a Turbo morph", :aggregate_failures do
+      count = -> { day(20).find("[data-slot=event-calendar-day-faces-more]") }
+      hover(count.call)
+      expect(roll["groups"]).to eq(roll_20)
+
+      hover(day(10).find("[data-slot=event-calendar-day-number]", visible: :all))
+      expect(page).to have_no_css("[data-slot=event-calendar] [data-slot=tooltip-content]", visible: :visible)
+      page.execute_script(<<~JS)
+        document.head.insertAdjacentHTML("beforeend", '<meta name="turbo-refresh-method" content="morph">')
+        window.__morphed = false
+        document.addEventListener("turbo:morph", () => { window.__morphed = true }, { once: true })
+        window.Turbo.visit(window.location.href, { action: "replace" })
+      JS
+      expect(page).to have_no_css("[data-slot=event-calendar] [data-slot=tooltip-content]", visible: :visible)
+      Timeout.timeout(5) { sleep 0.1 until page.evaluate_script("window.__morphed") }
+      expect(page.evaluate_script(<<~JS)).to eq(0)
+        document.querySelector("[data-slot=event-calendar-day-faces-shared-roll] [data-slot=event-calendar-day-faces-roll]").children.length
+      JS
+
+      hover(day(10).find("[data-slot=event-calendar-day-number]", visible: :all))
+      hover(count.call)
+      expect(roll["groups"]).to eq(roll_20)
+    end
+
+    it "shows only the new day's names after moving to another day's count", :aggregate_failures do
+      hover(day(20).find("[data-slot=event-calendar-day-faces-more]"))
+      expect(roll["groups"]).to eq(roll_20)
+
+      hover(day(18).find("[data-slot=event-calendar-day-faces-more]"))
+      expect(page).to have_css("[data-slot=event-calendar] [data-slot=tooltip-content]", text: "Ada Lovelace", visible: :visible, count: 1)
+      content = roll
+      expect(content["groups"]).to eq([ [ "Holiday", "Ada Lovelace", "Grace Hopper" ],
+                                        [ "Sick leave", "Alan Turing", "Edsger Dijkstra" ] ])
+    end
+
+    it "folds to one face and a folded count in a narrow cell, with the same roll", :aggregate_failures do
+      width = day_width(20)
+      page.execute_script(<<~JS)
+        const calendar = document.querySelector("[data-slot=event-calendar]")
+        calendar.style.width = `${calendar.clientWidth * 120 / #{width}}px`
+      JS
+      expect(day_width(20)).to be_between(97, 143)
+
+      hover(day(20))
+      expect(page).to have_css("[data-slot=event-calendar-day]:not([data-outside]) [data-slot=event-calendar-day-faces-fold-more]", text: "+4", visible: :visible)
+      cell = day(20)
+      expect(cell).to have_css("[data-slot=event-calendar-day-face]", visible: :visible, count: 1)
+      expect(cell).to have_no_css("[data-slot=event-calendar-day-faces-more]", visible: :visible)
+
+      hover(cell.find("[data-slot=event-calendar-day-faces-fold-more]"))
+      expect(roll["groups"]).to eq(roll_20)
+    end
+
+    it "closes when the pointer goes to the title" do
+      hover(day(20).find("[data-slot=event-calendar-day-faces-more]"))
+      roll
+
+      hover(find("[data-slot=event-calendar-title]", match: :first))
+      expect(page).to have_no_css("[data-slot=event-calendar] [data-slot=tooltip-content]", visible: :visible)
+    end
+  end
+
   # Cut by person, the pointer on an operator's chip marks every chip of
   # theirs in the week, and leaving it clears the mark.
   describe "a person's chips under the pointer" do
