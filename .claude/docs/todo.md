@@ -432,6 +432,12 @@ noting that it would not have delivered the component that raised the question:
 
 ## Smaller things
 
+- [ ] **`floating.js` leaves a stray content after a morph while a layer is
+      open.** `dismount()` (`app/javascript/shadcn/floating.js:158-162`) puts
+      the content back with `placeholder.replaceWith` or `home.appendChild`; if
+      a Turbo morph replaced the wrapper's surroundings meanwhile, the content
+      it restores is the old one, beside the server's new one. Found reviewing
+      V2's head roll; not reproduced in a spec, not fixed.
 - [ ] **A row inside `agenda: :drawer` cannot open a host's Sheet.** The
       documented recipe, `attributes: { data: { turbo_frame: "event", action:
       "shadcn--dialog#open" } }`, resolves in Stimulus to the nearest

@@ -375,6 +375,108 @@ RSpec.describe "Select", :js do
     end
   end
 
+  # What the server wrote is already right, so connecting writes nothing. The
+  # helper reconnects the Select under a MutationObserver and returns what was
+  # written. `between` runs after the disconnect and before the observer
+  # starts, so the state a server would have written is not itself recorded.
+  context "when it connects to what the server wrote" do
+    def reconnect_writes(between: "")
+      page.evaluate_async_script(<<~JS)
+        const done = arguments[arguments.length - 1];
+        const root = [...document.querySelectorAll("[data-slot=select]")].pop();
+        const application = window.Stimulus;
+        const identifier = root.dataset.controller.split(" ").find((name) => name.includes("select"));
+        const controller = application.getControllerForElementAndIdentifier(root, identifier);
+        const trigger = root.querySelector("[data-slot=select-trigger]");
+        const content = root.querySelector("[data-slot=select-content]");
+        root.removeAttribute("data-controller");
+        Promise.resolve().then(() => {
+          #{between}
+          const writes = [];
+          const observer = new MutationObserver((records) => records.forEach((record) => {
+            writes.push(record.type + ":" + (record.attributeName || record.target.nodeName));
+          }));
+          observer.observe(root, { attributes: true, childList: true, characterData: true, subtree: true });
+          root.setAttribute("data-controller", identifier);
+          setTimeout(() => {
+            const records = observer.takeRecords();
+            records.forEach((record) => writes.push(record.type + ":" + (record.attributeName || record.target.nodeName)));
+            observer.disconnect();
+            done(writes.filter((write) => !write.startsWith("attributes:data-controller")));
+          }, 100);
+        });
+      JS
+    end
+
+    it "records no write for the default preview" do
+      expect(reconnect_writes).to eq([])
+    end
+
+    it "records no write when the server chose banana" do
+      between = <<~JS
+        const input = root.querySelector("input[name=fruit]");
+        input.setAttribute("value", "banana");
+        input.value = "banana";
+        root.setAttribute("data-shadcn--select-value-value", "banana");
+        root.querySelectorAll("[data-slot=select-item]").forEach((item) => {
+          const chosen = item.dataset.value === "banana";
+          item.setAttribute("aria-selected", String(chosen));
+          item.dataset.state = chosen ? "checked" : "unchecked";
+          const indicator = item.querySelector("[data-slot=select-item-indicator] > *");
+          if (indicator) indicator.hidden = !chosen;
+        });
+        trigger.removeAttribute("data-placeholder");
+        const valueNode = root.querySelector("[data-slot=select-value]");
+        const itemText = root.querySelector("[data-slot=select-item][data-value=banana] [data-slot=select-item-text]");
+        valueNode.replaceChildren(...itemText.cloneNode(true).childNodes);
+      JS
+
+      expect(reconnect_writes(between: between)).to eq([])
+    end
+
+    it "rewrites a value holding the word but not the icon", :aggregate_failures do
+      visit_preview(:select, :grouped)
+      wait_for_stimulus
+      between = <<~JS
+        root.setAttribute("data-shadcn--select-value-value", "anything");
+        root.querySelector("input[name=food]").value = "anything";
+        root.querySelector("[data-slot=select-value]").textContent = "Anything";
+      JS
+
+      reconnect_writes(between: between)
+
+      within(preview) do
+        expect(page).to have_css("[data-slot=select-value] svg")
+        expect(find("[data-slot=select-value]").text).to eq("Anything")
+        expect(find(trigger)["data-placeholder"]).to be_nil
+      end
+    end
+
+    it "clears a stale checked state on a later render", :aggregate_failures do
+      open_select
+      within(preview) { find("[data-slot=select-item][data-value=banana]").click }
+      page.execute_script(<<~JS)
+        const root = [...document.querySelectorAll("[data-slot=select]")].pop();
+        const apple = root.querySelector("[data-slot=select-item][data-value=apple]");
+        apple.dataset.state = "checked";
+        apple.setAttribute("aria-selected", "true");
+        const indicator = apple.querySelector("[data-slot=select-item-indicator] > *");
+        if (indicator) indicator.hidden = false;
+        const identifier = root.dataset.controller.split(" ").find((name) => name.includes("select"));
+        window.Stimulus.getControllerForElementAndIdentifier(root, identifier).render();
+      JS
+
+      expect(page.evaluate_script(<<~JS)).to eq([ "banana" ])
+        [...[...document.querySelectorAll("[data-slot=select]")].pop()
+          .querySelectorAll("[data-slot=select-item][data-state=checked]")].map((item) => item.dataset.value)
+      JS
+      expect(page.evaluate_script(<<~JS)).to eq(1)
+        [...[...document.querySelectorAll("[data-slot=select]")].pop()
+          .querySelectorAll("[data-slot=select-item-indicator] > *")].filter((el) => !el.hidden).length
+      JS
+    end
+  end
+
   # The content is moved into a positioned wrapper while open. It used to come
   # back at the end of its container, which permanently reordered the markup.
   context "when opened and closed repeatedly" do

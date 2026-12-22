@@ -28,16 +28,21 @@ export default class extends Controller {
 
     this.typeahead = new Typeahead()
 
-    this.contentTarget.hidden = true
+    // The server already writes the content `hidden` and the trigger's
+    // `data-state="closed"`; writing the same value again is still a mutation
+    // for every observer and `:has()` rule on the page, so each is skipped
+    // when the DOM already holds it.
+    if (!this.contentTarget.hidden) this.contentTarget.hidden = true
     this.contentTarget.id ||= uniqueId("shadcn-select")
 
-    // The id is generated here, so the server has nothing to point this at.
-    this.triggerTarget.setAttribute("aria-controls", this.contentTarget.id)
-    this.triggerTarget.dataset.state = "closed"
+    // The id is generated here, so the server has nothing to point this at;
+    // only a reconnect finds it already pointing there.
+    this.setAttributeOnce(this.triggerTarget, "aria-controls", this.contentTarget.id)
+    if (this.triggerTarget.dataset.state !== "closed") this.triggerTarget.dataset.state = "closed"
 
     if (this.searchableValue && this.hasSearchTarget && this.hasListTarget) {
       this.listTarget.id ||= uniqueId("shadcn-select-list")
-      this.searchTarget.setAttribute("aria-controls", this.listTarget.id)
+      this.setAttributeOnce(this.searchTarget, "aria-controls", this.listTarget.id)
     }
 
     this.layer = new FloatingLayer({
@@ -300,36 +305,65 @@ export default class extends Controller {
     }
   }
 
+  // Every write below is skipped when the DOM already holds its value, and the
+  // comparison reads the live DOM rather than a remembered state: callers edit
+  // the items and `valueValue` behind this controller (a cloned item, a toggle,
+  // a morph) and then call `render()`, and a cache would skip exactly the
+  // writes they ask for. The server writes the chosen state itself, so on
+  // connect this usually changes nothing.
   render() {
     const selected = this.selectedItem
 
     this.itemTargets.forEach((item) => {
       const isSelected = item === selected
-      item.setAttribute("aria-selected", String(isSelected))
-      item.dataset.state = isSelected ? "checked" : "unchecked"
+      this.setAttributeOnce(item, "aria-selected", String(isSelected))
+      const state = isSelected ? "checked" : "unchecked"
+      if (item.dataset.state !== state) item.dataset.state = state
 
       const indicator = item.querySelector("[data-slot='select-item-indicator'] > *")
-      if (indicator) indicator.hidden = !isSelected
+      if (indicator && indicator.hidden === isSelected) indicator.hidden = !isSelected
     })
 
     // The chosen item's text is copied whole, icon included, as Radix's
     // SelectValue shows the ItemText's children: copying only its words left
     // an icon picker's trigger saying a name where the list showed a picture.
+    // "Already right" is therefore judged on the whole copy, not on its words.
     if (this.hasValueTarget) {
       const text = selected?.querySelector("[data-slot='select-item-text']")
       if (text) {
-        this.valueTarget.replaceChildren(...text.cloneNode(true).childNodes)
+        if (!this.sameChildren(this.valueTarget, text)) {
+          this.valueTarget.replaceChildren(...text.cloneNode(true).childNodes)
+        }
       } else {
-        this.valueTarget.textContent = selected ? selected.textContent.trim() : this.placeholderValue
+        const words = selected ? selected.textContent.trim() : this.placeholderValue
+        const nodes = this.valueTarget.childNodes
+        const holdsWords = words === ""
+          ? nodes.length === 0
+          : nodes.length === 1 && nodes[0].nodeType === Node.TEXT_NODE && nodes[0].data === words
+        if (!holdsWords) this.valueTarget.textContent = words
       }
     }
 
+    // Presence is what the stylesheet reads: the server writes "true" and this
+    // writes "", and both mean the same.
     if (selected) {
-      delete this.triggerTarget.dataset.placeholder
-    } else {
+      if (this.triggerTarget.hasAttribute("data-placeholder")) delete this.triggerTarget.dataset.placeholder
+    } else if (!this.triggerTarget.hasAttribute("data-placeholder")) {
       this.triggerTarget.dataset.placeholder = ""
     }
 
-    if (this.hasInputTarget) this.inputTarget.value = this.valueValue
+    if (this.hasInputTarget && this.inputTarget.value !== this.valueValue) {
+      this.inputTarget.value = this.valueValue
+    }
+  }
+
+  sameChildren(target, source) {
+    if (target.childNodes.length !== source.childNodes.length) return false
+
+    return [ ...source.childNodes ].every((node, index) => target.childNodes[index].isEqualNode(node))
+  }
+
+  setAttributeOnce(element, name, value) {
+    if (element.getAttribute(name) !== value) element.setAttribute(name, value)
   }
 }

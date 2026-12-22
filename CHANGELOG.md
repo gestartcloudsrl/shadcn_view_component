@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.7] — 2026-12-22
+
+### Changed
+
+- `Select` skips each write the DOM already holds. At connect: the content's
+  `hidden`, the trigger's `data-state`, and the `aria-controls` of the trigger
+  and of the search input once a reconnect finds them already pointing at
+  their content and list. In `render()`: the trigger's value,
+  `data-placeholder`, the hidden input's value, and each item's
+  `aria-selected`, `data-state` and indicator `hidden`. The value is compared
+  whole and the DOM is read live, so a Select the server drew in its current
+  state is left untouched.
+
 ## [0.4.6] — 2026-12-22
 
 ### Changed
@@ -29,7 +42,8 @@ All notable changes to this project are documented here. The format follows
     `[data-slot=tooltip-trigger]`, but in
     `[data-slot=event-calendar-day-faces-more-trigger]`.
   - `[data-slot=event-calendar-day-faces-roll]` is one per calendar that draws a
-    count, at the calendar's end, outside the day, and empty in the server's HTML. A day's names live only in
+    count, at the calendar's end, outside the day, and empty in the server's
+    HTML. A day's names live only in
     `template[data-slot=event-calendar-day-faces-roll-template]`, so a test
     that reads names from the server's HTML must read the template.
   - The reason heading has no `data-slot`, and no other hook: it is a bare
