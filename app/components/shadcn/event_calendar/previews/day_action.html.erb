@@ -4,7 +4,30 @@
     a day that is itself a button; the weekend closed, where the control goes
     with the rest of the cell. In the grid it is over the day's number, in rows
     at the end of the row (`?arrangement=rows`). The control is out of the Tab
-    order (`tabindex: "-1"`): the month keeps its one stop. %>
+    order (`tabindex: "-1"`): the month keeps its one stop.
+
+    Absences are drawn in the day's head, so three days carry the "+n": the
+    18th four (two reasons), the 19th two, the 20th five (reasons "Holiday" and
+    "Sick leave", one with none), the roll the "+n" opens listing them by reason. %>
+<%
+  away = ->(date, name, reason, color) {
+    { title: name, assignees: [ name ], placement: :head, color: color, subtitle: reason,
+      starts_at: date, ends_at: date }
+  }
+  absences = [
+    [ Date.new(2026, 8, 18), "Ada Lovelace", "Holiday", :violet ],
+    [ Date.new(2026, 8, 18), "Alan Turing", "Sick leave", :rose ],
+    [ Date.new(2026, 8, 18), "Grace Hopper", "Holiday", :blue ],
+    [ Date.new(2026, 8, 18), "Edsger Dijkstra", "Sick leave", :amber ],
+    [ Date.new(2026, 8, 19), "Margaret Hamilton", "Holiday", :violet ],
+    [ Date.new(2026, 8, 19), "Donald Knuth", "Sick leave", :rose ],
+    [ Date.new(2026, 8, 20), "Barbara Liskov", "Holiday", :violet ],
+    [ Date.new(2026, 8, 20), "Dennis Ritchie", "Sick leave", :rose ],
+    [ Date.new(2026, 8, 20), "Ken Thompson", "Holiday", :blue ],
+    [ Date.new(2026, 8, 20), "Radia Perlman", nil, :amber ],
+    [ Date.new(2026, 8, 20), "Tim Berners-Lee", "Sick leave", :green ]
+  ].map { |row| away.call(*row) }
+%>
 <%= render(Shadcn::EventCalendar::Component.new(
       month: Date.new(2026, 8, 1),
       selected: Date.new(2026, 8, 20),
@@ -13,7 +36,7 @@
       selectable: false,
       agenda: false,
       weekend: :closed,
-      events: Shadcn::EventCalendar::Preview.workload_events(per_day: 0..3, crew: 1..4, colored: true, all_day: 1, spanning: 2),
+      events: Shadcn::EventCalendar::Preview.workload_events(per_day: 0..3, crew: 1..4, colored: true, all_day: 1, spanning: 2) + absences,
       day_action: ->(day) {
         render(Shadcn::Button::Component.new(as: :a, href: "#new-#{day.iso8601}", variant: :ghost, size: :"icon-xs", tabindex: "-1", "aria-label": "New job on #{I18n.l(day, format: :long)}")) { render(Shadcn::Icon::Component.new("plus")) }
       }

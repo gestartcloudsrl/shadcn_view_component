@@ -515,7 +515,24 @@ RSpec.describe "reverse parity" do
     # The same "+n" with `roll: :shared`, bare: the host's one roll names it.
     "assignee-crew-more-trigger" => %w[px-0.5],
     # `placement: :head`: the faces at the end of the day's head.
-    "event-calendar-day-faces" => %w[justify-end ms-auto],
+    # In a cell narrow enough for the host's "+" to need the room
+    # (`HEAD_FOLD_CLASS`, `HEAD_STEP_ASIDE_CLASS`), the head folds to the first
+    # face and the folded "+n" while the day is under a fine pointer, and under
+    # 6rem the faces step aside altogether.
+    "event-calendar-day-faces" => %w[justify-end ms-auto
+                                     @max-[6rem]/day:pointer-fine:group-hover/day:invisible
+                                     @max-[9rem]/day:pointer-fine:group-hover/day:[&>:has([data-slot=event-calendar-day-faces-more])]:hidden
+                                     @max-[9rem]/day:pointer-fine:group-hover/day:[&>[data-slot=event-calendar-day-face]~[data-slot=event-calendar-day-face]]:hidden
+                                     @max-[9rem]/day:pointer-fine:group-hover/day:[&>[data-slot=event-calendar-day-faces-fold]]:flex],
+    # The day's "+n" past three faces (`HEAD_MORE_CLASS`): a face's size,
+    # neutral, in the 10px the faces' initials use; the folded one is the same.
+    "event-calendar-day-faces-more" => %w[min-w-4 text-[0.625rem]],
+    "event-calendar-day-faces-fold-more" => %w[min-w-4 text-[0.625rem]],
+    # The roll its Tooltip opens (`HEAD_ROLL_CLASS`, `HEAD_ROLL_REASON_CLASS`):
+    # a full name to a line up to 16rem, the reason a step fainter than the
+    # names, on the tooltip's inverse surface.
+    "event-calendar-day-faces-roll" => %w[max-w-64],
+    "event-calendar-day-faces-reason" => %w[text-background/70],
     # A host's `default_icon:`, here the preview's.
     "event-calendar-day-kind" => %w[lucide lucide-check],
     "event-calendar-day-label" => %w[contents],
