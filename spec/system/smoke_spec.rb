@@ -43,14 +43,16 @@ RSpec.describe "the gallery boots" do
   # Controllers with no gallery page of their own, and the page that draws
   # them: the event calendar's day heads (`density_switch` has an absence of
   # several days in its heads), `workload_by_assignee` the person card,
-  # `event_popover` the chips' popover. `assignee_crew` is a family's
+  # `event_popover` the chips' popover, `event_calendar_head_roll` the
+  # day action's "+n" counts. `assignee_crew` is a family's
   # sub-component, so its page is under `assignee`, and `popover_tray`
   # under `popover`.
   pages = { "assignee_crew" => %w[assignee crew],
             "popover_tray" => %w[popover tray],
             "event_calendar_strip" => %w[event_calendar density_switch],
             "event_calendar_person_card" => %w[event_calendar workload_by_assignee],
-            "event_calendar_popover" => %w[event_calendar event_popover] }
+            "event_calendar_popover" => %w[event_calendar event_popover],
+            "event_calendar_head_roll" => %w[event_calendar day_action] }
 
   it "derives a family list that has not gone empty" do
     expect(controllers.size).to be >= 18
