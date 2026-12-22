@@ -25,7 +25,7 @@ import { FloatingLayer } from "shadcn/floating"
 // The host is looked up on every show and kept nowhere: a Turbo frame that
 // redraws the calendar detaches the one this controller first saw.
 const HOST = "[data-controller~='shadcn--event-calendar']"
-const CONTENT = "[data-slot=event-calendar-day-faces-shared-roll] [data-slot=tooltip-content]"
+const CONTENT = ":scope > [data-slot=event-calendar-day-faces-shared-roll] [data-slot=tooltip-content]"
 const ROLL = "[data-slot=event-calendar-day-faces-roll]"
 const FACES = "[data-slot=event-calendar-day-faces]"
 
@@ -41,18 +41,27 @@ function release() {
   current = null
 }
 
-function open(trigger) {
-  if (current?.trigger === trigger && trigger.isConnected) return current.layer.show()
-  release()
+function fill(content, template) {
+  const roll = content.querySelector(ROLL)
+  if (filled.get(content) === template && roll.firstElementChild) return
 
-  const content = trigger.closest(HOST)?.querySelector(CONTENT)
+  roll.replaceChildren(template.content.cloneNode(true))
+  filled.set(content, template)
+}
+
+function open(trigger) {
+  const host = trigger.closest(HOST)
+  const content = host?.querySelector(CONTENT)
   const template = trigger.closest(FACES)?.querySelector(":scope > template")
+
+  if (current?.trigger === trigger && current.content === content && trigger.isConnected && template) {
+    fill(content, template)
+    return current.layer.show()
+  }
+  release()
   if (!content || !template) return
 
-  if (filled.get(content) !== template) {
-    content.querySelector(ROLL).replaceChildren(template.content.cloneNode(true))
-    filled.set(content, template)
-  }
+  fill(content, template)
   content.id ||= uniqueId("shadcn-tooltip")
   const layer = new FloatingLayer({
     trigger,
@@ -63,7 +72,7 @@ function open(trigger) {
     onOpen: () => trigger.setAttribute("aria-describedby", content.id),
     onClose: () => trigger.removeAttribute("aria-describedby")
   })
-  current = { trigger, layer }
+  current = { trigger, content, layer }
   layer.show()
 }
 

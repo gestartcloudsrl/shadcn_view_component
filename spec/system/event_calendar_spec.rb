@@ -3481,6 +3481,33 @@ RSpec.describe "Event calendar", :js do
       expect(count.find(:xpath, "..")["aria-describedby"]).to eq(content["id"])
     end
 
+    # Idiomorph keeps the shared content and the templates but writes the
+    # server's empty roll back, so a refill keyed on the template alone would
+    # show an empty tooltip.
+    it "fills the roll again after a Turbo morph", :aggregate_failures do
+      count = -> { day(20).find("[data-slot=event-calendar-day-faces-more]") }
+      hover(count.call)
+      expect(roll["groups"]).to eq(roll_20)
+
+      hover(day(10).find("[data-slot=event-calendar-day-number]", visible: :all))
+      expect(page).to have_no_css("[data-slot=event-calendar] [data-slot=tooltip-content]", visible: :visible)
+      page.execute_script(<<~JS)
+        document.head.insertAdjacentHTML("beforeend", '<meta name="turbo-refresh-method" content="morph">')
+        window.__morphed = false
+        document.addEventListener("turbo:morph", () => { window.__morphed = true }, { once: true })
+        window.Turbo.visit(window.location.href, { action: "replace" })
+      JS
+      expect(page).to have_no_css("[data-slot=event-calendar] [data-slot=tooltip-content]", visible: :visible)
+      Timeout.timeout(5) { sleep 0.1 until page.evaluate_script("window.__morphed") }
+      expect(page.evaluate_script(<<~JS)).to eq(0)
+        document.querySelector("[data-slot=event-calendar-day-faces-shared-roll] [data-slot=event-calendar-day-faces-roll]").children.length
+      JS
+
+      hover(day(10).find("[data-slot=event-calendar-day-number]", visible: :all))
+      hover(count.call)
+      expect(roll["groups"]).to eq(roll_20)
+    end
+
     it "shows only the new day's names after moving to another day's count", :aggregate_failures do
       hover(day(20).find("[data-slot=event-calendar-day-faces-more]"))
       expect(roll["groups"]).to eq(roll_20)
