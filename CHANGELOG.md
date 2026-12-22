@@ -4,6 +4,40 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.6] — 2026-12-22
+
+### Changed
+
+- `EventCalendar`: a day's "+n" no longer carries a Tooltip of its own. The
+  roll naming everyone who marks the day, grouped by reason, is drawn once a
+  day in a `<template>` that both counts share, the folded "+n" and the
+  normal one, and `shadcn--event-calendar-head-roll` copies it into the one
+  Tooltip the calendar draws when the pointer reaches a count. The golden of
+  the day action preview goes from 20 `tooltip-content` and 439,944 bytes to
+  16 and 432,800.
+- The fold rule hides the normal count by its trigger
+  (`[&>[data-slot=event-calendar-day-faces-more-trigger]]:hidden`), a direct
+  child of the faces, instead of a `:has()` through the Tooltip's wrapper.
+  This also fixes a narrow cell showing both "+n": the wrapper's inline
+  `display:contents` beat the rule's `hidden`, so the normal count stayed
+  visible beside the folded one.
+
+### Removed
+
+- The markup a consumer could select changed:
+  - The counts no longer sit in `[data-slot=tooltip]` and
+    `[data-slot=tooltip-trigger]`, but in
+    `[data-slot=event-calendar-day-faces-more-trigger]`.
+  - `[data-slot=event-calendar-day-faces-roll]` is one per calendar and
+    empty in the server's HTML. A day's names live only in
+    `template[data-slot=event-calendar-day-faces-roll-template]`, so a test
+    that reads names from the server's HTML must read the template.
+  - The reason heading has no `data-slot`, and no other hook: it is a bare
+    `span`, the first child of a group that has a reason.
+  - New slots: `event-calendar-day-faces-more-trigger`,
+    `event-calendar-day-faces-roll-template` and
+    `event-calendar-day-faces-shared-roll`.
+
 ## [0.4.5] — 2026-12-21
 
 ### Changed
