@@ -539,12 +539,13 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(groups).to eq([ [ "Ferie", "Anna Rossi", "Carla Bianchi" ],
                              [ "Malattia", "Bruno Verdi", "Elio Gialli" ],
                              [ "Dario Neri" ] ])
-      expect(whole.css("[data-slot=event-calendar-day-faces-more-trigger] [data-slot=tooltip-content]")).to be_empty
+      expect(whole.css("[data-slot=tooltip-content]").size).to eq(whole.css("[data-slot=tooltip]").size)
       expect(faces.css("[data-slot=event-calendar-day-faces-roll]")).to be_empty
     end
 
     it "draws the one shared roll, empty and hidden from a reader, after the grid", :aggregate_failures do
       shared = painted.css("[data-slot=event-calendar-day-faces-shared-roll]")
+      expect(painted.at_css("[data-slot=event-calendar]").element_children.last).to eq(shared.first)
       roll = shared.first.at_css("[data-slot=tooltip-content] [data-slot=event-calendar-day-faces-roll]")
 
       expect(shared.size).to eq(1)
@@ -1352,7 +1353,7 @@ RSpec.describe Shadcn::EventCalendar::Component do
       expect(triggers.size).to eq(2)
       expect(triggers.map { |trigger| trigger["data-controller"] }.uniq).to eq([ "shadcn--event-calendar-head-roll" ])
       expect(triggers.map { |trigger| trigger["style"] }).to eq([ nil, nil ])
-      expect(faces.css("[data-slot=event-calendar-day-faces-more-trigger] [data-slot=tooltip-content]")).to be_empty
+      expect(faces.css("[data-slot=tooltip-content]").size).to eq(faces.css("[data-slot=tooltip]").size)
       expect(faces.at_css("> template").children.css("[data-slot], [role], [data-role], [aria-expanded]")).to be_empty
       expect(faces["class"].split).to include(*described_class::HEAD_FOLD_CLASS.split)
       expect(described_class::HEAD_FOLD_CLASS).not_to include(":has(")

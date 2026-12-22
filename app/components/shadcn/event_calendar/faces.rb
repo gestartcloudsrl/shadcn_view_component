@@ -150,7 +150,7 @@ module Shadcn
 
       # The day's roll, once, for both counts. Its classes are here, in a file
       # Tailwind scans; the controller copies the groups. They carry no
-      # `data-slot` (the reason's heading lost its own), `role` or id: the
+      # `data-slot` (the reason's heading has none), `role` or id: the
       # copy goes into the page on every hover, and those are the attributes
       # `:has()` rules read.
       def head_roll_template(heads)
