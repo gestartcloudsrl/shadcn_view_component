@@ -3504,9 +3504,7 @@ RSpec.describe "Event calendar", :js do
       expect(page).to have_css("[data-slot=event-calendar-day]:not([data-outside]) [data-slot=event-calendar-day-faces-fold-more]", text: "+4", visible: :visible)
       cell = day(20)
       expect(cell).to have_css("[data-slot=event-calendar-day-face]", visible: :visible, count: 1)
-      # No assertion yet that the normal "+n" is hidden: the Tooltip wrapper's
-      # inline `display:contents` beats the fold rule's class today. It comes in
-      # with the trigger selector that replaces that rule.
+      expect(cell).to have_no_css("[data-slot=event-calendar-day-faces-more]", visible: :visible)
 
       hover(cell.find("[data-slot=event-calendar-day-faces-fold-more]"))
       expect(roll["groups"]).to eq(roll_20)

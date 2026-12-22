@@ -60,12 +60,16 @@ module Shadcn
 
       # Three faces in a day's head, then the fourth slot is "+n": past three
       # the faces wrapped onto a third line in a row and ran out of the cell
-      # in the grid. The count is a face's size, neutral, and its Tooltip
+      # in the grid. The count is a face's size, neutral, and its roll
       # names everyone marking the day, the shown three too, so the list is
       # read in one place, grouped by reason (the event's `subtitle`,
       # "Ferie"): the reason once as a heading, then a red dot and a name per
       # person, groups in the order they first appear. Those without a reason
-      # close the list, under no heading.
+      # close the list, under no heading. The roll is not in the count: the
+      # day draws its groups once in a `<template>` beside its faces, and the
+      # calendar draws one Tooltip content (`shared_head_roll`) that
+      # `event_calendar_head_roll_controller.js` fills from that template when
+      # a count is hovered.
       HEAD_FACES_CAP = 3
 
       # Where the day carries the host's "+" (`day_action:`), it sits beside
@@ -76,12 +80,16 @@ module Shadcn
       # and 9rem is where three faces and the "+" stop fitting side by side
       # (a weekday at 1280px is 7.75rem). The folded "+n" is a second count,
       # drawn hidden and `aria-hidden`: the first one already names who it
-      # stands for. Under 6rem (a weekday at 1024px is 4.5rem) the number and
-      # the "+" fill the head alone, and the faces step aside while the day is
-      # hovered; they are back as soon as the pointer leaves.
+      # stands for. Both counts open the day's one roll. The normal count's
+      # trigger is a direct child of the faces, and the second rule hides it
+      # by its slot, which the folded trigger, one level down inside the fold,
+      # does not match; it is not a `:has()`, which would restyle the page
+      # whenever a count appeared. Under 6rem (a weekday at 1024px is 4.5rem)
+      # the number and the "+" fill the head alone, and the faces step aside
+      # while the day is hovered; they are back as soon as the pointer leaves.
       HEAD_FOLD_CLASS =
         "@max-[9rem]/day:pointer-fine:group-hover/day:[&>[data-slot=event-calendar-day-face]~[data-slot=event-calendar-day-face]]:hidden " \
-        "@max-[9rem]/day:pointer-fine:group-hover/day:[&>:has([data-slot=event-calendar-day-faces-more])]:hidden " \
+        "@max-[9rem]/day:pointer-fine:group-hover/day:[&>[data-slot=event-calendar-day-faces-more-trigger]]:hidden " \
         "@max-[9rem]/day:pointer-fine:group-hover/day:[&>[data-slot=event-calendar-day-faces-fold]]:flex"
       HEAD_STEP_ASIDE_CLASS = "@max-[6rem]/day:pointer-fine:group-hover/day:invisible"
       HEAD_MORE_CLASS = "inline-flex h-4 min-w-4 items-center justify-center rounded-xs bg-muted px-1 " \
@@ -110,6 +118,7 @@ module Shadcn
         faces << head_more(heads, heads.size - shown.size) if shown.size < heads.size
         fold = head_fold?(heads)
         faces << head_fold(heads) if fold
+        faces << head_roll_template(heads) if shown.size < heads.size || fold
         tag.span(safe_join(faces), "data-slot": "event-calendar-day-faces",
                                    class: [ HEAD_FACES_CLASS, (HEAD_FOLD_CLASS if fold),
                                             (HEAD_STEP_ASIDE_CLASS if head_room?) ].compact.join(" "))
@@ -124,19 +133,28 @@ module Shadcn
                  "data-slot": "event-calendar-day-faces-fold", "aria-hidden": "true", class: "hidden")
       end
 
-      # The count's own name says who it stands for, the Tooltip being for
-      # the pointer; the roll inside it is `aria-hidden` so a reader is not
-      # told the same names twice.
+      # The count's own name says who it stands for, the roll being for the
+      # pointer; the roll is `aria-hidden` so a reader is not told the same
+      # names twice. The trigger is a plain span with no inline style: the
+      # fold rule hides it by class, which a `style` would beat.
       def head_more(heads, rest, slot: "event-calendar-day-faces-more")
+        @shared_head_roll = true
         hidden = heads.last(rest).map { |event| head_name(event) }.join(", ")
-        render(Tooltip::Component.new(as: :span)) do |tooltip|
-          tooltip.with_trigger(as: :span, type: nil, class: "flex") do
-            tag.span(shadcn_t("event_calendar.more", count: rest), role: "img", "aria-label": hidden,
-                                                                    "data-slot": slot,
-                                                                    class: HEAD_MORE_CLASS)
-          end
-          tooltip.with_tooltip_content(as: :span, class: "block") { head_roll(heads) }
-        end
+        tag.span(tag.span(shadcn_t("event_calendar.more", count: rest), role: "img", "aria-label": hidden,
+                                                                       "data-slot": slot, class: HEAD_MORE_CLASS),
+                 "data-slot": "event-calendar-day-faces-more-trigger", class: "flex",
+                 "data-controller": "shadcn--event-calendar-head-roll",
+                 "data-action": "mouseenter->shadcn--event-calendar-head-roll#show " \
+                                "mouseleave->shadcn--event-calendar-head-roll#hide")
+      end
+
+      # The day's roll, once, for both counts. Its classes are here, in a file
+      # Tailwind scans; the controller copies the groups. They carry no
+      # `data-slot` (the reason's heading lost its own), `role` or id: the
+      # copy goes into the page on every hover, and those are the attributes
+      # `:has()` rules read.
+      def head_roll_template(heads)
+        tag.template(head_roll(heads), "data-slot": "event-calendar-day-faces-roll-template")
       end
 
       def head_roll(heads)
@@ -147,11 +165,23 @@ module Shadcn
             tag.span(safe_join([ tag.span("", class: HEAD_ROLL_DOT_CLASS), tag.span(head_name(event)) ]),
                      class: HEAD_ROLL_ROW_CLASS)
           end
-          heading = (tag.span(reason, "data-slot": "event-calendar-day-faces-reason", class: HEAD_ROLL_REASON_CLASS) if reason)
+          heading = (tag.span(reason, class: HEAD_ROLL_REASON_CLASS) if reason)
           tag.span(safe_join([ heading, *rows ].compact), class: HEAD_ROLL_GROUP_CLASS)
         end
-        tag.span(safe_join(blocks), "aria-hidden": "true", "data-slot": "event-calendar-day-faces-roll",
-                                    class: HEAD_ROLL_CLASS)
+        safe_join(blocks)
+      end
+
+      # One Tooltip content for every count of every day, drawn after the grid
+      # (which is what says whether a count was drawn) and empty: the
+      # controller fills it. Still a `tooltip-content`, where a host recolours
+      # its tooltips. The wrapper's `display:contents` is inline, as the
+      # Tooltip's own is, so it takes no box of its own.
+      def shared_head_roll
+        return unless @shared_head_roll
+
+        tag.span(render(Tooltip::Content::Component.new(as: :span, class: "block")) do
+          tag.span("", "aria-hidden": "true", "data-slot": "event-calendar-day-faces-roll", class: HEAD_ROLL_CLASS)
+        end, "data-slot": "event-calendar-day-faces-shared-roll", style: "display:contents")
       end
 
       def head_name(event) = event.assignees.first&.name.presence || event.title
