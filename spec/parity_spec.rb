@@ -139,6 +139,8 @@ RSpec.describe "shadcn/ui parity" do
     # has the measure). The replacements render the same look; each component
     # says what stands in for its class.
     "calendar" => %w[has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50],
+    # The first three are the states above; the last two are `group-has-*`
+    # classes, for the reason given above `"avatar"`.
     "input-group" => %w[
       has-[[data-slot=input-group-control]:focus-visible]:border-ring
       has-[[data-slot=input-group-control]:focus-visible]:ring-[3px]
@@ -245,7 +247,8 @@ RSpec.describe "shadcn/ui parity" do
       data-[state=closed]:animate-out data-[state=closed]:zoom-out-95
       data-[state=open]:animate-in data-[state=open]:zoom-in-90
     ],
-    # Three kinds, all deliberate.
+    # Four kinds, all deliberate; the fourth, the `group-has-*` class, is the
+    # one explained above `"avatar"`.
     #
     # `--sidebar-width` and friends are bare CSS variables the tokenizer picks
     # out of an inline style, like `--gap` above. The port emits them, but

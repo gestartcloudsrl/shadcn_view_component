@@ -4,8 +4,8 @@ module Shadcn
   module Item
     module Media
       # ItemMedia. Its base classes reach into the named group `Item` opens
-      # to shift the media down when the item has a description. That only works while `Item`
-      # still carries `group/item`.
+      # to shift the media down when the item has a description. That only
+      # works while `Item` still carries `group/item`.
       class Component < ApplicationViewComponent
         slot_name :"item-media"
 

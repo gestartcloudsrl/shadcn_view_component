@@ -24,8 +24,9 @@ module Shadcn
     #
     # And a subject after `:has()`. A rule of the form `group has Y, then any
     # descendant` (a bare `*`, or a lone `:not(…)`) makes Chrome look at every
-    # element for it, with the same cost. So the part that follows `:has()`
-    # always carries a class or an attribute of its own.
+    # element for it, with the same cost. So what follows `:has()` is never a
+    # bare `*` or a lone `:not(…)`: it has a class or an attribute of its own,
+    # or, as upstream's rules on the group's input, a tag.
     class Component < ApplicationViewComponent
       slot_name :"input-group"
 
