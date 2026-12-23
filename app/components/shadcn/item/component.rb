@@ -4,11 +4,10 @@ module Shadcn
   module Item
     # Port of registry/new-york-v4/ui/item.tsx
     #
-    # `group/item` is half a mechanism: `ItemMedia`'s
-    # `group-has-[[data-slot=item-description]]/item:…` classes reach back into
-    # this named group to shift the media when a description is present. Both
-    # halves have to stay exactly as upstream wrote them — parity checks that
-    # each class exists, not that they still refer to each other.
+    # `group/item` is half a mechanism: `ItemMedia`'s description-aware classes
+    # reach back into this named group to shift the media when a description
+    # is present. Both halves have to stay in step: parity checks that each
+    # class exists, not that they still refer to each other.
     class Component < ApplicationViewComponent
       slot_name :item
 

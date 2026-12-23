@@ -4,9 +4,9 @@ module Shadcn
   module InputGroup
     # Port of registry/new-york-v4/ui/input-group.tsx
     #
-    # `group/input-group` is a named Tailwind group the addon's classes reach
-    # back into (`group-has-[>input]/input-group:…`), so the two halves only
-    # work as a pair.
+    # `group/input-group` is a named Tailwind group the addon's and the
+    # combobox trigger's classes reach back into, asking whether the group has
+    # an input or a clear button, so the halves only work as a pair.
     #
     # The ring is upstream's `has-[[data-slot=input-group-control]:focus-visible]`,
     # read off `data-control-focus-visible`, which the group's controller writes
@@ -21,6 +21,11 @@ module Shadcn
     # the state is read where Chrome can follow it: on the element itself
     # (`focus-within:`), on an attribute (`has-[[disabled]]`), or on an attribute
     # a controller writes. The look is the same as upstream's.
+    #
+    # And a subject after `:has()`. A rule of the form `group has Y, then any
+    # descendant` (a bare `*`, or a lone `:not(…)`) makes Chrome look at every
+    # element for it, with the same cost. So the part that follows `:has()`
+    # always carries a class or an attribute of its own.
     class Component < ApplicationViewComponent
       slot_name :"input-group"
 

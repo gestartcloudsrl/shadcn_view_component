@@ -143,7 +143,32 @@ RSpec.describe "shadcn/ui parity" do
       has-[[data-slot=input-group-control]:focus-visible]:border-ring
       has-[[data-slot=input-group-control]:focus-visible]:ring-[3px]
       has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50
+      group-has-[>input]/input-group:pb-2.5
+      group-has-[>input]/input-group:pt-2.5
     ],
+    # Upstream's `group-has-*` variants, written here as a `:where()` group
+    # with the same condition and the same utility. Tailwind compiles the
+    # upstream form to a rule whose subject is any descendant of the group, and
+    # Chrome then restyles the whole page for every element that comes or goes
+    # (`Shadcn::InputGroup::Component` has the measure).
+    "avatar" => %w[
+      group-has-data-[size=lg]/avatar-group:[&>svg]:size-5
+      group-has-data-[size=lg]/avatar-group:size-10
+      group-has-data-[size=sm]/avatar-group:[&>svg]:size-3
+      group-has-data-[size=sm]/avatar-group:size-6
+    ],
+    "message" => %w[
+      group-has-data-[slot=message-footer]/message:-translate-y-8
+      group-has-data-[variant=ghost]/message:px-0
+    ],
+    "item" => %w[
+      group-has-[[data-slot=item-description]]/item:self-start
+      group-has-[[data-slot=item-description]]/item:translate-y-0.5
+    ],
+    "alert-dialog" => %w[
+      sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2
+    ],
+    "field" => %w[group-has-[[data-orientation=horizontal]]/field:text-balance],
     "input-otp" => %w[has-disabled:opacity-50],
     "native-select" => %w[has-[select:disabled]:opacity-50],
     "button-group" => %w[has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-md],
@@ -172,7 +197,8 @@ RSpec.describe "shadcn/ui parity" do
     # and renders an item per entry. In ERB that is a loop, and a loop has no
     # element to put a slot on.
     "combobox" => %w[combobox-trigger combobox-collection
-                     has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50],
+                     has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50
+                     group-has-data-[slot=combobox-clear]/input-group:hidden],
     "chart" => %w[
       --color-bg --color-border
       [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground
@@ -240,6 +266,7 @@ RSpec.describe "shadcn/ui parity" do
       group-action group-content group-label
       menu-badge menu-item menu-sub menu-sub-item
       [&>button]:hidden
+      group-has-data-[sidebar=menu-action]/menu-item:pr-8
     ]
   }.freeze
 

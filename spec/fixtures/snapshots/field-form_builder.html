@@ -6,7 +6,7 @@
 <div data-slot="field-content" class="group/field-content flex flex-1 flex-col gap-1.5 leading-snug">
 <input data-slot="input" id="signup_email" name="signup[email]" value="not-an-email" aria-invalid="true" aria-describedby="signup_email_description signup_email_error" type="email" class="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40">
 </div>
-<p data-slot="field-description" id="signup_email_description" class="text-sm leading-normal font-normal text-muted-foreground group-has-[[data-orientation=horizontal]]/field:text-balance last:mt-0 nth-last-2:-mt-1 [[data-variant=legend]+&amp;]:-mt-1.5 [&amp;&gt;a]:underline [&amp;&gt;a]:underline-offset-4 [&amp;&gt;a:hover]:text-primary">We never share it.
+<p data-slot="field-description" id="signup_email_description" class="text-sm leading-normal font-normal text-muted-foreground [:where([class~=&#39;group/field&#39;]):has([data-orientation=horizontal])_&amp;]:text-balance last:mt-0 nth-last-2:-mt-1 [[data-variant=legend]+&amp;]:-mt-1.5 [&amp;&gt;a]:underline [&amp;&gt;a]:underline-offset-4 [&amp;&gt;a:hover]:text-primary">We never share it.
 </p>
 <div data-slot="field-error" role="alert" id="signup_email_error" class="text-sm font-normal text-destructive">
 <ul class="ml-4 flex list-disc flex-col gap-1">
@@ -24,7 +24,7 @@
 <textarea data-slot="textarea" id="signup_bio" name="signup[bio]" value="Rails developer." aria-describedby="signup_bio_description" class="flex field-sizing-content min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:ring-destructive/40"> Rails developer.
 </textarea>
 </div>
-<p data-slot="field-description" id="signup_bio_description" class="text-sm leading-normal font-normal text-muted-foreground group-has-[[data-orientation=horizontal]]/field:text-balance last:mt-0 nth-last-2:-mt-1 [[data-variant=legend]+&amp;]:-mt-1.5 [&amp;&gt;a]:underline [&amp;&gt;a]:underline-offset-4 [&amp;&gt;a:hover]:text-primary">A sentence or two.
+<p data-slot="field-description" id="signup_bio_description" class="text-sm leading-normal font-normal text-muted-foreground [:where([class~=&#39;group/field&#39;]):has([data-orientation=horizontal])_&amp;]:text-balance last:mt-0 nth-last-2:-mt-1 [[data-variant=legend]+&amp;]:-mt-1.5 [&amp;&gt;a]:underline [&amp;&gt;a]:underline-offset-4 [&amp;&gt;a:hover]:text-primary">A sentence or two.
 </p>
 </div>
 <div data-slot="field" role="group" data-orientation="vertical" class="group/field flex w-full gap-3 data-[invalid=true]:text-destructive flex-col [&amp;&gt;*]:w-full [&amp;&gt;.sr-only]:w-auto">

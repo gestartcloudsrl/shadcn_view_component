@@ -1,6 +1,7 @@
 <%# Upstream's "Clear". The chevron hides itself while the X is there —
-    `group-has-data-[slot=combobox-clear]/input-group:hidden`, upstream's own
-    class, which works here because the port renders the same `data-slot`. %>
+    the trigger's `hidden` class when its input group has an element with the
+    slot `combobox-clear`, which works here because the port renders the same
+    `data-slot`. %>
 <div class="w-64">
   <%= render(Shadcn::Combobox::Component.new(name: "project[framework]", value: "rails", label: "Rails")) do |combobox| %>
     <% combobox.with_combobox_input(placeholder: "Search a framework…", value: "Rails", show_clear: true) %>

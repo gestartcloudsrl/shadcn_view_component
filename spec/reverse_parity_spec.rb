@@ -78,6 +78,29 @@ RSpec.describe "reverse parity" do
   # A local, not a constant: a constant declared in a describe block lands on
   # Object. `LeakyLocalVariable` is off here for exactly this.
   ours = {
+    # Upstream's `group-has-*` variants, written as a `:where()` group with the
+    # same condition and the same utility, so that Chrome does not restyle the
+    # whole page for every element that comes or goes. The upstream class of
+    # each is in `allowed_missing` in `parity_spec.rb`.
+    "alert-dialog-title" => %w[
+      sm:group-data-[size=default]/alert-dialog-content:[:where([class~='group/alert-dialog-content']):has([data-slot=alert-dialog-media])_&]:col-start-2
+    ],
+    "dropdown-menu-trigger" => %w[[:where([class~='group/menu-item']):has([data-sidebar=menu-action])_&]:pr-8],
+    "field-description" => %w[[:where([class~='group/field']):has([data-orientation=horizontal])_&]:text-balance],
+    "input-group-addon" => %w[
+      [:where([class~='group/input-group']):has(>input)_&]:pb-2.5
+      [:where([class~='group/input-group']):has(>input)_&]:pt-2.5
+    ],
+    "input-group-button" => %w[[:where([class~='group/input-group']):has([data-slot=combobox-clear])_&]:hidden],
+    "item-media" => %w[
+      [:where([class~='group/item']):has([data-slot=item-description])_&]:self-start
+      [:where([class~='group/item']):has([data-slot=item-description])_&]:translate-y-0.5
+    ],
+    "message-avatar" => %w[[:where([class~='group/message']):has([data-slot=message-footer])_&]:-translate-y-8],
+    "message-footer" => %w[[:where([class~='group/message']):has([data-variant=ghost])_&]:px-0],
+    "message-header" => %w[[:where([class~='group/message']):has([data-variant=ghost])_&]:px-0],
+    "sidebar-menu-button" => %w[[:where([class~='group/menu-item']):has([data-sidebar=menu-action])_&]:pr-8],
+
     # Sizing a preview passes in to demonstrate the component at a sensible
     # width. Nothing to do with the port.
     "accordion" => %w[w-[420px]],
@@ -692,7 +715,13 @@ RSpec.describe "reverse parity" do
       text-[var(--unsigned-foreground,var(--destructive))]
     ],
     "avatar-group" => %w[-space-x-1],
-    "avatar-group-count" => %w[lg:size-4 text-[0.5rem]],
+    "avatar-group-count" => %w[
+      lg:size-4 text-[0.5rem]
+      [:where([class~='group/avatar-group']):has([data-size=lg])_&>svg]:size-5
+      [:where([class~='group/avatar-group']):has([data-size=lg])_&]:size-10
+      [:where([class~='group/avatar-group']):has([data-size=sm])_&>svg]:size-3
+      [:where([class~='group/avatar-group']):has([data-size=sm])_&]:size-6
+    ],
     # The width the day sheet is given at the call site, like every other panel
     # width in this list: a sheet does not know how wide its contents want to be.
     "sheet-content" => %w[sm:max-w-md],

@@ -25,7 +25,7 @@ module Shadcn
 
     part :title, tag: :h2, slot: "alert-dialog-title",
                  classes: "text-lg font-semibold " \
-                          "sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2"
+                          "sm:group-data-[size=default]/alert-dialog-content:[:where([class~='group/alert-dialog-content']):has([data-slot=alert-dialog-media])_&]:col-start-2"
 
     part :trigger, slot: "alert-dialog-trigger", from: Dialog::Trigger::Component
   end
