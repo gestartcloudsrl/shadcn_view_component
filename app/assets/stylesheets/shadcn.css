@@ -964,10 +964,10 @@
      contents`, so the number itself is lifted), and so does the day's
      count, the only child of the head besides the faces and the label. The
      initials stay where they sat, beside the count, at `--strip-end` from
-     the head's end. The face's
-     Tooltip's trigger fills the strip, so the pointer stays on it as the
-     face grows and the Tooltip, centred on the day, stays open. Every face
-     of the same event lights together, so its days join into one band. */
+     the head's end. The face's Tooltip's trigger fills the strip, so the
+     pointer stays on it as the face grows and the Tooltip, centred on the
+     day, stays open. Every face of the same event lights together, so its
+     days join into one band. */
   [data-slot="event-calendar-day-head"]:has(> [data-slot="event-calendar-day-faces"] [data-lit]) {
     position: relative;
   }
