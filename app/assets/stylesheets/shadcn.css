@@ -961,10 +961,11 @@
      its day, out to the cell's edges and over the grid's line, at its own
      height and in its own tint, centred on the head's line as it sat. The
      day's number stays readable above it (its label is `display:
-     contents`, so the number itself is lifted), and the initials stay where
-     they sat, beside the count, at `--strip-end` from the head's end.
-     The day's count, the one other child of the head, is lifted with the
-     number. Its Tooltip's trigger fills the strip, so the pointer stays on it as the
+     contents`, so the number itself is lifted), and so does the day's
+     count, the only child of the head besides the faces and the label. The
+     initials stay where they sat, beside the count, at `--strip-end` from
+     the head's end. The face's
+     Tooltip's trigger fills the strip, so the pointer stays on it as the
      face grows and the Tooltip, centred on the day, stays open. Every face
      of the same event lights together, so its days join into one band. */
   [data-slot="event-calendar-day-head"]:has(> [data-slot="event-calendar-day-faces"] [data-lit]) {
