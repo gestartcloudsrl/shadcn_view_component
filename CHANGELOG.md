@@ -43,9 +43,9 @@ All notable changes to this project are documented here. The format follows
   class now has a different variant, so both stay on the element and the
   gem's wins by order in the sheet: write the override in the new form.
 - A caller's single-condition variant on the same property (for instance a
-  `hover:` or a `data-[…]:` one) can now lose where it used to win by order: the new
-  variants come later in the stylesheet at equal specificity. A plain utility
-  and an important one behave as before.
+  `hover:` or a `data-[…]:` one) can now lose where it used to win by order:
+  the new variants come later in the stylesheet at equal specificity. A plain
+  utility and an important one behave as before.
 
 ### Measured
 
