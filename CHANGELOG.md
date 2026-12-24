@@ -13,7 +13,9 @@ All notable changes to this project are documented here. The format follows
   the same look: `[:where([class~='group/NAME']):has(CONDITION)_&]:UTILITY`.
   The upstream form compiles to a rule whose subject is any descendant of
   the group, and with one of those in a stylesheet Chrome restyles the whole
-  page for every node inserted. Fourteen classes, component by component:
+  page for every node inserted. Fourteen distinct classes in fifteen uses
+  (`Message`'s `px-0` is in the header and the footer), component by
+  component:
   `AlertDialog` (the title's `col-start-2` when there is media), `Message`
   (the avatar's `-translate-y-8` with a footer, the header's and footer's
   `px-0` for the ghost bubble), `Avatar` (the group count's two sizes and the
@@ -32,15 +34,16 @@ All notable changes to this project are documented here. The format follows
 
 - `EventCalendar`: `data-fade-others="false"` on the calendar turns off the
   fade to 30% of the other events while one's popover is open. Without it
-  nothing changes. A done event still rests at its own 40%.
+  nothing changes. A done event still rests at its own 40%, as before.
 
 ### Upgrading
 
-- An override written with the old `group-has-…` class used to replace the
-  gem's, because the two were the same class. Now it is a different class and
-  is silently ignored: write it in the new form.
-- A caller's single-condition variant on the same property (a `hover:` or a
-  `data-[…]:` one) can now lose where it used to win by order: the new
+- An override in the old `group-has-…` form used to replace the gem's,
+  because tailwind-merge saw the same variant on the same property. The gem's
+  class now has a different variant, so both stay on the element and the
+  gem's wins by order in the sheet: write the override in the new form.
+- A caller's single-condition variant on the same property (for instance a
+  `hover:` or a `data-[…]:` one) can now lose where it used to win by order: the new
   variants come later in the stylesheet at equal specificity. A plain utility
   and an important one behave as before.
 
