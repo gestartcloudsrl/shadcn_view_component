@@ -285,7 +285,11 @@ RSpec.describe "Combobox", :js do
       %w[py js rs ex].each { |value| find("#{item}[data-value=#{value}]").click }
 
       expect(chips_bottom.call).to be > before
-      expect(panel_top.call).to be >= chips_bottom.call
+      # The panel follows on a later frame than the one that wraps the chip.
+      page.document.synchronize do
+        top, bottom = panel_top.call, chips_bottom.call
+        raise Capybara::ExpectationNotMet, "panel top #{top} is above the chips' bottom #{bottom}" if top < bottom
+      end
     end
 
     it "opens again after a chip is added and a click outside closes it" do
