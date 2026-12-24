@@ -5,8 +5,8 @@ module Shadcn
     module Clear
       # The X that empties the field. Upstream renders it through
       # `InputGroupButton` too, and hides the chevron whenever it is present —
-      # which is what the trigger's
-      # `group-has-data-[slot=combobox-clear]/input-group:hidden` does.
+      # which is what the trigger's `hidden` class does when its input group
+      # has an element with this slot.
       class Component < Shadcn::InputGroup::Button::Component
         slot_name :"combobox-clear"
 

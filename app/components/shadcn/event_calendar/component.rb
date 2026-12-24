@@ -732,6 +732,9 @@ module Shadcn
       #   with a `url` becomes a link. A Hash is merged onto the popover's
       #   content. Pair it with `selectable: false`: a chip is a button, and a
       #   button cannot sit inside a day that is a link or a button itself.
+      #   While one is open the other chips fade to 30%; a host that draws
+      #   its own state for that sets `data-fade-others="false"` on the
+      #   calendar to turn the fade off.
       # @param density [Symbol, nil] `:mini`, `:compact` or `:extended`: how
       #   much of each event a chip shows, with a switch for it in the
       #   toolbar. The person's choice is kept in the browser and wins over

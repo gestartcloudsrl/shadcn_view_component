@@ -39,7 +39,7 @@ module Shadcn
         def css_classes(extra = nil)
           super([
             "[&_svg:not([class*='size-'])]:size-4",
-            "group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent",
+            "[:where([class~='group/input-group']):has([data-slot=combobox-clear])_&]:hidden data-pressed:bg-transparent",
             extra
           ].compact.join(" "))
         end

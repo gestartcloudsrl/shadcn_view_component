@@ -3312,6 +3312,16 @@ RSpec.describe "Event calendar", :js do
       expect(page).to have_css("[data-slot=event-calendar-day-item]", text: "Stock take", style: { opacity: "1" })
     end
 
+    it "leaves the other chips whole when the calendar says not to fade them", :aggregate_failures do
+      page.execute_script("document.querySelector('[data-slot=event-calendar]').setAttribute('data-fade-others', 'false')")
+      find("button[data-slot=event-calendar-day-item]", text: "Boiler service").click
+
+      expect(page).to have_css("button[data-slot=event-calendar-day-item][aria-expanded=true]")
+      expect(page).to have_css("turbo-frame[data-slot=event-calendar-popover-frame]")
+      sleep 0.3 # the opacity's transition
+      expect(opacity("Stock take")).to eq("1")
+    end
+
     it "moves the one popover to the next chip pressed, and loads that one's frame", :aggregate_failures do
       chips = all("button[data-event-calendar-popover-src]")
       first_chip, second_chip = chips.uniq { |chip| chip["data-event-calendar-popover-src"] }.first(2)

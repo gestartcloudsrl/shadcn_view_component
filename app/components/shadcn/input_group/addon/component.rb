@@ -29,11 +29,11 @@ module Shadcn
               }
               send(:"block-start") {
                 "order-first w-full justify-start px-3 pt-3 " \
-                "group-has-[>input]/input-group:pt-2.5 [.border-b]:pb-3"
+                "[:where([class~='group/input-group']):has(>input)_&]:pt-2.5 [.border-b]:pb-3"
               }
               send(:"block-end") {
                 "order-last w-full justify-start px-3 pb-3 " \
-                "group-has-[>input]/input-group:pb-2.5 [.border-t]:pt-3"
+                "[:where([class~='group/input-group']):has(>input)_&]:pb-2.5 [.border-t]:pt-3"
               }
             }
           }

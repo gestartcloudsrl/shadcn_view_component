@@ -15,7 +15,7 @@ module Shadcn
     part :avatar, slot: "message-avatar",
                   classes: "flex w-fit min-w-8 shrink-0 items-center justify-center self-end " \
                            "overflow-hidden rounded-full bg-muted " \
-                           "group-has-data-[slot=message-footer]/message:-translate-y-8"
+                           "[:where([class~='group/message']):has([data-slot=message-footer])_&]:-translate-y-8"
 
     part :content, slot: "message-content",
                    classes: "flex w-full min-w-0 flex-col gap-2.5 wrap-break-word " \
@@ -24,12 +24,12 @@ module Shadcn
     part :header, slot: "message-header",
                   classes: "flex max-w-full min-w-0 items-center px-3 text-xs font-medium " \
                            "text-muted-foreground " \
-                           "group-has-data-[variant=ghost]/message:px-0"
+                           "[:where([class~='group/message']):has([data-variant=ghost])_&]:px-0"
 
     part :footer, slot: "message-footer",
                   classes: "flex max-w-full min-w-0 items-center px-3 text-xs font-medium " \
                            "text-muted-foreground " \
-                           "group-has-data-[variant=ghost]/message:px-0 " \
+                           "[:where([class~='group/message']):has([data-variant=ghost])_&]:px-0 " \
                            "group-data-[align=end]/message:justify-end"
   end
 end

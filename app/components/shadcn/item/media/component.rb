@@ -4,17 +4,16 @@ module Shadcn
   module Item
     module Media
       # ItemMedia. Its base classes reach into the named group `Item` opens
-      # (`group-has-[[data-slot=item-description]]/item:…`) to shift the media
-      # down when the item has a description. That only works while `Item`
-      # still carries `group/item`.
+      # to shift the media down when the item has a description. That only
+      # works while `Item` still carries `group/item`.
       class Component < ApplicationViewComponent
         slot_name :"item-media"
 
         style do
           base {
             "flex shrink-0 items-center justify-center gap-2 " \
-            "group-has-[[data-slot=item-description]]/item:translate-y-0.5 " \
-            "group-has-[[data-slot=item-description]]/item:self-start " \
+            "[:where([class~='group/item']):has([data-slot=item-description])_&]:translate-y-0.5 " \
+            "[:where([class~='group/item']):has([data-slot=item-description])_&]:self-start " \
             "[&_svg]:pointer-events-none"
           }
 
