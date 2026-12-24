@@ -21,6 +21,15 @@ Capybara.register_driver :shadcn_headless_chrome do |app|
   # way of asserting on state.
   options.add_argument("--force-prefers-reduced-motion")
 
+  # Pin a mouse, because otherwise the *machine* picks it, as with the colour
+  # scheme below. A Linux CI runner has no pointing device, so its Chrome
+  # answers `hover: none` and `pointer: none`, and Tailwind keeps every `hover:`
+  # behind the first and `pointer-fine:` behind the second: the pointer moves
+  # and nothing shows. 2 is hover and 4 is a fine pointer, Blink's own values.
+  options.add_argument(
+    "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4"
+  )
+
   Capybara::Selenium::Driver.new(app, browser: :chrome, options:)
 end
 

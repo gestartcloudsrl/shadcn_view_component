@@ -322,14 +322,29 @@ RSpec.describe "Select", :js do
     # Measured twice after the pointer lands, never against the position before
     # it: putting a pointer on an element can scroll it into view, and comparing
     # across that would pass with no timer running at all.
+    #
+    # The button is asked where it is until two answers agree: the panel is open
+    # before the floating layer has placed it, and a pointer sent to the first
+    # answer lands on an option instead.
     it "keeps scrolling while the pointer rests on the button" do
-      box = page.evaluate_script(<<~JS)
-        (() => {
-          const root = [...document.querySelectorAll("[data-slot=select]")].pop()
-          const r = root.querySelector("[data-slot=select-scroll-down-button]").getBoundingClientRect()
-          return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
-        })()
-      JS
+      centre = lambda do
+        page.evaluate_script(<<~JS)
+          (() => {
+            const root = [...document.querySelectorAll("[data-slot=select]")].pop()
+            const r = root.querySelector("[data-slot=select-scroll-down-button]").getBoundingClientRect()
+            return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
+          })()
+        JS
+      end
+
+      expect_offered("down")
+      box = centre.call
+      page.document.synchronize do
+        previous = box
+        sleep 0.1
+        box = centre.call
+        raise Capybara::ExpectationNotMet, "the button is still moving" unless box == previous
+      end
 
       page.driver.browser.execute_cdp(
         "Input.dispatchMouseEvent", type: "mouseMoved", x: box["x"], y: box["y"], button: "none"
